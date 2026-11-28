@@ -1,155 +1,196 @@
 <script lang="ts">
-  import ScrollReveal from "$lib/components/animations/ScrollReveal.svelte";
-  import { onMount } from "svelte";
+  import SEO from "$lib/components/seo/SEO.svelte";
+  import Icon from "$lib/components/ui/Icon.svelte";
+  import {
+    operationalMilestones,
+    LINKEDIN_COMPANY_URL,
+  } from "$lib/content/events-data";
 
-  let heroLineDrawn = $state(false);
-  let heroEyebrow = $state(false);
-  let heroLine1 = $state(false);
-  let heroLine2 = $state(false);
-  let heroBody = $state(false);
-  let heroScroll = $state(false);
+  const beliefs = [
+    {
+      num: "01",
+      title: "Every person carries something worth doing.",
+      description:
+        "You don’t need a grand vision or a five-year plan. You just need to care about something. Start there.",
+    },
+    {
+      num: "02",
+      title: "Access to growth should never be conditional.",
+      description:
+        "Geography, income, school quality — none of these should determine who receives the tools, knowledge, and community to grow.",
+    },
+    {
+      num: "03",
+      title: "Safe environments are not optional — they are foundational.",
+      description:
+        "People cannot build with full capacity when they do not feel safe. We create the conditions before we expect the output.",
+    },
+    {
+      num: "04",
+      title: "Individual growth without social responsibility is incomplete.",
+      description:
+        "We help people build for themselves. And we ask them to build for others, too. Individual duty is the counterweight to individual sovereignty.",
+    },
+  ];
 
-  onMount(() => {
-    // Staggered hero entrance
-    setTimeout(() => (heroLineDrawn = true), 100);
-    setTimeout(() => (heroEyebrow = true), 1200);
-    setTimeout(() => (heroLine1 = true), 1500);
-    setTimeout(() => (heroLine2 = true), 1650);
-    setTimeout(() => (heroBody = true), 2100);
-    setTimeout(() => (heroScroll = true), 2700);
-  });
+  const initiatives = [
+    {
+      num: "01",
+      layer: "EDUCATION",
+      title: "LaunchPad",
+      description:
+        "Campus programmes, certification tracks, live-fire workshops, and student chapters. Real operational skills for people who want capability, not just credentials.",
+      link: "/launchpad",
+    },
+    {
+      num: "02",
+      layer: "PRODUCT",
+      title: "SelfOS",
+      description:
+        "A personal operating system for people who want to run their life the way they want to run it — intentionally, privately, and on their own terms.",
+      link: "/selfos",
+    },
+    {
+      num: "03",
+      layer: "COMMUNITY",
+      title: "InnerCircle",
+      description:
+        "A vetted circle of people who are serious about what they are doing with their time, held to the standard of showing up and contributing. Not a forum — a circle.",
+      link: "/innercircle",
+    },
+    {
+      num: "04",
+      layer: "IN DEVELOPMENT",
+      title: "Something New",
+      description:
+        "Architectural planning currently underway. Focused on collaborative intelligence and public infrastructure. Target release Q4 2026.",
+      link: "/#initiatives",
+    },
+  ];
 </script>
 
-<svelte:head>
-  <title>Mission — Progeta Technologies</title>
-  <meta
-    name="description"
-    content="Progeta Technologies exists to help people realise and achieve their dreams and goals. The mission, the origin, the three initiatives, and what we believe."
-  />
-  <link rel="canonical" href="https://www.progeta.tech/about" />
-</svelte:head>
+<SEO
+  title="Mission & Principles — Progeta Technologies"
+  description="Progeta Technologies exists to help people realise and achieve their dreams and goals. Founded in 2024 to close the gap between potential and reality."
+/>
 
-<!-- ═══════ SECTION 1 — THE STATEMENT (Hero) ═══════ -->
-<section class="hero">
-  <div class="hero__ground-line" class:drawn={heroLineDrawn}></div>
-  <div class="container hero__container">
-    <span class="eyebrow hero__eyebrow" class:visible={heroEyebrow}
-      >PROGETA TECHNOLOGIES · MISSION</span
-    >
-    <h1 class="hero__headline">
-      <span class="hero__line-wrap"
-        ><span class="hero__line" class:visible={heroLine1}>A company with</span
-        ></span
-      >
-      <span class="hero__line-wrap"
-        ><span class="hero__line" class:visible={heroLine2}>one mission.</span
-        ></span
-      >
-    </h1>
-    <p class="hero__body" class:visible={heroBody}>
-      Progeta Technologies exists to help people realise and achieve their
-      dreams and goals. That is not a tagline. It is the reason the company was
-      founded, and the filter through which every decision is made.
-    </p>
-    <div class="hero__scroll-indicator" class:visible={heroScroll}>
-      <span class="hero__scroll-line"></span>
-      <span class="hero__scroll-text">SCROLL</span>
-    </div>
-  </div>
-</section>
+<div class="about-page">
+  <!-- ─── HERO SECTION ─────────────────────────────────── -->
+  <section class="about-hero" data-theme="light">
+    <div class="content-container">
+      <span class="meta-tag">PROGETA TECHNOLOGIES · MISSION</span>
 
-<!-- ═══════ SECTION 2 — THE OBSERVATION ═══════ -->
-<section class="observation">
-  <div class="container">
-    <div class="observation__grid">
-      <div class="observation__left">
-        <ScrollReveal>
-          <span class="eyebrow">THE OBSERVATION</span>
-          <h2 class="section-heading">The gap is not about talent.</h2>
-          <div class="observation__rule"></div>
-        </ScrollReveal>
+      <h1 class="hero-title">
+        A company with <span class="emphasis">one mission.</span>
+      </h1>
+
+      <p class="hero-lead">
+        Progeta Technologies exists to help people realise and achieve their
+        dreams and goals. That is not a tagline. It is the reason the company
+        was founded, and the filter through which every decision is made.
+      </p>
+
+      <div class="hero-metrics-bar">
+        <div class="metric-col">
+          <span class="metric-num">2024</span>
+          <span class="metric-label">Year Founded</span>
+        </div>
+        <div class="metric-col">
+          <span class="metric-num">3</span>
+          <span class="metric-label">Core Initiatives</span>
+        </div>
+        <div class="metric-col">
+          <span class="metric-num">0%</span>
+          <span class="metric-label">Data Monetised</span>
+        </div>
+        <div class="metric-col">
+          <span class="metric-num">100%</span>
+          <span class="metric-label">Mission-Driven</span>
+        </div>
       </div>
-      <div class="observation__right">
-        <ScrollReveal delay={150}>
-          <p>
-            The gap between where people are and where they could be is not
-            about talent. It is about access, environment, and systems. The
-            right people, in the wrong environment, with the wrong tools, at the
-            wrong time — do not build the lives they are capable of.
-          </p>
-          <p>
-            The people who build extraordinary lives are not necessarily more
-            gifted. They had access to the right knowledge at the right time.
-            They had community that held them to a standard. They had tools that
-            respected their intelligence and their data. Progeta Technologies is
-            being built to provide exactly that — <span class="highlight"
-              >for everyone</span
-            >.
-          </p>
-        </ScrollReveal>
-      </div>
-    </div>
-  </div>
-</section>
 
-<!-- ═══════ SECTION 3 — THE ORIGIN ═══════ -->
-<section class="origin">
-  <div class="container">
-    <div class="origin__inner">
-      <span class="origin-year-watermark">2024</span>
-      <div class="origin__content">
-        <ScrollReveal>
-          <span class="eyebrow">THE ORIGIN</span>
-          <h2 class="section-heading">Founded in 2024.</h2>
-        </ScrollReveal>
-        <ScrollReveal delay={120}>
-          <p>
-            Progeta Technologies was founded in 2024 with a simple observation:
-            the gap between where people are and where they could be is not
-            about talent. It is about access, environment, and systems.
-          </p>
-        </ScrollReveal>
-        <ScrollReveal delay={200}>
-          <p>
-            The founding came from a simple observation about people with
-            something inside them — motivation, curiosity, an unwillingness to
-            settle — and systems around them that had no idea what to do with
-            it. Education that prepared people for compliance, not capability.
-            Tools that assumed you were a user, not a person. Communities that
-            talked about doing things without ever doing them.
-          </p>
-        </ScrollReveal>
-        <ScrollReveal delay={280}>
-          <p>
-            The answer was not another platform. It was a different kind of
-            company — one built around a mission rather than a market. Three
-            initiatives, each addressing a different dimension of the same
-            problem. The mission comes first. Everything else is built to serve
-            it.
-          </p>
-        </ScrollReveal>
+      <figure class="studio-editorial-frame">
+        <img
+          src="/images/editorial/progeta-studio.jpg"
+          alt="Progeta Technologies minimalist architectural engineering studio"
+          width="1400"
+          height="780"
+          loading="eager"
+        />
+        <figcaption class="mono">ARCHITECTURE · EQUALITY · INTENTION · SOVEREIGNTY</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ─── THE OBSERVATION ──────────────────────────────── -->
+  <section class="observation-section">
+    <div class="content-container observation-grid">
+      <div class="observation-meta">
+        <span class="meta-tag">THE OBSERVATION</span>
+        <h2 class="section-title">The gap is not about talent.</h2>
+      </div>
+      <div class="observation-content">
+        <p class="lead-text">
+          The gap between where people are and where they could be is not about
+          talent. It is about access, environment, and systems. The right
+          people, in the wrong environment, with the wrong tools, at the wrong
+          time — do not build the lives they are capable of.
+        </p>
+        <p class="body-text">
+          The people who build extraordinary lives are not necessarily more
+          gifted. They had access to the right knowledge at the right time. They
+          had community that held them to a standard. They had tools that
+          respected their intelligence and their data. Progeta Technologies is
+          being built to provide exactly that — for everyone.
+        </p>
       </div>
     </div>
-  </div>
-</section>
+  </section>
 
-<!-- ═══════ SECTION 4 — THE FOUNDER'S DIRECTIVE ═══════ -->
-<section class="directive">
-  <div class="container">
-    <div class="directive__inner">
-      <div class="founders-directive">
-        <ScrollReveal>
-          <span class="eyebrow">THE FOUNDER'S DIRECTIVE</span>
-        </ScrollReveal>
-        <ScrollReveal delay={120}>
-          <h2 class="directive__heading">
-            <span class="directive__heading-l1">"Build with intention,</span>
-            <span class="directive__heading-l2">or not at all."</span>
+  <!-- ─── THE ORIGIN ───────────────────────────────────── -->
+  <section class="origin-section">
+    <div class="content-container origin-grid">
+      <div class="origin-left">
+        <span class="meta-tag">THE ORIGIN</span>
+        <h2 class="section-title">Founded in 2024.</h2>
+        <div class="origin-quote-box">
+          <p class="quote-text">
+            “The answer was not another platform. It was a different kind of
+            company — one built around a mission rather than a market.”
+          </p>
+        </div>
+      </div>
+      <div class="origin-right">
+        <p class="body-text">
+          The founding came from a simple observation about people with
+          something inside them — motivation, curiosity, an unwillingness to
+          settle — and systems around them that had no idea what to do with it.
+          Education that prepared people for compliance, not capability. Tools
+          that assumed you were a user, not a person. Communities that talked
+          about doing things without ever doing them.
+        </p>
+        <p class="body-text">
+          Three initiatives, each addressing a different dimension of the same
+          problem. The mission comes first. Everything else is built to serve
+          it.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── THE FOUNDER'S DIRECTIVE ──────────────────────── -->
+  <section class="directive-section">
+    <div class="content-container">
+      <div class="directive-card" data-theme="dark">
+        <div class="directive-header">
+          <span class="meta-tag-light">THE FOUNDER'S DIRECTIVE</span>
+          <h2 class="directive-title">
+            “Build with intention, or not at all.”
           </h2>
-        </ScrollReveal>
+        </div>
 
-        <ScrollReveal delay={240}>
-          <p class="directive__body">
+        <div class="directive-body">
+          <p>
             Progeta Technologies exists because we believe the current state of
             things is not final. Not for the world, and not for the people in
             it. We build for the person who looks at their life and thinks —
@@ -157,9 +198,7 @@
             someone else's definition. More by their own. The person who refuses
             to just complete their life and call it enough.
           </p>
-        </ScrollReveal>
-        <ScrollReveal delay={360}>
-          <p class="directive__body">
+          <p>
             Our work requires something specific from you — and you will know if
             you have it. It is for the person in the first month of college who
             has no idea what comes next but knows the standard path feels wrong.
@@ -167,756 +206,719 @@
             their own system. It is for anyone who has stopped being satisfied
             with the default version of their life.
           </p>
-        </ScrollReveal>
-        <ScrollReveal delay={480}>
-          <p class="directive__body">
+          <p>
             Every decision we make — every product we build, every person we
             admit to InnerCircle, every partnership we sign — is measured
             against the mission. Not against revenue, not against growth
             metrics, not against what the market wants this quarter. Against the
             mission. If it does not serve the mission, we do not build it.
           </p>
-        </ScrollReveal>
+        </div>
 
-        <ScrollReveal delay={680}>
-          <div class="founders-attribution">
-            <span class="founders-name">Anshum Srivastava</span>
-            <span class="founders-title"
+        <div class="directive-footer">
+          <div class="founder-info">
+            <span class="founder-name">Anshum Srivastava</span>
+            <span class="founder-role"
               >Founder, Progeta Technologies · Est. 2024</span
             >
           </div>
-        </ScrollReveal>
+        </div>
       </div>
     </div>
-  </div>
-</section>
+  </section>
 
-<!-- ═══════ SECTION 5 — THE THREE INITIATIVES ═══════ -->
-<section class="initiatives">
-  <div class="container">
-    <ScrollReveal>
-      <span class="eyebrow">HOW WE SHOW UP</span>
-      <h2 class="section-heading">Three initiatives. One mission.</h2>
-      <p class="initiatives__intro">
-        Each initiative addresses a different dimension of the same problem.
-        They are not separate products — they are three expressions of one
-        answer.
-      </p>
-    </ScrollReveal>
-
-    <div class="initiative-strips">
-      <ScrollReveal delay={100}>
-        <a href="/launchpad" class="i-strip i-strip--launchpad">
-          <span class="i-strip-index">01</span>
-          <div class="i-strip-body">
-            <span class="i-strip-label">EDUCATION</span>
-            <h3 class="i-strip-name">LaunchPad</h3>
-            <p class="i-strip-desc">
-              Campus programmes, certification tracks, workshops, and student
-              chapters. Real skills for people who want capability, not just
-              credentials.
-            </p>
-          </div>
-          <span class="i-strip-arrow">→</span>
-        </a>
-      </ScrollReveal>
-      <ScrollReveal delay={180}>
-        <a href="/selfos" class="i-strip i-strip--selfos">
-          <span class="i-strip-index">02</span>
-          <div class="i-strip-body">
-            <span class="i-strip-label">PRODUCT</span>
-            <h3 class="i-strip-name">SelfOS</h3>
-            <p class="i-strip-desc">
-              A personal operating system for people who want to run their life
-              the way they want to run it — intentionally, privately, and on
-              their own terms.
-            </p>
-          </div>
-          <span class="i-strip-arrow">→</span>
-        </a>
-      </ScrollReveal>
-      <ScrollReveal delay={260}>
-        <a href="/innercircle" class="i-strip i-strip--innercircle">
-          <span class="i-strip-index">03</span>
-          <div class="i-strip-body">
-            <span class="i-strip-label">COMMUNITY</span>
-            <h3 class="i-strip-name">InnerCircle</h3>
-            <p class="i-strip-desc">
-              A vetted circle of people who are serious about what they are
-              doing with their time, held to the standard of showing up and
-              contributing. Not a forum — a circle.
-            </p>
-          </div>
-          <span class="i-strip-arrow">→</span>
-        </a>
-      </ScrollReveal>
-    </div>
-
-    <!-- Fourth initiative — in planning -->
-    <ScrollReveal delay={500}>
-      <div class="initiative-future">
-        <span class="initiative-future-index">04</span>
+  <!-- ─── HOW WE SHOW UP (INITIATIVES) ─────────────────── -->
+  <section id="initiatives" class="initiatives-section">
+    <div class="content-container">
+      <div class="section-header-row">
         <div>
-          <span class="initiative-future-label">IN DEVELOPMENT</span>
-          <h3 class="initiative-future-name">"Something new."</h3>
-          <span class="initiative-future-status"
-            >ARCHITECTURAL PLANNING · Q4 2026 TARGET</span
-          >
+          <span class="meta-tag">HOW WE SHOW UP</span>
+          <h2 class="section-title">Three initiatives. One mission.</h2>
         </div>
-      </div>
-    </ScrollReveal>
-  </div>
-</section>
-
-<!-- ═══════ SECTION 6 — WHAT WE BELIEVE ═══════ -->
-<section class="beliefs">
-  <div class="container">
-    <ScrollReveal>
-      <span class="eyebrow">WHAT WE BELIEVE</span>
-      <h2 class="section-heading">The things we will not compromise on.</h2>
-    </ScrollReveal>
-
-    <div class="beliefs-grid">
-      {#each [{ num: "01", color: "#E05C20", text: "Every person carries something worth doing.", support: "You don\u2019t need a grand vision or a five-year plan. You just need to care about something. Start there." }, { num: "02", color: "#1A8FE3", text: "Access to growth should never be conditional.", support: "Geography, income, school quality — none of these should determine who receives the tools, knowledge, and community to grow." }, { num: "03", color: "#18C96A", text: "Safe environments are not optional — they are foundational.", support: "People cannot build with full capacity when they do not feel safe. We create the conditions before we expect the output." }, { num: "04", color: "var(--ink-3)", text: "Individual growth without social responsibility is incomplete.", support: "We help people build for themselves. And we ask them to build for others, too. Individual duty is the counterweight to individual sovereignty." }] as belief, i}
-        <ScrollReveal delay={100 + i * 80}>
-          <div class="belief-cell">
-            <span class="belief-num">{belief.num}</span>
-            <div class="belief-rule" style="background: {belief.color}"></div>
-            <p class="belief-statement">{belief.text}</p>
-            <p class="belief-support">{belief.support}</p>
-          </div>
-        </ScrollReveal>
-      {/each}
-    </div>
-  </div>
-</section>
-
-<!-- ═══════ SECTION 7 — THE FUTURE ═══════ -->
-<section class="future">
-  <div class="container">
-    <ScrollReveal>
-      <div class="future__inner">
-        <h2 class="future__heading">This is the beginning.</h2>
-        <div class="future__rule"></div>
-        <p class="future__body">
-          LaunchPad, SelfOS, and InnerCircle are the first three expressions of
-          this mission. There will be more. We build what the mission needs, not
-          what the market wants. As long as the gap exists between where people
-          are and where they could be, we have work to do.
+        <p class="section-subtext">
+          Each initiative addresses a different dimension of the same problem.
+          They are not separate products — they are three expressions of one
+          answer.
         </p>
-        <div class="mission-contact">
-          <span class="mission-contact-label">INQUIRIES</span>
-          <a href="mailto:operations@progeta.tech" class="mission-contact-email"
-            >operations@progeta.tech</a
-          >
-        </div>
       </div>
-    </ScrollReveal>
-  </div>
-</section>
+
+      <div class="initiatives-grid">
+        {#each initiatives as item}
+          <a href={item.link} class="initiative-card">
+            <div class="card-top">
+              <span class="init-num">{item.num}</span>
+              <span class="init-layer">{item.layer}</span>
+            </div>
+            <h3 class="init-title">{item.title}</h3>
+            <p class="init-desc">{item.description}</p>
+            <div class="card-footer">
+              <span class="view-link">Explore Initiative</span>
+              <Icon name="arrow_outward" size={18} />
+            </div>
+          </a>
+        {/each}
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── WHAT WE BELIEVE ──────────────────────────────── -->
+  <section class="beliefs-section">
+    <div class="content-container">
+      <div class="section-header-center">
+        <span class="meta-tag">WHAT WE BELIEVE</span>
+        <h2 class="section-title">The things we will not compromise on.</h2>
+        <p class="beliefs-subtext">
+          Principles aren't true when they are convenient. They are true when
+          sticking to them costs something.
+        </p>
+      </div>
+
+      <div class="beliefs-grid">
+        {#each beliefs as b}
+          <div class="belief-card">
+            <span class="belief-num">{b.num}</span>
+            <h3 class="belief-title">{b.title}</h3>
+            <p class="belief-desc">{b.description}</p>
+          </div>
+        {/each}
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── WHAT WE HAVE DONE SO FAR (DARK BAND) ──────────── -->
+  <section class="about-track-record" data-theme="dark">
+    <div class="content-container">
+      <div class="section-header-row">
+        <div>
+          <span class="meta-tag-dark mono">WHAT WE HAVE DONE SO FAR · TRACK RECORD</span>
+          <h2 class="section-title-dark">Built and shipped since 2024.</h2>
+        </div>
+        <a
+          href={LINKEDIN_COMPANY_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="linkedin-cta-dark"
+        >
+          <span>Progeta on LinkedIn</span>
+          <Icon name="arrow_outward" size={16} />
+        </a>
+      </div>
+
+      <div class="about-milestones-grid">
+        {#each operationalMilestones as m}
+          <article class="about-milestone-card">
+            <span class="milestone-meta mono">{m.period} · {m.category}</span>
+            <h3>{m.title}</h3>
+            <p>{m.detail}</p>
+            <a href={m.href} class="milestone-action">
+              <span>{m.ctaLabel}</span>
+              <Icon name="arrow_forward" size={15} />
+            </a>
+          </article>
+        {/each}
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── CLOSING MANIFESTO ────────────────────────────── -->
+  <section class="closing-section">
+    <div class="content-container closing-card">
+      <span class="meta-tag">THE WORK AHEAD</span>
+      <h2 class="closing-title">Standards hold only when someone builds to them.</h2>
+      <p class="closing-lead">
+        LaunchPad, SelfOS, and InnerCircle are three instruments built around
+        one premise: capability requires real systems, local-first tools, and
+        people who keep their word. Whether you are running an engineering
+        campus, preparing an organisation for DPDP accountability, or building
+        your own operating system—if you care about doing the work properly,
+        write to us.
+      </p>
+      <div class="closing-actions">
+        <a href="/contact" class="btn-primary">
+          <span>Start a Conversation</span>
+          <Icon name="arrow_forward" size={16} />
+        </a>
+        <a href="mailto:support@progeta.in" class="contact-email-link">
+          Direct correspondence: support@progeta.in
+        </a>
+      </div>
+    </div>
+  </section>
+</div>
 
 <style>
-  /* ═══════════════════════════════════════════════════
-     SHARED TOKENS
-     ═══════════════════════════════════════════════════ */
-  .container {
+  .about-page {
+    background-color: var(--ground, #ffffff);
+    color: var(--ink-1, #09090b);
+    font-family: var(--font-sans, system-ui, -apple-system, sans-serif);
+    min-height: 100vh;
+  }
+
+  .content-container {
     max-width: 1200px;
     margin: 0 auto;
-    padding: 0 clamp(20px, 4vw, 64px);
+    padding: 0 2rem;
   }
-  .eyebrow {
-    font-family: "DM Mono", monospace;
-    font-size: 10px;
-    letter-spacing: 0.18em;
+
+  /* ─── TAGS & LABELS ─── */
+  .meta-tag {
+    display: inline-block;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
     text-transform: uppercase;
-    color: var(--ink-3);
-    display: block;
+    color: #64748b;
+    margin-bottom: 0.75rem;
   }
-  .section-heading {
-    font-family: "Cormorant Garamond", Georgia, serif;
+
+  .meta-tag-light {
+    display: inline-block;
+    font-size: 0.75rem;
     font-weight: 700;
-    font-size: clamp(28px, 3.5vw, 44px);
-    line-height: 1;
-    letter-spacing: -0.025em;
-    color: #edf0ff;
-    margin-top: 16px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #94a3b8;
+    margin-bottom: 0.75rem;
   }
 
-  /* ═══════════════════════════════════════════════════
-     SECTION 1 — HERO
-     ═══════════════════════════════════════════════════ */
-  .hero {
-    min-height: 65vh;
-    display: flex;
-    align-items: flex-end;
-    padding-bottom: clamp(60px, 8vw, 100px);
-    position: relative;
-    overflow: hidden;
-  }
-  .hero__container {
-    position: relative;
-    z-index: 1;
+  /* ─── HERO ─── */
+  .about-hero {
+    padding: clamp(4rem, 8vw, 7rem) 0 3.5rem;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.07);
+    background: #ffffff;
   }
 
-  /* Ground line animation */
-  .hero__ground-line {
-    position: absolute;
-    bottom: 0;
-    left: 0;
-    height: 1px;
-    width: 0;
-    background: #0f1220;
-    transition: width 900ms cubic-bezier(0.76, 0, 0.24, 1);
-  }
-  .hero__ground-line.drawn {
-    width: 100%;
-  }
-
-  /* Eyebrow fade */
-  .hero__eyebrow {
-    opacity: 0;
-    transform: translateY(10px);
-    transition:
-      opacity 600ms ease,
-      transform 600ms ease;
-  }
-  .hero__eyebrow.visible {
-    opacity: 1;
-    transform: translateY(0);
-  }
-
-  /* Headline slide-up */
-  .hero__headline {
-    margin-top: 20px;
-    margin-bottom: 20px;
-  }
-  .hero__line-wrap {
-    display: block;
-    overflow: hidden;
-  }
-  .hero__line {
-    display: block;
-    font-family: "Cormorant Garamond", Georgia, serif;
+  .hero-title {
+    font-size: clamp(2.5rem, 5vw, 4.25rem);
     font-weight: 700;
-    font-size: clamp(52px, 8vw, 96px);
-    line-height: 0.9;
-    letter-spacing: -0.03em;
-    color: #edf0ff;
-    transform: translateY(110%);
-    transition: transform 700ms cubic-bezier(0.16, 1, 0.3, 1);
-  }
-  .hero__line.visible {
-    transform: translateY(0);
+    letter-spacing: -0.035em;
+    line-height: 1.1;
+    color: #09090b;
+    max-width: 900px;
+    margin: 0 0 1.75rem;
   }
 
-  /* Body fade */
-  .hero__body {
-    font-family: "DM Sans", sans-serif;
-    font-weight: 400;
-    font-size: clamp(15px, 1.5vw, 17px);
-    line-height: 1.78;
-    color: var(--ink-2);
-    max-width: 520px;
-    margin-top: 22px;
-    opacity: 0;
-    transition: opacity 600ms ease;
-  }
-  .hero__body.visible {
-    opacity: 1;
+  .hero-title .emphasis {
+    color: #475569;
+    font-weight: 600;
   }
 
-  /* Scroll indicator */
-  .hero__scroll-indicator {
-    position: absolute;
-    bottom: -40px;
-    left: 50%;
-    transform: translateX(-50%);
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 8px;
-    opacity: 0;
-    transition: opacity 400ms ease;
-  }
-  .hero__scroll-indicator.visible {
-    opacity: 1;
-  }
-  .hero__scroll-line {
-    width: 1px;
-    height: 32px;
-    background: #1e2440;
-  }
-  .hero__scroll-text {
-    font-family: "DM Mono", monospace;
-    font-size: 9px;
-    letter-spacing: 0.18em;
-    color: #1e2440;
+  .hero-lead {
+    font-size: clamp(1.15rem, 2vw, 1.35rem);
+    line-height: 1.6;
+    color: #475569;
+    max-width: 820px;
+    margin: 0 0 3.5rem;
   }
 
-  /* ═══════════════════════════════════════════════════
-     SECTION 2 — OBSERVATION
-     ═══════════════════════════════════════════════════ */
-  .observation {
-    background: var(--ground);
-    padding: clamp(80px, 11vw, 144px) 0;
-  }
-  .observation__grid {
+  .hero-metrics-bar {
     display: grid;
-    grid-template-columns: 42% 58%;
-    gap: 0 clamp(32px, 5vw, 72px);
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2rem;
+    padding-top: 2.5rem;
+    border-top: 1px solid rgba(0, 0, 0, 0.07);
+  }
+
+  .metric-num {
+    display: block;
+    font-size: 2.25rem;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    color: #09090b;
+    font-feature-settings: "tnum" 1;
+  }
+
+  .metric-label {
+    font-size: 0.85rem;
+    color: #64748b;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-top: 0.25rem;
+    display: block;
+  }
+
+  /* ─── OBSERVATION ─── */
+  .observation-section {
+    padding: clamp(4rem, 7vw, 6rem) 0;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.07);
+    background: #fbfcfd;
+  }
+
+  .observation-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.5fr;
+    gap: 4rem;
     align-items: start;
   }
-  .observation__rule {
-    width: 32px;
-    height: 2px;
-    background: var(--ink-3);
-    margin-top: 20px;
-  }
-  .observation__right p {
-    font-family: "DM Sans", sans-serif;
-    font-weight: 400;
-    font-size: 15px;
-    line-height: 1.82;
-    color: var(--ink-2);
-    margin-bottom: 1.6em;
-  }
-  .observation__right p:last-child {
-    margin-bottom: 0;
-  }
-  .highlight {
-    color: #edf0ff;
-  }
 
-  /* ═══════════════════════════════════════════════════
-     SECTION 3 — ORIGIN
-     ═══════════════════════════════════════════════════ */
-  .origin {
-    padding: clamp(80px, 11vw, 144px) 0;
-  }
-  .origin__inner {
-    position: relative;
-    overflow: hidden;
-    max-width: 720px;
-  }
-  .origin-year-watermark {
-    position: absolute;
-    top: clamp(-20px, -3vw, -40px);
-    right: 0;
-    font-family: "DM Mono", monospace;
+  .section-title {
+    font-size: clamp(1.85rem, 3.2vw, 2.5rem);
     font-weight: 700;
-    font-size: clamp(80px, 14vw, 160px);
-    color: var(--ground);
-    line-height: 1;
-    pointer-events: none;
-    user-select: none;
-    z-index: 0;
-    letter-spacing: -0.04em;
-  }
-  .origin__content {
-    position: relative;
-    z-index: 1;
-  }
-  .origin__content p {
-    font-family: "DM Sans", sans-serif;
-    font-weight: 400;
-    font-size: 15px;
-    line-height: 1.82;
-    color: var(--ink-2);
-    max-width: 640px;
-    margin-top: 1.6em;
+    letter-spacing: -0.03em;
+    line-height: 1.2;
+    color: #09090b;
+    margin: 0;
   }
 
-  /* ═══════════════════════════════════════════════════
-     SECTION 4 — FOUNDER'S DIRECTIVE
-     ═══════════════════════════════════════════════════ */
-  .directive {
-    background: #0c0e18;
-    padding: clamp(80px, 12vw, 140px) 0;
+  .lead-text {
+    font-size: 1.25rem;
+    line-height: 1.6;
+    font-weight: 500;
+    color: #09090b;
+    margin: 0 0 1.5rem;
   }
-  .directive__inner {
-    max-width: 680px;
-    margin: 0 auto;
+
+  .body-text {
+    font-size: 1.05rem;
+    line-height: 1.7;
+    color: #475569;
+    margin: 0 0 1.5rem;
   }
-  .founders-directive {
-    position: relative;
-    padding-left: clamp(28px, 4vw, 52px);
+
+  /* ─── ORIGIN ─── */
+  .origin-section {
+    padding: clamp(4rem, 7vw, 6rem) 0;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.07);
+    background: #ffffff;
   }
-  .founders-directive::before {
-    content: "";
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 2px;
-    height: 100%;
-    background: rgba(237, 240, 255, 0.15);
+
+  .origin-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.5fr;
+    gap: 4rem;
+    align-items: start;
   }
-  .directive__heading {
-    margin-top: 20px;
+
+  .origin-quote-box {
+    margin-top: 2rem;
+    padding: 1.75rem;
+    background: #f8fafc;
+    border-left: 3px solid #09090b;
+    border-radius: 0 6px 6px 0;
   }
-  .directive__heading-l1 {
+
+  .quote-text {
+    font-size: 1.1rem;
+    line-height: 1.55;
+    font-weight: 600;
+    color: #1e293b;
+    margin: 0;
+  }
+
+  /* ─── FOUNDER DIRECTIVE ─── */
+  .directive-section {
+    padding: clamp(4rem, 7vw, 6rem) 0;
+    background: #ffffff;
+  }
+
+  .directive-card {
+    background: #09090b;
+    color: #f8fafc;
+    border-radius: 12px;
+    padding: clamp(2.5rem, 5vw, 4.5rem);
+  }
+
+  .directive-title {
+    font-size: clamp(2rem, 3.5vw, 3rem);
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    line-height: 1.15;
+    color: #ffffff;
+    margin: 0 0 2rem;
+  }
+
+  .directive-body p {
+    font-size: 1.1rem;
+    line-height: 1.75;
+    color: #cbd5e1;
+    margin-bottom: 1.5rem;
+    max-width: 880px;
+  }
+
+  .directive-footer {
+    margin-top: 3rem;
+    padding-top: 2rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.15);
+  }
+
+  .founder-name {
     display: block;
-    font-family: "Cormorant Garamond", Georgia, serif;
-    font-weight: 400;
-    font-style: italic;
-    font-size: clamp(32px, 4.5vw, 52px);
-    line-height: 1.2;
-    color: #edf0ff;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: #ffffff;
+    letter-spacing: -0.01em;
   }
-  .directive__heading-l2 {
+
+  .founder-role {
     display: block;
-    font-family: "Cormorant Garamond", Georgia, serif;
-    font-weight: 400;
-    font-style: italic;
-    font-size: clamp(28px, 4vw, 46px);
-    line-height: 1.2;
-    color: #edf0ff;
+    font-size: 0.85rem;
+    color: #94a3b8;
+    margin-top: 0.25rem;
   }
-  .directive__body {
-    font-family: "Cormorant Garamond", Georgia, serif;
-    font-weight: 400;
-    font-style: italic;
-    font-size: clamp(17px, 2vw, 22px);
-    color: var(--ink-2);
-    line-height: 1.85;
-    max-width: 560px;
-    margin-top: 28px;
+
+  /* ─── INITIATIVES ─── */
+  .initiatives-section {
+    padding: clamp(4rem, 7vw, 6rem) 0;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.07);
+    background: #f8fafc;
   }
-  .founders-attribution {
-    margin-top: 36px;
-    padding-top: 28px;
-    border-top: 1px solid #0f1220;
+
+  .section-header-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+    align-items: flex-end;
+    margin-bottom: 3.5rem;
+  }
+
+  .section-subtext {
+    font-size: 1.1rem;
+    line-height: 1.6;
+    color: #64748b;
+    margin: 0;
+  }
+
+  .initiatives-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .initiative-card {
+    background: #ffffff;
+    border: 1px solid rgba(0, 0, 0, 0.08);
+    border-radius: 8px;
+    padding: 2rem;
     display: flex;
     flex-direction: column;
-    gap: 4px;
-  }
-  .founders-name {
-    font-family: "DM Sans", sans-serif;
-    font-weight: 400;
-    font-size: 15px;
-    color: #edf0ff;
-  }
-  .founders-title {
-    font-family: "DM Mono", monospace;
-    font-size: 10px;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: var(--ink-3);
-  }
-
-  /* ═══════════════════════════════════════════════════
-     SECTION 5 — INITIATIVES
-     ═══════════════════════════════════════════════════ */
-  .initiatives {
-    padding: clamp(80px, 11vw, 144px) 0;
-  }
-  .initiatives__intro {
-    font-family: "DM Sans", sans-serif;
-    font-weight: 400;
-    font-size: 15px;
-    color: var(--ink-2);
-    max-width: 540px;
-    margin-top: 14px;
-    line-height: 1.7;
-  }
-  .initiative-strips {
-    margin-top: 48px;
-  }
-
-  .i-strip {
-    display: grid;
-    grid-template-columns: 64px 1fr 48px;
-    align-items: center;
-    gap: 0 32px;
-    padding: clamp(28px, 4vw, 44px) 0;
-    border-top: 1px solid #0f1220;
     text-decoration: none;
-    position: relative;
-    overflow: hidden;
-    transition: background 0.25s ease;
-  }
-  .i-strip:last-of-type {
-    border-bottom: 1px solid #0f1220;
-  }
-  .i-strip:hover {
-    background: var(--ground);
-  }
-
-  .i-strip::before {
-    content: "";
-    position: absolute;
-    top: -1px;
-    left: 0;
-    height: 2px;
-    width: 0;
-    transition: width 0.5s cubic-bezier(0.76, 0, 0.24, 1);
-  }
-  .i-strip:hover::before {
-    width: 100%;
-  }
-  .i-strip--launchpad::before {
-    background: #e05c20;
-  }
-  .i-strip--selfos::before {
-    background: #1a8fe3;
-  }
-  .i-strip--innercircle::before {
-    background: #18c96a;
-  }
-
-  .i-strip-index {
-    font-family: "DM Mono", monospace;
-    font-size: 10px;
-    letter-spacing: 0.14em;
-    color: #1e2440;
-    align-self: start;
-    padding-top: 5px;
-  }
-  .i-strip-label {
-    display: block;
-    font-family: "DM Mono", monospace;
-    font-size: 9px;
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
-    color: var(--ink-3);
-    margin-bottom: 8px;
-  }
-  .i-strip-name {
-    font-family: "Cormorant Garamond", Georgia, serif;
-    font-weight: 700;
-    font-size: clamp(22px, 2.8vw, 34px);
-    color: #edf0ff;
-    margin: 0 0 10px 0;
-    line-height: 1;
-  }
-  .i-strip-desc {
-    font-family: "DM Sans", sans-serif;
-    font-weight: 400;
-    font-size: 14px;
-    line-height: 1.72;
-    color: var(--ink-2);
-    max-width: 540px;
-    margin: 0;
-  }
-  .i-strip-arrow {
-    font-size: 18px;
-    color: var(--ink-3);
-    opacity: 0;
-    transform: translateX(-8px);
     transition:
-      opacity 0.2s ease,
-      transform 0.2s ease;
-    justify-self: end;
-  }
-  .i-strip:hover .i-strip-arrow {
-    opacity: 1;
-    transform: translateX(0);
+      transform 0.2s ease,
+      box-shadow 0.2s ease,
+      border-color 0.2s ease;
   }
 
-  /* Fourth initiative (future) */
-  .initiative-future {
-    display: grid;
-    grid-template-columns: 64px 1fr;
-    gap: 0 32px;
-    padding: clamp(24px, 3.5vw, 36px) 0;
-    border-top: 1px dashed #0f1220;
-    opacity: 0.5;
-    margin-top: 0;
-  }
-  .initiative-future-index {
-    font-family: "DM Mono", monospace;
-    font-size: 10px;
-    letter-spacing: 0.14em;
-    color: #1e2440;
-    padding-top: 5px;
-    align-self: start;
-  }
-  .initiative-future-label {
-    display: block;
-    font-family: "DM Mono", monospace;
-    font-size: 9px;
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
-    color: #1e2440;
-    margin-bottom: 8px;
-  }
-  .initiative-future-name {
-    font-family: "Cormorant Garamond", Georgia, serif;
-    font-weight: 400;
-    font-style: italic;
-    font-size: clamp(18px, 2.2vw, 26px);
-    color: var(--ink-3);
-    margin: 0 0 8px 0;
-    line-height: 1;
-  }
-  .initiative-future-status {
-    font-family: "DM Mono", monospace;
-    font-size: 10px;
-    letter-spacing: 0.12em;
-    color: #1e2440;
+  .initiative-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.04);
+    border-color: rgba(0, 0, 0, 0.2);
   }
 
-  /* ═══════════════════════════════════════════════════
-     SECTION 6 — BELIEFS
-     ═══════════════════════════════════════════════════ */
-  .beliefs {
-    background: var(--ground);
-    padding: clamp(80px, 11vw, 144px) 0;
+  .card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.25rem;
   }
+
+  .init-num {
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: #94a3b8;
+  }
+
+  .init-layer {
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: #475569;
+    background: #f1f5f9;
+    padding: 0.2rem 0.5rem;
+    border-radius: 4px;
+  }
+
+  .init-title {
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: #09090b;
+    margin: 0 0 0.75rem;
+    letter-spacing: -0.02em;
+  }
+
+  .init-desc {
+    font-size: 0.95rem;
+    line-height: 1.6;
+    color: #64748b;
+    flex-grow: 1;
+    margin: 0 0 1.75rem;
+  }
+
+  .card-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 44px;
+    padding-top: 1rem;
+    border-top: 1px solid rgba(0, 0, 0, 0.06);
+    color: #09090b;
+    font-size: 0.85rem;
+    font-weight: 600;
+  }
+
+  .view-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+
+  /* ─── BELIEFS ─── */
+  .beliefs-section {
+    padding: clamp(4rem, 7vw, 6rem) 0;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.07);
+    background: #ffffff;
+  }
+
+  .section-header-center {
+    text-align: center;
+    max-width: 720px;
+    margin: 0 auto 3.5rem;
+  }
+
+  .beliefs-subtext {
+    font-size: 1.1rem;
+    color: #64748b;
+    margin: 0.75rem 0 0;
+  }
+
   .beliefs-grid {
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 1px;
-    background: #0f1220;
-    margin-top: 48px;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 2rem;
   }
-  .belief-cell {
-    background: var(--ground);
-    padding: clamp(28px, 4vw, 44px);
-    transition: background 0.2s ease;
+
+  .belief-card {
+    padding: 2.25rem;
+    background: #fbfcfd;
+    border: 1px solid rgba(0, 0, 0, 0.07);
+    border-radius: 8px;
   }
-  .belief-cell:hover {
-    background: #0c0e18;
-  }
+
   .belief-num {
-    font-family: "DM Mono", monospace;
-    font-size: 10px;
-    letter-spacing: 0.14em;
-    color: #1e2440;
-    display: block;
+    display: inline-block;
+    font-size: 1.25rem;
+    font-weight: 800;
+    color: #09090b;
+    margin-bottom: 1.25rem;
+    font-feature-settings: "tnum" 1;
   }
-  .belief-rule {
-    width: 24px;
-    height: 2px;
-    margin: 12px 0 18px 0;
+
+  .belief-title {
+    font-size: 1.15rem;
+    font-weight: 700;
+    line-height: 1.4;
+    color: #09090b;
+    margin: 0 0 0.85rem;
   }
-  .belief-statement {
-    font-family: "DM Sans", sans-serif;
-    font-weight: 400;
-    font-size: clamp(15px, 1.6vw, 17px);
-    color: #edf0ff;
-    line-height: 1.45;
-    margin: 0 0 10px 0;
-  }
-  .belief-support {
-    font-family: "DM Sans", sans-serif;
-    font-weight: 400;
-    font-size: 13px;
-    color: var(--ink-2);
-    line-height: 1.68;
+
+  .belief-desc {
+    font-size: 0.95rem;
+    line-height: 1.6;
+    color: #64748b;
     margin: 0;
   }
 
-  /* ═══════════════════════════════════════════════════
-     SECTION 7 — FUTURE
-     ═══════════════════════════════════════════════════ */
-  .future {
-    padding: clamp(80px, 11vw, 144px) 0;
-  }
-  .future__inner {
-    max-width: 580px;
-    margin: 0 auto;
-    text-align: center;
-  }
-  .future__heading {
-    font-family: "Cormorant Garamond", Georgia, serif;
-    font-weight: 700;
-    font-size: clamp(28px, 3.5vw, 44px);
-    color: #edf0ff;
-    line-height: 0.95;
-  }
-  .future__rule {
-    width: 40px;
-    height: 1px;
-    background: var(--ink-3);
-    margin: 22px auto 28px;
-  }
-  .future__body {
-    font-family: "Cormorant Garamond", Georgia, serif;
-    font-weight: 400;
-    font-style: italic;
-    font-size: clamp(17px, 2vw, 22px);
-    color: var(--ink-2);
-    line-height: 1.85;
-    max-width: 520px;
-    margin: 0 auto;
-  }
-  .mission-contact {
-    margin-top: 36px;
-    font-family: "DM Mono", monospace;
-    font-size: 11px;
-    letter-spacing: 0.14em;
-    text-align: center;
-  }
-  .mission-contact-label {
-    color: #1e2440;
-    display: block;
-    margin-bottom: 6px;
-    text-transform: uppercase;
-  }
-  .mission-contact-email {
-    color: var(--ink-3);
-    text-decoration: none;
-    transition: color 0.2s ease;
-  }
-  .mission-contact-email:hover {
-    color: #edf0ff;
+  /* ─── CLOSING ─── */
+  .closing-section {
+    padding: clamp(4rem, 7vw, 6rem) 0;
+    background: #ffffff;
   }
 
-  /* ═══════════════════════════════════════════════════
-     RESPONSIVE
-     ═══════════════════════════════════════════════════ */
-  @media (max-width: 640px) {
-    .hero__line {
-      font-size: clamp(40px, 9vw, 52px);
-      line-height: 0.97;
-    }
-    .observation__grid {
+  .closing-card {
+    text-align: center;
+    max-width: 800px;
+    margin: 0 auto;
+  }
+
+  .closing-title {
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    color: #09090b;
+    margin: 0 0 1.25rem;
+  }
+
+  .closing-lead {
+    font-size: 1.15rem;
+    line-height: 1.7;
+    color: #475569;
+    margin: 0 0 2.5rem;
+  }
+
+  .closing-actions {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.25rem;
+  }
+
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: #09090b;
+    color: #ffffff;
+    font-weight: 600;
+    font-size: 0.95rem;
+    padding: 0.85rem 1.75rem;
+    border-radius: 6px;
+    text-decoration: none;
+    transition: background 0.2s ease;
+  }
+
+  .btn-primary:hover {
+    background: #27272a;
+  }
+
+  .contact-email-link {
+    color: #64748b;
+    font-size: 0.9rem;
+    text-decoration: none;
+  }
+
+  .contact-email-link:hover {
+    color: #09090b;
+    text-decoration: underline;
+  }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 860px) {
+    .observation-grid,
+    .origin-grid,
+    .section-header-row {
       grid-template-columns: 1fr;
-      gap: 24px 0;
+      gap: 2rem;
     }
-    .origin-year-watermark {
-      font-size: clamp(60px, 18vw, 80px);
+
+    .hero-metrics-bar {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.5rem;
     }
-    .directive__heading-l1 {
-      font-size: clamp(26px, 6vw, 36px);
+  }
+
+  @media (max-width: 560px) {
+    .content-container {
+      padding: 0 1.25rem;
     }
-    .directive__heading-l2 {
-      font-size: clamp(22px, 5vw, 32px);
-    }
-    .directive__body {
-      font-size: clamp(16px, 4vw, 19px);
-    }
-    .founders-directive {
-      padding-left: 20px;
-    }
-    .i-strip {
-      grid-template-columns: 1fr;
-      gap: 12px 0;
-    }
-    .i-strip-index {
-      display: block;
-      margin-bottom: 4px;
-    }
-    .i-strip-arrow {
-      display: none;
-    }
-    .i-strip {
-      padding: 24px 0;
-    }
-    .initiative-future {
+
+    .hero-metrics-bar {
       grid-template-columns: 1fr;
     }
-    .initiative-future-index {
-      margin-bottom: 4px;
-    }
-    .beliefs-grid {
+  }
+
+  .studio-editorial-frame {
+    margin: 3rem 0 0;
+    border: 1px solid #e4e4e7;
+    border-radius: 14px;
+    overflow: hidden;
+    background: #f8fafc;
+  }
+
+  .studio-editorial-frame img {
+    display: block;
+    width: 100%;
+    max-height: 440px;
+    object-fit: cover;
+  }
+
+  .studio-editorial-frame figcaption {
+    padding: 0.75rem 1rem;
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+    color: #52525b;
+    border-top: 1px solid #e4e4e7;
+  }
+
+  .about-track-record {
+    background: #09090b;
+    color: #ffffff;
+    padding: 5.5rem 0;
+    border-top: 1px solid #27272a;
+    border-bottom: 1px solid #27272a;
+  }
+
+  .meta-tag-dark {
+    display: inline-block;
+    font-size: 0.75rem;
+    letter-spacing: 0.12em;
+    color: #a1a1aa;
+    margin-bottom: 0.75rem;
+  }
+
+  .section-title-dark {
+    font-family: var(--font-display, "Outfit", sans-serif);
+    font-size: clamp(1.85rem, 3vw, 2.5rem);
+    font-weight: 700;
+    margin: 0;
+    color: #ffffff;
+  }
+
+  .linkedin-cta-dark {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 44px;
+    padding: 0.65rem 1.25rem;
+    border-radius: 9999px;
+    background: #ffffff;
+    color: #09090b;
+    font-size: 0.875rem;
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .about-milestones-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.5rem;
+    margin-top: 2.5rem;
+  }
+
+  .about-milestone-card {
+    background: #111114;
+    border: 1px solid #27272a;
+    border-radius: 14px;
+    padding: 1.75rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .milestone-meta {
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+    color: #a1a1aa;
+  }
+
+  .about-milestone-card h3 {
+    margin: 0;
+    font-family: var(--font-display, "Outfit", sans-serif);
+    font-size: 1.2rem;
+    color: #ffffff;
+  }
+
+  .about-milestone-card p {
+    margin: 0;
+    color: #d4d4d8;
+    font-size: 0.94rem;
+    line-height: 1.6;
+  }
+
+  .milestone-action {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    gap: 0.4rem;
+    margin-top: auto;
+    padding-top: 0.5rem;
+    color: #ffffff;
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  @media (max-width: 800px) {
+    .about-milestones-grid {
       grid-template-columns: 1fr;
-    }
-    .belief-cell {
-      padding: 24px 20px;
-    }
-    .future__body {
-      font-size: clamp(16px, 4vw, 18px);
     }
   }
 </style>

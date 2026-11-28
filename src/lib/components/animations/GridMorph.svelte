@@ -89,9 +89,9 @@
         ctx.arc(dot.currentX, dot.currentY, 1, 0, Math.PI * 2);
 
         if (isAccent) {
-          ctx.fillStyle = `rgba(192, 57, 43, ${pulse + 0.2})`;
+          ctx.fillStyle = `rgba(100, 100, 100, ${pulse + 0.2})`;
         } else {
-          ctx.fillStyle = `rgba(242, 240, 236, ${pulse})`;
+          ctx.fillStyle = `rgba(242, 242, 242, ${pulse})`;
         }
         ctx.fill();
       }

@@ -1,10 +1,10 @@
 <script lang="ts">
   import { onMount } from 'svelte';
   import { goto } from '$app/navigation';
-  import { page } from '$app/stores';
+  import { page } from '$app/state';
   import { auth } from '$lib/stores/auth.svelte';
   import BrandMark from '$lib/components/site/BrandMark.svelte';
-  import Button from '$lib/components/ui/Button.svelte';
+  import Icon from '$lib/components/ui/Icon.svelte';
 
   let { children } = $props();
 
@@ -12,19 +12,19 @@
   let sidebarCollapsed = $state(false);
 
   const navItems = [
-    { label: 'Dashboard', icon: 'grid', href: '/selfos/app' },
-    { label: 'Tasks', icon: 'check-square', href: '/selfos/app/tasks' },
+    { label: 'Dashboard', icon: 'grid_view', href: '/selfos/app' },
+    { label: 'Tasks', icon: 'check_box', href: '/selfos/app/tasks' },
     { label: 'Habits', icon: 'repeat', href: '/selfos/app/habits' },
     { label: 'Goals', icon: 'target', href: '/selfos/app/goals' },
-    { label: 'Focus', icon: 'clock', href: '/selfos/app/focus' },
-    { label: 'Finance', icon: 'wallet', href: '/selfos/app/finance' },
-    { label: 'Vitals', icon: 'heart', href: '/selfos/app/vitals' },
-    { label: 'Notes', icon: 'file-text', href: '/selfos/app/notes' },
-    { label: 'Journal', icon: 'book', href: '/selfos/app/journal' },
+    { label: 'Focus', icon: 'schedule', href: '/selfos/app/focus' },
+    { label: 'Finance', icon: 'account_balance_wallet', href: '/selfos/app/finance' },
+    { label: 'Vitals', icon: 'favorite', href: '/selfos/app/vitals' },
+    { label: 'Notes', icon: 'description', href: '/selfos/app/notes' },
+    { label: 'Journal', icon: 'menu_book', href: '/selfos/app/journal' },
   ];
 
   function isActive(href: string): boolean {
-    const pathname = $page.url.pathname;
+    const pathname = page.url.pathname;
     if (href === '/selfos/app') return pathname === '/selfos/app';
     return pathname.startsWith(href);
   }
@@ -66,21 +66,27 @@
       <BrandMark size="md" />
       <h2 class="mode-selector__heading">How do you want to run SelfOS?</h2>
       <div class="mode-selector__cards">
-        <button class="mode-card" onclick={selectLocal}>
+        <button type="button" class="mode-card" onclick={selectLocal}>
           <h3 class="mode-card__title">Local Only</h3>
           <p class="mode-card__desc">
             No account. Your data stays on this device.
             Works offline. No sync.
           </p>
-          <span class="mode-card__action">Start locally →</span>
+          <span class="mode-card__action">
+            <span>Start locally</span>
+            <Icon name="arrow_forward" size={16} />
+          </span>
         </button>
-        <button class="mode-card" onclick={selectCloud}>
+        <button type="button" class="mode-card" onclick={selectCloud}>
           <h3 class="mode-card__title">With an Account</h3>
           <p class="mode-card__desc">
             Sync across devices. Sign in with Supabase.
             Your data is encrypted and backed up.
           </p>
-          <span class="mode-card__action">Sign in →</span>
+          <span class="mode-card__action">
+            <span>Sign in</span>
+            <Icon name="arrow_forward" size={16} />
+          </span>
         </button>
       </div>
     </div>
@@ -93,14 +99,8 @@
         {#if !sidebarCollapsed}
           <BrandMark size="sm" href="/selfos/app" />
         {/if}
-        <button class="sidebar__toggle" onclick={() => sidebarCollapsed = !sidebarCollapsed} aria-label="Toggle sidebar">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-            {#if sidebarCollapsed}
-              <polyline points="9 18 15 12 9 6"/>
-            {:else}
-              <polyline points="15 18 9 12 15 6"/>
-            {/if}
-          </svg>
+        <button type="button" class="sidebar__toggle" onclick={() => sidebarCollapsed = !sidebarCollapsed} aria-label="Toggle sidebar">
+          <Icon name={sidebarCollapsed ? "chevron_right" : "chevron_left"} size={18} />
         </button>
       </div>
 
@@ -112,7 +112,7 @@
             class:sidebar__item--active={isActive(item.href)}
             title={sidebarCollapsed ? item.label : undefined}
           >
-            <span class="sidebar__icon">{item.icon.charAt(0).toUpperCase()}</span>
+            <Icon name={item.icon} size={18} />
             {#if !sidebarCollapsed}
               <span class="sidebar__label">{item.label}</span>
             {/if}
@@ -121,8 +121,8 @@
       </nav>
 
       <div class="sidebar__bottom">
-        <button class="sidebar__item" onclick={handleSignOut}>
-          <span class="sidebar__icon">×</span>
+        <button type="button" class="sidebar__item" onclick={handleSignOut}>
+          <Icon name="logout" size={18} />
           {#if !sidebarCollapsed}
             <span class="sidebar__label">Sign Out</span>
           {/if}
@@ -139,12 +139,12 @@
     <nav class="bottom-nav">
       {#each navItems.slice(0, 4) as item}
         <a href={item.href} class="bottom-nav__item" class:bottom-nav__item--active={isActive(item.href)}>
-          <span class="bottom-nav__icon">{item.icon.charAt(0).toUpperCase()}</span>
+          <Icon name={item.icon} size={18} />
           <span class="bottom-nav__label">{item.label}</span>
         </a>
       {/each}
       <a href="/selfos/app" class="bottom-nav__item">
-        <span class="bottom-nav__icon">⋯</span>
+        <Icon name="more_horiz" size={18} />
         <span class="bottom-nav__label">More</span>
       </a>
     </nav>

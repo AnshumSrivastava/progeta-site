@@ -152,21 +152,21 @@
             <div class="module-icon">
               {#if mod.icon === "dashboard"}
                 <svg width="28" height="28" viewBox="0 0 28 28" fill="none"
-                  ><circle cx="8" cy="10" r="2" fill="#424870" /><circle
+                  ><circle cx="8" cy="10" r="2" fill="#444444" /><circle
                     cx="14"
                     cy="10"
                     r="2"
-                    fill="#1A8FE3"
-                  /><circle cx="20" cy="10" r="2" fill="#424870" /><circle
+                    fill="#AAAAAA"
+                  /><circle cx="20" cy="10" r="2" fill="#444444" /><circle
                     cx="8"
                     cy="18"
                     r="2"
-                    fill="#424870"
-                  /><circle cx="14" cy="18" r="2" fill="#424870" /><circle
+                    fill="#444444"
+                  /><circle cx="14" cy="18" r="2" fill="#444444" /><circle
                     cx="20"
                     cy="18"
                     r="2"
-                    fill="#424870"
+                    fill="#444444"
                   /></svg
                 >
               {:else if mod.icon === "tasks"}
@@ -176,21 +176,21 @@
                     y1="10"
                     x2="24"
                     y2="10"
-                    stroke="#1A8FE3"
+                    stroke="#AAAAAA"
                     stroke-width="2"
-                  /><circle cx="8" cy="10" r="2" fill="#1A8FE3" /><line
+                  /><circle cx="8" cy="10" r="2" fill="#AAAAAA" /><line
                     x1="8"
                     y1="14"
                     x2="20"
                     y2="14"
-                    stroke="#424870"
+                    stroke="#444444"
                     stroke-width="2"
                   /><line
                     x1="8"
                     y1="18"
                     x2="16"
                     y2="18"
-                    stroke="#424870"
+                    stroke="#444444"
                     stroke-width="2"
                   /></svg
                 >
@@ -198,12 +198,12 @@
                 <svg width="28" height="28" viewBox="0 0 28 28" fill="none"
                   ><path
                     d="M14 6 A 8 8 0 1 1 6 14"
-                    stroke="#1A8FE3"
+                    stroke="#AAAAAA"
                     stroke-width="2"
                     stroke-linecap="round"
                   /><path
                     d="M14 6 A 8 8 0 0 0 6 14"
-                    stroke="#424870"
+                    stroke="#444444"
                     stroke-width="2"
                     stroke-dasharray="2 4"
                     stroke-linecap="round"
@@ -215,15 +215,15 @@
                     cx="14"
                     cy="14"
                     r="8"
-                    stroke="#424870"
+                    stroke="#444444"
                     stroke-width="1.5"
                   /><circle
                     cx="14"
                     cy="14"
                     r="5"
-                    stroke="#1A8FE3"
+                    stroke="#AAAAAA"
                     stroke-width="1.5"
-                  /><circle cx="14" cy="14" r="2" fill="#1A8FE3" /></svg
+                  /><circle cx="14" cy="14" r="2" fill="#AAAAAA" /></svg
                 >
               {:else if mod.icon === "focus"}
                 <svg width="28" height="28" viewBox="0 0 28 28" fill="none"
@@ -231,11 +231,11 @@
                     cx="14"
                     cy="14"
                     r="9"
-                    stroke="#424870"
+                    stroke="#444444"
                     stroke-width="1.5"
                   /><path
                     d="M14 5 A 9 9 0 0 1 23 14 L 14 14 Z"
-                    fill="#1A8FE3"
+                    fill="#AAAAAA"
                   /></svg
                 >
               {:else if mod.icon === "finance"}
@@ -245,14 +245,14 @@
                     y1="18"
                     x2="24"
                     y2="18"
-                    stroke="#424870"
+                    stroke="#444444"
                     stroke-width="2"
                   /><line
                     x1="18"
                     y1="18"
                     x2="24"
                     y2="10"
-                    stroke="#1A8FE3"
+                    stroke="#AAAAAA"
                     stroke-width="2"
                   /></svg
                 >
@@ -260,7 +260,7 @@
                 <svg width="28" height="28" viewBox="0 0 28 28" fill="none"
                   ><path
                     d="M4 16 L 8 10 L 12 18 L 18 6 L 24 16"
-                    stroke="#1A8FE3"
+                    stroke="#AAAAAA"
                     stroke-width="2"
                     stroke-linejoin="round"
                     fill="none"
@@ -274,40 +274,40 @@
                     width="16"
                     height="18"
                     rx="1"
-                    stroke="#424870"
+                    stroke="#444444"
                     stroke-width="1.5"
                   /><line
                     x1="9"
                     y1="10"
                     x2="19"
                     y2="10"
-                    stroke="#1A8FE3"
+                    stroke="#AAAAAA"
                     stroke-width="1.5"
                   /><line
                     x1="9"
                     y1="14"
                     x2="15"
                     y2="14"
-                    stroke="#1A8FE3"
+                    stroke="#AAAAAA"
                     stroke-width="1.5"
-                  /><path d="M6 23 L 10 19 L 6 19 Z" fill="#424870" /></svg
+                  /><path d="M6 23 L 10 19 L 6 19 Z" fill="#444444" /></svg
                 >
               {:else if mod.icon === "journal"}
                 <svg width="28" height="28" viewBox="0 0 28 28" fill="none"
                   ><path
                     d="M14 6 L 6 8 L 6 22 L 14 20 Z"
-                    stroke="#424870"
+                    stroke="#444444"
                     stroke-width="1.5"
                   /><path
                     d="M14 6 L 22 8 L 22 22 L 14 20 Z"
-                    stroke="#1A8FE3"
+                    stroke="#AAAAAA"
                     stroke-width="1.5"
                   /><line
                     x1="14"
                     y1="6"
                     x2="14"
                     y2="20"
-                    stroke="#1A8FE3"
+                    stroke="#AAAAAA"
                     stroke-width="1.5"
                   /></svg
                 >
@@ -530,7 +530,7 @@
     font-size: 10px;
     letter-spacing: 0.18em;
     text-transform: uppercase;
-    color: #424870;
+    color: #444444;
     display: block;
     margin-bottom: 24px;
   }
@@ -538,7 +538,7 @@
     text-align: center;
   }
   .selfos-section-heading {
-    font-family: "Cormorant Garamond", serif;
+    font-family: var(--font-display);
     font-weight: 700;
     font-size: clamp(30px, 4vw, 48px);
     color: #edf0ff;
@@ -548,7 +548,7 @@
     font-family: "DM Sans", sans-serif;
     font-weight: 300;
     font-size: 15px;
-    color: #8890bb;
+    color: #888888;
     max-width: 560px;
     margin: 0;
     line-height: 1.7;
@@ -578,7 +578,7 @@
   }
   .heading-part-1 {
     display: block;
-    font-family: "Cormorant Garamond", serif;
+    font-family: var(--font-display);
     font-weight: 700;
     font-size: clamp(44px, 6vw, 72px);
     line-height: 0.93;
@@ -587,7 +587,7 @@
   }
   .heading-part-2 {
     display: block;
-    font-family: "Cormorant Garamond", serif;
+    font-family: var(--font-display);
     font-weight: 700;
     font-size: clamp(48px, 6.5vw, 78px);
     line-height: 0.93;
@@ -597,7 +597,7 @@
     font-family: "DM Sans", sans-serif;
     font-weight: 300;
     font-size: clamp(15px, 1.5vw, 17px);
-    color: #8890bb;
+    color: #888888;
     max-width: 480px;
     margin: 0;
     line-height: 1.7;
@@ -640,7 +640,7 @@
     transition: background 0.2s ease;
   }
   .selfos-ghost-cta:hover {
-    background: rgba(26, 143, 227, 0.08);
+    background: rgba(140, 140, 140, 0.08);
   }
 
   .alpha-badge {
@@ -669,7 +669,7 @@
     font-family: "DM Mono", monospace;
     font-size: 10px;
     letter-spacing: 0.12em;
-    color: #424870;
+    color: #444444;
   }
   .alpha-text a {
     color: #1a8fe3;
@@ -723,7 +723,7 @@
 
   /* ── 2. MODES ── */
   .selfos-modes {
-    background: #07090f;
+    background: #070707;
     padding: clamp(80px, 11vw, 144px) 0;
   }
   .mode-split {
@@ -774,11 +774,11 @@
     margin-top: 8px;
   }
   .mode-or {
-    font-family: "Cormorant Garamond", Georgia, serif;
+    font-family: var(--font-display);
     font-style: italic;
     font-weight: 300;
     font-size: 18px;
-    color: #1e2440;
+    color: #222222;
     margin: 8px 0;
   }
   .mode-panel {
@@ -805,7 +805,7 @@
     font-family: "DM Sans", sans-serif;
     font-weight: 300;
     font-size: 14px;
-    color: #8890bb;
+    color: #888888;
     line-height: 1.75;
     margin: 0;
   }
@@ -817,7 +817,7 @@
   .mode-features li {
     font-family: "DM Mono", monospace;
     font-size: 10px;
-    color: #424870;
+    color: #444444;
     line-height: 2.2;
     text-transform: uppercase;
     letter-spacing: 0.1em;
@@ -830,7 +830,7 @@
     font-family: "DM Sans", sans-serif;
     font-weight: 300;
     font-size: 13px;
-    color: #424870;
+    color: #444444;
     font-style: italic;
     margin-top: 16px;
     padding-top: 16px;
@@ -886,7 +886,7 @@
     height: 100%;
   }
   .module-card:hover {
-    background: #07090f;
+    background: #070707;
   }
   .module-card::before {
     content: "";
@@ -911,7 +911,7 @@
     font-family: "DM Mono", monospace;
     font-size: 9px;
     letter-spacing: 0.12em;
-    color: #1e2440;
+    color: #222222;
   }
   .module-name {
     font-family: "DM Sans", sans-serif;
@@ -925,7 +925,7 @@
     font-weight: 300;
     font-size: 13px;
     line-height: 1.65;
-    color: #8890bb;
+    color: #888888;
     flex: 1;
     margin: 0;
   }
@@ -947,14 +947,14 @@
     font-family: "DM Sans", sans-serif;
     font-weight: 300;
     font-size: 13px;
-    color: #424870;
+    color: #444444;
     text-align: center;
     margin-top: 28px;
   }
 
   .dashboard-callout {
     margin-top: 48px;
-    background: #07090f;
+    background: #070707;
     border-left: 2px solid #1a8fe3;
     padding: 28px 32px;
     display: grid;
@@ -977,7 +977,7 @@
     padding-top: 4px;
   }
   .dashboard-callout-heading {
-    font-family: "Cormorant Garamond", Georgia, serif;
+    font-family: var(--font-display);
     font-weight: 700;
     font-size: clamp(20px, 2.4vw, 28px);
     color: #edf0ff;
@@ -988,18 +988,18 @@
     font-weight: 300;
     font-size: 14px;
     line-height: 1.75;
-    color: #8890bb;
+    color: #888888;
     margin: 0;
     max-width: 600px;
   }
 
   /* ── 4. MANIFESTO ── */
   .selfos-manifesto {
-    background: #07090f;
+    background: #070707;
     padding: clamp(80px, 11vw, 144px) 0;
   }
   .selfos-manifesto__heading {
-    font-family: "Cormorant Garamond", serif;
+    font-family: var(--font-display);
     font-weight: 700;
     font-size: clamp(32px, 4.5vw, 52px);
     text-align: center;
@@ -1017,7 +1017,7 @@
     margin: 24px auto 32px;
   }
   .selfos-manifesto__body {
-    font-family: "Cormorant Garamond", serif;
+    font-family: var(--font-display);
     font-style: italic;
     font-weight: 300;
     font-size: clamp(17px, 2vw, 22px);
@@ -1051,7 +1051,7 @@
     font-size: 10px;
     letter-spacing: 0.14em;
     text-transform: uppercase;
-    color: #424870;
+    color: #444444;
   }
 
   /* ── 5. STATUS ── */
@@ -1097,7 +1097,7 @@
     font-family: "DM Sans", sans-serif;
     font-weight: 300;
     font-size: 14px;
-    color: #8890bb;
+    color: #888888;
     line-height: 2;
     display: flex;
     gap: 12px;
@@ -1116,7 +1116,7 @@
     font-family: "DM Sans", sans-serif;
     font-weight: 300;
     font-size: 14px;
-    color: #424870;
+    color: #444444;
     max-width: 560px;
     margin-top: 28px;
     line-height: 1.6;
@@ -1131,7 +1131,7 @@
 
   /* ── 6. CLOSING CTA ── */
   .selfos-cta-section {
-    background: #0c0e18;
+    background: #0C0C0C;
     padding: clamp(80px, 11vw, 144px) 0;
     position: relative;
     overflow: hidden;
@@ -1167,7 +1167,7 @@
     background: transparent;
   }
   .closing-cta--ghost:hover {
-    background: rgba(26, 143, 227, 0.08);
+    background: rgba(140, 140, 140, 0.08);
   }
 
   .cta-label {
@@ -1180,7 +1180,7 @@
     color: rgba(2, 4, 8, 0.6);
   }
   .closing-cta--ghost .cta-label {
-    color: #424870;
+    color: #444444;
   }
 
   .cta-action {
@@ -1207,14 +1207,14 @@
     color: rgba(2, 4, 8, 0.55);
   }
   .closing-cta--ghost .cta-sub {
-    color: #424870;
+    color: #444444;
   }
 
   .roadmap-signal {
     font-family: "DM Sans", sans-serif;
     font-weight: 300;
     font-size: 13px;
-    color: #424870;
+    color: #444444;
     text-align: center;
     margin: 32px auto 0;
     max-width: 400px;

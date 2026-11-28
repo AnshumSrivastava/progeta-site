@@ -166,7 +166,7 @@
                                     <ul class="track-links">
                                         {#each relatedTracks as track}
                                             <li>
-                                                <a href="/tracks/{track.id}"
+                                                <a href="/launchpad#tracks"
                                                     >{track.title} →</a
                                                 >
                                             </li>
@@ -179,7 +179,7 @@
                                     </p>
                                 {/if}
                                 <a
-                                    href="/launchpad/workshops"
+                                    href="/workshops"
                                     class="workshop-cta"
                                     >Take this as a standalone workshop →</a
                                 >
@@ -218,10 +218,10 @@
         margin-bottom: 16px;
     }
     .section-heading {
-        font-family: "Cormorant Garamond", serif;
+        font-family: var(--font-display);
         font-weight: 700;
         font-size: clamp(24px, 3vw, 36px);
-        color: #edf0ff;
+        color: #FFFFFF;
         margin-bottom: 16px;
     }
 
@@ -234,7 +234,7 @@
     .module-header {
         position: relative;
         padding-bottom: 48px;
-        border-bottom: 1px solid #0f1220;
+        border-bottom: 1px solid var(--border-1);
         margin-bottom: 64px;
     }
     .module-watermark {
@@ -258,7 +258,7 @@
     .breadcrumb {
         font-family: "DM Mono", monospace;
         font-size: 10px;
-        color: #1e2440;
+        color: var(--border-2);
         letter-spacing: 0.12em;
         display: block;
         margin-bottom: 16px;
@@ -266,18 +266,18 @@
     .cat-tag {
         font-family: "DM Mono", monospace;
         font-size: 10px;
-        color: #e05c20;
+        color: #FFFFFF;
         letter-spacing: 0.12em;
         text-transform: uppercase;
         display: block;
         margin-bottom: 16px;
     }
     .md-title {
-        font-family: "Cormorant Garamond", serif;
+        font-family: var(--font-display);
         font-weight: 700;
         font-size: clamp(32px, 4.5vw, 56px);
         line-height: 1;
-        color: #edf0ff;
+        color: #FFFFFF;
         letter-spacing: -0.03em;
         margin-bottom: 16px;
     }
@@ -315,7 +315,7 @@
         display: grid;
         grid-template-columns: repeat(2, 1fr);
         gap: 1px;
-        background: #0f1220;
+        background: var(--border-1);
         margin-top: 32px;
     }
     @media (max-width: 640px) {
@@ -334,7 +334,7 @@
         width: 6px;
         height: 6px;
         border-radius: 50%;
-        background: #e05c20;
+        background: #FFFFFF;
         flex-shrink: 0;
         margin-top: 6px;
     }
@@ -342,7 +342,7 @@
         font-family: "DM Sans", sans-serif;
         font-weight: 400;
         font-size: 14px;
-        color: #edf0ff;
+        color: #FFFFFF;
         line-height: 1.6;
     }
 
@@ -358,7 +358,7 @@
         font-size: 11px;
         letter-spacing: 0.08em;
         padding: 6px 14px;
-        border: 1px solid #171b30;
+        border: 1px solid #171717;
         border-radius: 3px;
         color: var(--ink-2);
     }
@@ -383,7 +383,7 @@
         justify-content: space-between;
         align-items: baseline;
         padding: 10px 0;
-        border-bottom: 1px solid #0f1220;
+        border-bottom: 1px solid var(--border-1);
     }
     .meta-row:last-child {
         border-bottom: none;
@@ -397,7 +397,7 @@
     .meta-value {
         font-family: "DM Sans", sans-serif;
         font-size: 14px;
-        color: #edf0ff;
+        color: #FFFFFF;
     }
 
     .track-links {
@@ -410,11 +410,11 @@
     .track-links a {
         font-family: "DM Sans", sans-serif;
         font-size: 14px;
-        color: #edf0ff;
+        color: #FFFFFF;
         text-decoration: none;
     }
     .track-links a:hover {
-        color: #e05c20;
+        color: #FFFFFF;
     }
     .meta-note {
         font-family: "DM Sans", sans-serif;
@@ -427,7 +427,7 @@
         font-family: "DM Mono", monospace;
         font-size: 10px;
         letter-spacing: 0.1em;
-        color: #e05c20;
+        color: #FFFFFF;
         text-decoration: none;
     }
     .workshop-cta:hover {
@@ -445,7 +445,7 @@
         letter-spacing: 0.1em;
     }
     .back-link:hover {
-        color: #e05c20;
+        color: #FFFFFF;
     }
 
     /* 404 */
@@ -459,15 +459,15 @@
         gap: 16px;
     }
     .md-404 h1 {
-        font-family: "Cormorant Garamond", serif;
+        font-family: var(--font-display);
         font-weight: 700;
         font-size: 36px;
-        color: #edf0ff;
+        color: #FFFFFF;
     }
     .md-404 a {
         font-family: "DM Mono", monospace;
         font-size: 11px;
-        color: #e05c20;
+        color: #FFFFFF;
         text-decoration: none;
     }
 </style>

@@ -189,11 +189,11 @@
         font-size: 9px;
         letter-spacing: 0.18em;
         text-transform: uppercase;
-        color: #424870;
+        color: #444444;
         margin-bottom: 16px;
     }
     .sq-question {
-        font-family: "Cormorant Garamond", Georgia, serif;
+        font-family: var(--font-display);
         font-weight: 700;
         font-size: clamp(22px, 3.5vw, 32px);
         color: #edf0ff;
@@ -214,8 +214,8 @@
     }
     .mirror-col {
         padding: 20px;
-        background: #07090f;
-        border: 1px solid #171b30;
+        background: #070707;
+        border: 1px solid #171717;
         border-radius: 4px;
         transition: border-color 0.15s;
     }
@@ -223,13 +223,13 @@
         border-color: #18c96a;
     }
     .mirror-col.wrong {
-        border-color: #e05c20;
+        border-color: #FFFFFF;
     }
     .mirror-label {
         font-family: "DM Mono", monospace;
         font-size: 12px;
         font-weight: 700;
-        color: #424870;
+        color: #444444;
         display: block;
         margin-bottom: 10px;
     }
@@ -237,7 +237,7 @@
         font-family: "DM Sans", sans-serif;
         font-weight: 300;
         font-size: 13px;
-        color: #8890bb;
+        color: #888888;
         line-height: 1.7;
         margin: 0;
     }
@@ -252,10 +252,10 @@
     }
     .sq-option {
         padding: 14px 18px;
-        border: 1px solid #171b30;
+        border: 1px solid #171717;
         border-radius: 4px;
-        background: #07090f;
-        color: #8890bb;
+        background: #070707;
+        color: #888888;
         font-family: "DM Mono", monospace;
         font-size: 12px;
         letter-spacing: 0.1em;
@@ -284,7 +284,7 @@
         font-weight: 300;
         font-size: 14px;
         line-height: 1.72;
-        color: #8890bb;
+        color: #888888;
         margin: 0;
     }
     .sq-reveal-text strong {
@@ -305,6 +305,6 @@
         cursor: pointer;
     }
     .sq-continue:hover {
-        background: rgba(237, 240, 255, 0.04);
+        background: rgba(240, 240, 240, 0.04);
     }
 </style>

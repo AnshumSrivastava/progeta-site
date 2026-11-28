@@ -1,338 +1,282 @@
-<script>
-    import { allModules } from "$lib/content/modules";
-    import ScrollReveal from "$lib/components/animations/ScrollReveal.svelte";
+<script lang="ts">
+  import SEO from "$lib/components/seo/SEO.svelte";
+  import Icon from "$lib/components/ui/Icon.svelte";
+  import { allModules } from "$lib/content/modules";
 
-    let typeFilter = "all";
-    let categoryFilter = "all";
+  let typeFilter = $state("all");
+  let categoryFilter = $state("all");
 
-    const techCategories = [
-        "Offensive Security",
-        "GRC & Strategy",
-        "Future Tech & AI",
-    ];
-    const profCategories = [
-        "Communication",
-        "Management & Business",
-        "EQ & Leadership",
-    ];
+  const techCategories = ["Offensive Security", "GRC & Strategy", "Future Tech & AI"];
+  const profCategories = ["Communication", "Management & Business", "EQ & Leadership"];
 
-    $: visibleCategories =
-        typeFilter === "Soft Skills"
-            ? profCategories
-            : typeFilter === "Technical"
-              ? techCategories
-              : [];
+  let visibleCategories = $derived(
+    typeFilter === "Soft Skills"
+      ? profCategories
+      : typeFilter === "Technical"
+        ? techCategories
+        : []
+  );
 
-    $: showCategoryRow = typeFilter !== "all";
+  let filteredModules = $derived(
+    allModules.filter((m) => {
+      const matchesType = typeFilter === "all" || m.type === typeFilter;
+      const matchesCat = categoryFilter === "all" || (m.category && m.category === categoryFilter);
+      return matchesType && matchesCat;
+    })
+  );
 
-    $: filteredModules = allModules.filter((m) => {
-        const matchesType = typeFilter === "all" || m.type === typeFilter;
-        const matchesCat =
-            categoryFilter === "all" ||
-            (m.category && m.category === categoryFilter);
-        return matchesType && matchesCat;
-    });
+  function setType(t: string) {
+    typeFilter = t;
+    categoryFilter = "all";
+  }
 
-    function setType(t) {
-        typeFilter = t;
-        categoryFilter = "all";
-    }
-    function setCat(c) {
-        categoryFilter = c;
-    }
+  function setCat(c: string) {
+    categoryFilter = c;
+  }
 
-    function getLink(mod) {
-        return `/modules/${mod.type === "Technical" ? "technical" : "soft_skills"}/${mod.id}`;
-    }
+  function getLink(mod: { id: string | number; type?: string }) {
+    return `/modules/${mod.type === "Technical" ? "technical" : "soft_skills"}/${mod.id}`;
+  }
 
-    $: techCount = allModules.filter((m) => m.type === "Technical").length;
-    $: profCount = allModules.filter((m) => m.type === "Soft Skills").length;
+  let techCount = $derived(allModules.filter((m) => m.type === "Technical").length);
+  let profCount = $derived(allModules.filter((m) => m.type === "Soft Skills").length);
 </script>
 
-<svelte:head>
-    <title>Module Catalog | LaunchPad — Progeta Technologies</title>
-    <meta
-        name="description"
-        content="{techCount} technical modules. {profCount} professional modules. The complete LaunchPad curriculum."
-    />
-</svelte:head>
+<SEO
+  title="Curriculum Modules — Progeta Technologies"
+  description="The complete Progeta Technologies LaunchPad curriculum across technical security and professional engineering modules."
+  canonical="https://www.progeta.in/modules"
+/>
 
-<!-- ═══ HERO ═══ -->
-<section class="mod-hero">
-    <div class="container">
-        <ScrollReveal>
-            <span class="eyebrow">MODULE CATALOG · LAUNCHPAD</span>
-        </ScrollReveal>
-        <ScrollReveal delay={100}>
-            <h1 class="mod-hero__heading">
-                {techCount} technical modules.<br />{profCount} professional modules.<br
-                />Every one live.
-            </h1>
-        </ScrollReveal>
-        <ScrollReveal delay={200}>
-            <p class="mod-hero__body">
-                This is the full LaunchPad curriculum. Every module is a focused
-                unit of instruction. Modules combine into tracks — or you can
-                take individual workshops. Filter by category to find what you
-                need.
-            </p>
-        </ScrollReveal>
+<div class="archive-container" data-theme="light">
+  <header class="archive-header">
+    <div class="header-meta mono">
+      <Icon name="grid_view" size={16} />
+      <span>CURRICULUM INDEX</span>
     </div>
-</section>
 
-<!-- ═══ CATALOG ═══ -->
-<section class="mod-catalog">
-    <div class="container--wide">
-        <div class="filter-bar">
-            <div class="filter-row">
-                {#each [{ key: "all", label: "ALL" }, { key: "Technical", label: "TECHNICAL" }, { key: "Soft Skills", label: "PROFESSIONAL" }] as btn}
-                    <button
-                        class="filter-btn"
-                        class:active={typeFilter === btn.key}
-                        on:click={() => setType(btn.key)}>{btn.label}</button
-                    >
-                {/each}
-            </div>
-            {#if showCategoryRow}
-                <div class="filter-row">
-                    <button
-                        class="filter-btn"
-                        class:active={categoryFilter === "all"}
-                        on:click={() => setCat("all")}>ALL</button
-                    >
-                    {#each visibleCategories as cat}
-                        <button
-                            class="filter-btn"
-                            class:active={categoryFilter === cat}
-                            on:click={() => setCat(cat)}
-                            >{cat.toUpperCase()}</button
-                        >
-                    {/each}
-                </div>
-            {/if}
-        </div>
+    <h1 class="archive-title">Knowledge Archives.</h1>
 
-        <div class="modules-grid">
-            {#each filteredModules as mod (mod.id + mod.type)}
-                <a href={getLink(mod)} class="module-card">
-                    <span class="module-card-cat">{mod.category || "Core"}</span
-                    >
-                    <span class="module-card-num">#{mod.id}</span>
-                    <h3 class="module-card-name">{mod.title}</h3>
-                    {#if mod.goal}
-                        <p class="module-card-desc">{mod.goal}</p>
-                    {/if}
-                    <span class="module-card-type">{mod.type}</span>
-                </a>
-            {/each}
-
-            {#if filteredModules.length === 0}
-                <div class="empty-state">
-                    <p>No modules match this filter.</p>
-                    <button
-                        class="reset-btn"
-                        on:click={() => {
-                            typeFilter = "all";
-                            categoryFilter = "all";
-                        }}>Clear Filters</button
-                    >
-                </div>
-            {/if}
-        </div>
+    <div class="archive-stats mono">
+      <span>{techCount} Technical Modules</span>
+      <span>·</span>
+      <span>{profCount} Professional Modules</span>
     </div>
-</section>
+  </header>
+
+  <section class="archive-body">
+    <div class="filter-console">
+      <div class="filter-group">
+        <span class="filter-label mono">TYPE</span>
+        <button type="button" class="filter-btn mono" class:active={typeFilter === "all"} onclick={() => setType("all")}>All</button>
+        <button type="button" class="filter-btn mono" class:active={typeFilter === "Technical"} onclick={() => setType("Technical")}>Technical</button>
+        <button type="button" class="filter-btn mono" class:active={typeFilter === "Soft Skills"} onclick={() => setType("Soft Skills")}>Professional</button>
+      </div>
+
+      {#if visibleCategories.length > 0}
+        <div class="filter-group">
+          <span class="filter-label mono">CATEGORY</span>
+          <button type="button" class="filter-btn mono" class:active={categoryFilter === "all"} onclick={() => setCat("all")}>All</button>
+          {#each visibleCategories as cat}
+            <button type="button" class="filter-btn mono" class:active={categoryFilter === cat} onclick={() => setCat(cat)}>{cat}</button>
+          {/each}
+        </div>
+      {/if}
+    </div>
+
+    <div class="data-grid">
+      {#each filteredModules as mod (mod.id + (mod.type ?? ""))}
+        <a href={getLink(mod)} class="data-card">
+          <div class="card-header">
+            <span class="card-id mono">#{mod.id}</span>
+            <span class="card-type mono">
+              <Icon name="terminal" size={14} />
+              <span>{mod.type}</span>
+            </span>
+          </div>
+          <h2 class="card-title">{mod.title}</h2>
+          {#if mod.goal}
+            <p class="card-desc">{mod.goal}</p>
+          {/if}
+          <div class="card-footer mono">
+            <Icon name="layers" size={14} />
+            <span>{mod.category || "Core"}</span>
+          </div>
+        </a>
+      {/each}
+    </div>
+
+    {#if filteredModules.length === 0}
+      <div class="empty-state">
+        <p class="mono">No modules match the active filters.</p>
+        <button
+          type="button"
+          class="clear-btn mono"
+          onclick={() => {
+            typeFilter = "all";
+            categoryFilter = "all";
+          }}
+        >
+          Reset Filters
+        </button>
+      </div>
+    {/if}
+  </section>
+</div>
 
 <style>
-    .container {
-        max-width: 1200px;
-        margin: 0 auto;
-        padding: 0 clamp(20px, 4vw, 64px);
-    }
-    .container--wide {
-        max-width: 1400px;
-        margin: 0 auto;
-        padding: 0 clamp(20px, 4vw, 48px);
-    }
-    .eyebrow {
-        font-family: "DM Mono", monospace;
-        font-size: 10px;
-        letter-spacing: 0.18em;
-        text-transform: uppercase;
-        color: var(--ink-3);
-        display: block;
-        margin-bottom: 16px;
-    }
+  .archive-container {
+    max-width: var(--w-wide, 1140px);
+    margin: 0 auto;
+    padding: clamp(6.5rem, 10vw, 8.5rem) 1.5rem 5rem;
+    background: var(--ground, #ffffff);
+    color: var(--ink-1, #09090b);
+  }
 
-    /* ── HERO ── */
-    .mod-hero {
-        min-height: 44vh;
-        display: flex;
-        align-items: flex-end;
-        background: #020408;
-        padding: clamp(80px, 11vw, 144px) 0 clamp(48px, 6vw, 80px);
-    }
-    .mod-hero__heading {
-        font-family: "Cormorant Garamond", serif;
-        font-weight: 700;
-        font-size: clamp(40px, 5.5vw, 64px);
-        line-height: 0.93;
-        color: #edf0ff;
-        letter-spacing: -0.03em;
-        margin-bottom: 16px;
-    }
-    .mod-hero__body {
-        font-family: "DM Sans", sans-serif;
-        font-weight: 400;
-        font-size: 15px;
-        color: var(--ink-2);
-        max-width: 480px;
-        line-height: 1.75;
-    }
+  .archive-header {
+    margin-bottom: 3rem;
+    padding-bottom: 2rem;
+    border-bottom: 1px solid var(--border-subtle, rgba(0, 0, 0, 0.12));
+  }
 
-    /* ── CATALOG ── */
-    .mod-catalog {
-        background: #020408;
-        padding: clamp(40px, 5vw, 64px) 0 clamp(80px, 11vw, 144px);
-    }
+  .header-meta {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    font-size: 11px;
+    color: var(--ink-4);
+    margin-bottom: 1rem;
+  }
 
-    .filter-bar {
-        display: flex;
-        flex-direction: column;
-        gap: 10px;
-        margin-bottom: 40px;
-    }
-    .filter-row {
-        display: flex;
-        gap: 8px;
-        flex-wrap: wrap;
-    }
-    .filter-btn {
-        font-family: "DM Mono", monospace;
-        font-size: 10px;
-        letter-spacing: 0.14em;
-        text-transform: uppercase;
-        padding: 7px 14px;
-        border: 1px solid #171b30;
-        border-radius: 3px;
-        background: transparent;
-        color: var(--ink-3);
-        cursor: pointer;
-        transition: all 0.18s;
-    }
-    .filter-btn:hover {
-        border-color: #e05c20;
-        color: #edf0ff;
-    }
-    .filter-btn.active {
-        border-color: #e05c20;
-        color: #edf0ff;
-        background: rgba(224, 92, 32, 0.08);
-    }
+  .archive-title {
+    font-family: var(--font-display);
+    font-size: clamp(2.25rem, 6.5vw, 5.25rem);
+    font-weight: 600;
+    line-height: 1.06;
+    letter-spacing: -0.035em;
+    margin: 0 0 1.25rem;
+  }
 
-    .modules-grid {
-        display: grid;
-        grid-template-columns: repeat(3, 1fr);
-        gap: 1px;
-        background: #0f1220;
-    }
-    @media (max-width: 960px) {
-        .modules-grid {
-            grid-template-columns: repeat(2, 1fr);
-        }
-    }
-    @media (max-width: 480px) {
-        .modules-grid {
-            grid-template-columns: 1fr;
-        }
-    }
+  .archive-stats {
+    display: flex;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+    font-size: 11.5px;
+    color: var(--ink-3);
+  }
 
-    .module-card {
-        background: #020408;
-        padding: 24px 22px;
-        text-decoration: none;
-        display: flex;
-        flex-direction: column;
-        gap: 8px;
-        transition: background 0.18s;
-        position: relative;
-        overflow: hidden;
-    }
-    .module-card:hover {
-        background: var(--ground);
-    }
-    .module-card::before {
-        content: "";
-        position: absolute;
-        top: 0;
-        left: 0;
-        width: 0;
-        height: 1px;
-        background: #e05c20;
-        transition: width 0.4s cubic-bezier(0.76, 0, 0.24, 1);
-    }
-    .module-card:hover::before {
-        width: 100%;
-    }
+  .filter-console {
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+    margin-bottom: 2.5rem;
+  }
 
-    .module-card-cat {
-        font-family: "DM Mono", monospace;
-        font-size: 9px;
-        letter-spacing: 0.12em;
-        text-transform: uppercase;
-        color: var(--ink-3);
-    }
-    .module-card-num {
-        font-family: "DM Mono", monospace;
-        font-size: 9px;
-        letter-spacing: 0.1em;
-        color: #1e2440;
-    }
-    .module-card-name {
-        font-family: "DM Sans", sans-serif;
-        font-weight: 500;
-        font-size: 15px;
-        color: #edf0ff;
-        line-height: 1.3;
-    }
-    .module-card-desc {
-        font-family: "DM Sans", sans-serif;
-        font-weight: 400;
-        font-size: 13px;
-        line-height: 1.6;
-        color: var(--ink-2);
-        flex: 1;
-    }
-    .module-card-type {
-        font-family: "DM Mono", monospace;
-        font-size: 9px;
-        letter-spacing: 0.1em;
-        text-transform: uppercase;
-        padding: 2px 7px;
-        border: 1px solid #0f1220;
-        border-radius: 3px;
-        color: var(--ink-3);
-        align-self: flex-start;
-        margin-top: 4px;
-    }
+  .filter-group {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+  }
 
-    .empty-state {
-        grid-column: 1 / -1;
-        text-align: center;
-        padding: 80px 20px;
-        background: #020408;
-        color: var(--ink-2);
-        font-family: "DM Sans", sans-serif;
-    }
-    .reset-btn {
-        margin-top: 16px;
-        font-family: "DM Mono", monospace;
-        font-size: 10px;
-        letter-spacing: 0.12em;
-        background: transparent;
-        border: 1px solid #e05c20;
-        color: #e05c20;
-        padding: 8px 16px;
-        border-radius: 3px;
-        cursor: pointer;
-    }
+  .filter-label {
+    font-size: 10.5px;
+    color: var(--ink-4);
+    margin-right: 0.35rem;
+  }
+
+  .filter-btn {
+    min-height: 44px;
+    padding: 0 1rem;
+    border-radius: 9999px;
+    border: 1px solid var(--border-subtle, rgba(0, 0, 0, 0.12));
+    background: var(--ground, #ffffff);
+    color: var(--ink-3);
+    font-size: 11.5px;
+    cursor: pointer;
+    transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+  }
+
+  .filter-btn.active {
+    background: var(--ink-1, #09090b);
+    color: var(--ground, #ffffff);
+    border-color: var(--ink-1, #09090b);
+  }
+
+  .data-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 310px), 1fr));
+    gap: 1.25rem;
+  }
+
+  .data-card {
+    display: flex;
+    flex-direction: column;
+    padding: 1.5rem;
+    border-radius: 14px;
+    border: 1px solid var(--border-subtle, rgba(0, 0, 0, 0.12));
+    background: var(--surface-2, #ffffff);
+    text-decoration: none;
+    color: var(--ink-1);
+    transition: border-color 0.18s ease, transform 0.18s ease;
+  }
+
+  .data-card:hover {
+    border-color: var(--ink-1);
+    transform: translateY(-2px);
+  }
+
+  .card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 11px;
+    color: var(--ink-4);
+    margin-bottom: 0.85rem;
+  }
+
+  .card-type {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+  }
+
+  .card-title {
+    font-size: 1.15rem;
+    font-weight: 600;
+    margin: 0 0 0.65rem;
+  }
+
+  .card-desc {
+    font-size: 0.9rem;
+    line-height: 1.55;
+    color: var(--ink-3);
+    margin: 0 0 1.25rem;
+    flex: 1;
+  }
+
+  .card-footer {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 11px;
+    color: var(--ink-4);
+    padding-top: 0.85rem;
+    border-top: 1px solid var(--border-hairline);
+  }
+
+  .empty-state {
+    text-align: center;
+    padding: 4rem 1rem;
+  }
+
+  .clear-btn {
+    margin-top: 1rem;
+    min-height: 44px;
+    padding: 0 1.25rem;
+    border-radius: 9999px;
+    border: 1px solid var(--ink-1);
+    background: transparent;
+    cursor: pointer;
+  }
 </style>

@@ -1,0 +1,12 @@
+{
+  "id": "dsa",
+  "name": "Data Structures & Algorithms",
+  "slug": "dsa",
+  "tagline": "Think computationally. Solve anything.",
+  "description": "The foundation of technical problem-solving — arrays, trees, graphs, dynamic programming, and system design. Coming to LaunchPad soon.",
+  "icon": "GitBranch",
+  "status": "coming-soon",
+  "accentColor": "#818CF8",
+  "order": 3,
+  "tracks": []
+}

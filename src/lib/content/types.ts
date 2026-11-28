@@ -6,7 +6,7 @@ export interface Module {
     tools?: string;
     skills?: string;
     concepts?: string;
-    type: 'Technical' | 'Soft Skills';
+    type?: 'Technical' | 'Soft Skills';
     syllabus?: { title: string; desc: string }[];
     toolDetails?: { name: string; desc: string }[];
 }
@@ -45,7 +45,7 @@ export interface Event {
 }
 
 export interface Article {
-    id: number;
+    id: string | number;
     title: string;
     category: string;
     author: string;

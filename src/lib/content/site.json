@@ -1,0 +1,50 @@
+{
+  "name": "Progeta Technologies",
+  "tagline": "Growth is engineered, not accidental.",
+  "mission": "To help people realise and achieve their dreams and goals.",
+  "domain": "progeta.in",
+  "email": "operations@progeta.in",
+  "founded": 2024,
+  "stats": [
+    { "value": "1,250+", "label": "Members" },
+    { "value": "8", "label": "Active Chapters" },
+    { "value": "54", "label": "Modules" },
+    { "value": "6", "label": "Career Tracks" }
+  ],
+  "testimonials": [
+    {
+      "id": "t1",
+      "quote": "Progeta didn't just teach me to code; they taught me how to think like an engineer and act like a leader.",
+      "author": "Anshum S.",
+      "role": "SOC Analyst"
+    }
+  ],
+  "beliefs": [
+    {
+      "num": "01",
+      "statement": "Every person carries something worth doing.",
+      "support": "You don't need a grand vision or a five-year plan. You just need to care about something. Start there."
+    },
+    {
+      "num": "02",
+      "statement": "Access to growth should never be conditional.",
+      "support": "Geography, income, school quality — none of these should determine who receives the tools, knowledge, and community to grow."
+    },
+    {
+      "num": "03",
+      "statement": "Safe environments are not optional — they are foundational.",
+      "support": "People cannot build with full capacity when they do not feel safe. We create the conditions before we expect the output."
+    },
+    {
+      "num": "04",
+      "statement": "Individual growth without social responsibility is incomplete.",
+      "support": "We help people build for themselves. And we ask them to build for others, too."
+    }
+  ],
+  "seo": {
+    "defaultTitle": "Progeta Technologies",
+    "defaultDescription": "An ecosystem for people serious about their growth. LaunchPad teaches what you need to know. InnerCircle puts the right people around you. SelfOS gives you sovereignty over your trajectory.",
+    "twitterHandle": "@progetatech",
+    "ogImage": "/og-image.png"
+  }
+}

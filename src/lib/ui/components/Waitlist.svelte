@@ -174,7 +174,7 @@
         align-items: center;
         justify-content: center;
         gap: 0.75rem;
-        color: #10b981; /* Emerald */
+        color: #AAAAAA; /* Emerald */
         font-weight: 500;
         padding: 0.5rem 0;
     }

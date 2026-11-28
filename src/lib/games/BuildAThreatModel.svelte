@@ -120,10 +120,10 @@
 
     function getNodeColor(type: string) {
         return type === "asset"
-            ? "#1A8FE3"
+            ? "#AAAAAA"
             : type === "threat"
-              ? "#E05C20"
-              : "#18C96A";
+              ? "#FFFFFF"
+              : "#BBBBBB";
     }
 </script>
 
@@ -147,7 +147,7 @@
                 connectMode = false;
             }}
         >
-            <span class="tm-dot" style="background: #1A8FE3;"></span> ADD ASSET
+            <span class="tm-dot" style="background: #AAAAAA;"></span> ADD ASSET
         </button>
         <button
             class="tm-btn"
@@ -157,7 +157,7 @@
                 connectMode = false;
             }}
         >
-            <span class="tm-dot" style="background: #E05C20;"></span> ADD THREAT
+            <span class="tm-dot" style="background: #FFFFFF;"></span> ADD THREAT
         </button>
         <button
             class="tm-btn"
@@ -167,7 +167,7 @@
                 connectMode = false;
             }}
         >
-            <span class="tm-dot" style="background: #18C96A;"></span> ADD CONTROL
+            <span class="tm-dot" style="background: #BBBBBB;"></span> ADD CONTROL
         </button>
         <button
             class="tm-btn"
@@ -218,7 +218,7 @@
                     <text
                         x={(from.x + to.x) / 2}
                         y={(from.y + to.y) / 2 - 6}
-                        fill="#424870"
+                        fill="#444444"
                         font-size="9"
                         text-anchor="middle"
                         font-family="DM Mono, monospace">{conn.label}</text
@@ -314,7 +314,7 @@
         font-size: 9px;
         letter-spacing: 0.18em;
         text-transform: uppercase;
-        color: #424870;
+        color: #444444;
         display: block;
         margin-bottom: 16px;
     }
@@ -322,9 +322,9 @@
         width: 100%;
         background: transparent;
         border: none;
-        border-bottom: 1px solid #171b30;
+        border-bottom: 1px solid #171717;
         color: #edf0ff;
-        font-family: "Cormorant Garamond", Georgia, serif;
+        font-family: var(--font-display);
         font-size: 24px;
         padding: 8px 0;
         outline: none;
@@ -335,7 +335,7 @@
         border-bottom-color: var(--game-accent, #1a8fe3);
     }
     .model-name::placeholder {
-        color: #1e2440;
+        color: #222222;
     }
 
     .tm-toolbar {
@@ -349,10 +349,10 @@
         font-size: 9px;
         letter-spacing: 0.1em;
         padding: 8px 12px;
-        border: 1px solid #171b30;
+        border: 1px solid #171717;
         border-radius: 3px;
         background: transparent;
-        color: #424870;
+        color: #444444;
         cursor: pointer;
         display: flex;
         align-items: center;
@@ -360,8 +360,8 @@
     }
     .tm-btn:hover,
     .tm-btn.active {
-        border-color: #424870;
-        color: #8890bb;
+        border-color: #444444;
+        color: #888888;
     }
     .tm-dot {
         width: 8px;
@@ -373,8 +373,8 @@
         width: 100%;
         background: transparent;
         border: none;
-        border-bottom: 1px solid #171b30;
-        color: #8890bb;
+        border-bottom: 1px solid #171717;
+        color: #888888;
         font-family: "DM Mono", monospace;
         font-size: 11px;
         padding: 6px 0;
@@ -385,7 +385,7 @@
     .instruction {
         font-family: "DM Mono", monospace;
         font-size: 10px;
-        color: #424870;
+        color: #444444;
         margin: 0 0 8px 0;
     }
 
@@ -416,14 +416,14 @@
     .tm-empty p {
         font-family: "DM Mono", monospace;
         font-size: 11px;
-        color: #1e2440;
+        color: #222222;
     }
 
     .tm-node {
         position: absolute;
         transform: translate(-50%, -50%);
         padding: 8px 12px;
-        background: #07090f;
+        background: #070707;
         border: 1px solid;
         border-radius: 4px;
         cursor: pointer;
@@ -436,7 +436,7 @@
         box-shadow: 0 0 12px rgba(255, 255, 255, 0.04);
     }
     .tm-node.selected {
-        box-shadow: 0 0 0 2px rgba(26, 143, 227, 0.3);
+        box-shadow: 0 0 0 2px rgba(140, 140, 140, 0.3);
     }
     .tm-node-type {
         font-family: "DM Mono", monospace;
@@ -452,8 +452,8 @@
     }
 
     .edit-panel {
-        background: #07090f;
-        border: 1px solid #171b30;
+        background: #070707;
+        border: 1px solid #171717;
         padding: 12px;
         border-radius: 4px;
         margin-top: 12px;
@@ -461,7 +461,7 @@
     .edit-label {
         font-family: "DM Mono", monospace;
         font-size: 9px;
-        color: #424870;
+        color: #444444;
         display: block;
         margin-bottom: 6px;
     }
@@ -469,7 +469,7 @@
         width: 100%;
         background: transparent;
         border: none;
-        border-bottom: 1px solid #171b30;
+        border-bottom: 1px solid #171717;
         color: #edf0ff;
         font-family: "DM Sans", sans-serif;
         font-size: 14px;
@@ -493,7 +493,7 @@
         font-family: "DM Mono", monospace;
         font-size: 10px;
         letter-spacing: 0.1em;
-        color: #424870;
+        color: #444444;
     }
 
     .si-btn {
@@ -504,16 +504,16 @@
         border-radius: 3px;
         background: transparent;
         cursor: pointer;
-        color: #424870;
-        border: 1px solid #171b30;
+        color: #444444;
+        border: 1px solid #171717;
     }
     .si-btn.primary {
         color: var(--game-accent, #1a8fe3);
         border-color: var(--game-accent, #1a8fe3);
     }
     .si-btn.danger {
-        color: #e05c20;
-        border-color: #e05c20;
+        color: #FFFFFF;
+        border-color: #FFFFFF;
     }
     .si-btn:disabled {
         opacity: 0.4;

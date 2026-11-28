@@ -1,262 +1,185 @@
 <script lang="ts">
-    import { onMount } from "svelte";
-    import { page } from "$app/stores";
-    import ScrollReveal from "$lib/components/animations/ScrollReveal.svelte";
+  import { onMount } from "svelte";
+  import { page } from "$app/state";
+  import SEO from "$lib/components/seo/SEO.svelte";
+  import Icon from "$lib/components/ui/Icon.svelte";
+  import { intelArticles } from "$lib/content/articles";
 
-    // In a real app, we'd fetch article data based on $page.params.slug
-    // Here we use a placeholder that matches the design token requirements.
-    const article = {
-        title: "Article Title Placeholder",
-        tag: "SOVEREIGNTY SYSTEMS",
-        date: "MARCH 2026",
-        readTime: "8 MIN READ",
-        author: "Progeta Technologies",
-    };
+  let article = $derived(
+    intelArticles.find((a) => a.id === page.params.slug) ?? intelArticles[0]
+  );
 
-    let scrollProgress = $state(0);
+  let scrollProgress = $state(0);
 
-    function handleScroll() {
-        // Calculate percentage based on body height vs viewport
-        const winScroll =
-            document.body.scrollTop || document.documentElement.scrollTop;
-        const height =
-            document.documentElement.scrollHeight -
-            document.documentElement.clientHeight;
-        if (height > 0) {
-            scrollProgress = (winScroll / height) * 100;
-        } else {
-            scrollProgress = 0;
-        }
-    }
+  function handleScroll() {
+    const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+    const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+    scrollProgress = height > 0 ? Math.min(1, Math.max(0, winScroll / height)) : 0;
+  }
 
-    onMount(() => {
-        window.addEventListener("scroll", handleScroll, { passive: true });
-        handleScroll();
-        return () => window.removeEventListener("scroll", handleScroll);
-    });
+  onMount(() => {
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    handleScroll();
+    return () => window.removeEventListener("scroll", handleScroll);
+  });
 </script>
 
-<svelte:head>
-    <title>{article.title} | Intel Briefs | Progeta Technologies</title>
-</svelte:head>
+<SEO
+  title={`${article.title} — Intel · Progeta Technologies`}
+  description={article.summary}
+  type="article"
+/>
 
-<!-- Reading Progress Line (sits above nav) -->
-<div class="reading-progress" style="width: {scrollProgress}%;"></div>
+<div class="reading-progress" style="transform: scaleX({scrollProgress});" aria-hidden="true"></div>
 
-<article class="intel-article">
-    <div class="intel-container">
-        <ScrollReveal>
-            <div class="intel-header">
-                <div class="intel-breadcrumbs">
-                    <a href="/resources">RESOURCES</a>
-                    <span class="breadcrumb-sep">→</span>
-                    <a href="/resources/articles">INTEL BRIEFS</a>
-                </div>
+<article class="intel-article" data-theme="light">
+  <div class="intel-container">
+    <header class="intel-header">
+      <div class="intel-breadcrumbs mono">
+        <a href="/intel">INTEL BRIEFS</a>
+        <Icon name="chevron_right" size={14} />
+        <span>{article.category}</span>
+      </div>
 
-                <span class="intel-tag">{article.tag}</span>
-                <h1 class="intel-title">{article.title}</h1>
+      <span class="intel-tag mono">{article.category}</span>
+      <h1 class="intel-title">{article.title}</h1>
+      <p class="intel-lead">{article.summary}</p>
 
-                <div class="intel-meta">
-                    <span class="intel-date">{article.date}</span>
-                    <span class="intel-dot">·</span>
-                    <span class="intel-read">{article.readTime}</span>
-                </div>
+      <div class="intel-meta mono">
+        <span>{article.author}</span>
+        <span>·</span>
+        <span>{article.date}</span>
+        <span>·</span>
+        <span>{article.readTime}</span>
+      </div>
+    </header>
 
-                <hr class="intel-rule" />
-            </div>
-
-            <div class="intel-content">
-                <p>
-                    This is a placeholder for the article body content. The
-                    actual brief would be rendered here, potentially using
-                    markdown or a CMS integration. The typography for this
-                    section is intentionally large and airy.
-                </p>
-                <p>
-                    Shared responsibility is shifting. The assumption that data
-                    should live on centralised servers — accessible, synced,
-                    owned by the platform — is being challenged by a growing
-                    number of systems built on the opposite premise.
-                </p>
-
-                <h2>The Architecture Assumption</h2>
-                <p>
-                    When you do not own the infrastructure, you do not own the
-                    data. Renting compute implies renting sovereignty.
-                    Local-first software inverts this relationship by placing
-                    the primary data store directly on the device the user
-                    controls.
-                </p>
-
-                <!-- More placeholder paragraphs would exist here to allow scrolling -->
-                {#each Array(8) as _}
-                    <p>
-                        The language of privacy has been so thoroughly co-opted
-                        by the products that violate it that it no longer
-                        carries meaning to most users. Digital sovereignty is a
-                        harder, more specific concept — and a necessary one. Why
-                        owning your tools is the prerequisite for owning your
-                        future.
-                    </p>
-                {/each}
-            </div>
-
-            <div class="intel-footer">
-                <hr class="intel-rule" />
-                <div class="intel-author-block">
-                    PUBLISHED BY: {article.author} · {article.date}
-                </div>
-
-                <div class="intel-footer-nav">
-                    <a href="/resources/articles" class="intel-back">
-                        ← Back to Intel Briefs
-                    </a>
-                    <!-- Next article link could go here on the right -->
-                </div>
-            </div>
-        </ScrollReveal>
+    <div class="intel-content">
+      {#each article.sections as section}
+        <section class="intel-section">
+          <h2>{section.heading}</h2>
+          {#each section.body as paragraph}
+            <p>{paragraph}</p>
+          {/each}
+        </section>
+      {/each}
     </div>
+
+    <footer class="intel-footer">
+      <a href="/intel" class="intel-back mono">
+        <Icon name="arrow_back" size={15} />
+        <span>Back to Intel Briefs</span>
+      </a>
+    </footer>
+  </div>
 </article>
 
 <style>
-    /* ── PROGRESS BAR ── */
-    .reading-progress {
-        position: fixed;
-        top: 0;
-        left: 0;
-        height: 1px;
-        background: rgba(237, 240, 255, 0.4);
-        z-index: 9999;
-        transition: width 0.1s linear;
-    }
+  .reading-progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background: var(--ink-1, #09090b);
+    transform-origin: left center;
+    z-index: 1200;
+    pointer-events: none;
+  }
 
-    /* ── LAYOUT ── */
-    .intel-article {
-        padding-top: clamp(80px, 10vw, 120px);
-        padding-bottom: clamp(80px, 10vw, 120px);
-        background: transparent;
-        position: relative;
-        z-index: 10;
-    }
+  .intel-article {
+    background: var(--ground, #ffffff);
+    color: var(--ink-1, #09090b);
+    padding: clamp(6.5rem, 10vw, 8.5rem) 1.5rem clamp(4rem, 8vw, 6rem);
+    min-height: 100dvh;
+  }
 
-    .intel-container {
-        max-width: 720px;
-        margin: 0 auto;
-        padding: 0 var(--sp-6);
-    }
+  .intel-container {
+    max-width: var(--w-text, 680px);
+    margin: 0 auto;
+  }
 
-    /* ── HEADER ── */
-    .intel-breadcrumbs {
-        font-family: var(--font-mono);
-        font-size: 9px;
-        letter-spacing: 0.14em;
-        text-transform: uppercase;
-        color: var(--ink-3);
-        margin-bottom: var(--sp-8);
-        display: flex;
-        align-items: center;
-        gap: var(--sp-2);
-    }
-    .intel-breadcrumbs a {
-        color: var(--ink-3);
-        text-decoration: none;
-        transition: color 0.2s ease;
-    }
-    .intel-breadcrumbs a:hover {
-        color: var(--ink-1);
-    }
-    .breadcrumb-sep {
-        opacity: 0.5;
-    }
+  .intel-header {
+    padding-bottom: 2rem;
+    margin-bottom: 2.5rem;
+    border-bottom: 1px solid var(--border-subtle, rgba(0, 0, 0, 0.12));
+  }
 
-    .intel-tag {
-        display: inline-block;
-        font-family: var(--font-mono);
-        font-size: 10px;
-        letter-spacing: 0.12em;
-        text-transform: uppercase;
-        color: var(--ink-2);
-        border: 1px solid var(--border-2);
-        border-radius: 3px;
-        padding: 3px 8px;
-        margin-bottom: var(--sp-4);
-    }
+  .intel-breadcrumbs {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 11px;
+    color: var(--ink-4);
+    margin-bottom: 1.5rem;
+  }
 
-    .intel-title {
-        font-family: var(--font-serif);
-        font-weight: 700;
-        font-size: clamp(36px, 5vw, 60px);
-        line-height: 1.05;
-        color: var(--ink-1);
-        margin: 0 0 var(--sp-6) 0;
-    }
+  .intel-breadcrumbs a:hover {
+    color: var(--ink-1);
+  }
 
-    .intel-meta {
-        font-family: var(--font-mono);
-        font-size: 10px;
-        letter-spacing: 0.12em;
-        text-transform: uppercase;
-        color: var(--ink-3);
-        display: flex;
-        align-items: center;
-        gap: var(--sp-2);
-    }
+  .intel-tag {
+    display: inline-block;
+    font-size: 11px;
+    color: var(--ink-4);
+    margin-bottom: 0.75rem;
+  }
 
-    .intel-rule {
-        border: 0;
-        border-top: 1px solid var(--border-1);
-        margin: var(--sp-8) 0;
-    }
+  .intel-title {
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 600;
+    line-height: 1.12;
+    letter-spacing: -0.03em;
+    margin: 0 0 1.25rem;
+  }
 
-    /* ── CONTENT (The Article Body) ── */
-    .intel-content {
-        font-family: var(--font-body);
-        font-weight: 400;
-        font-size: clamp(16px, 1.6vw, 18px);
-        line-height: 1.85;
-        color: var(--ink-2);
-    }
+  .intel-lead {
+    font-size: 1.125rem;
+    line-height: 1.65;
+    color: var(--ink-2);
+    margin: 0 0 1.5rem;
+  }
 
-    /* Target elements inside intel-content as if from markdown */
-    .intel-content :global(p) {
-        margin-bottom: 2em;
-    }
-    .intel-content :global(h2) {
-        font-family: var(--font-serif);
-        font-weight: 700;
-        font-size: clamp(20px, 2.5vw, 28px);
-        line-height: 1.2;
-        color: var(--ink-1);
-        margin: 3em 0 1em;
-    }
+  .intel-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+    font-size: 11px;
+    color: var(--ink-4);
+  }
 
-    /* ── FOOTER ── */
-    .intel-footer {
-        margin-top: calc(var(--sp-12) * 2);
-    }
-    .intel-author-block {
-        font-family: var(--font-mono);
-        font-size: 10px;
-        letter-spacing: 0.14em;
-        text-transform: uppercase;
-        color: var(--ink-3);
-        margin-bottom: var(--sp-8);
-    }
-    .intel-footer-nav {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-    }
-    .intel-back {
-        font-family: var(--font-mono);
-        font-size: 10px;
-        letter-spacing: 0.1em;
-        text-transform: uppercase;
-        color: var(--ink-2);
-        text-decoration: none;
-        transition: color 0.2s ease;
-    }
-    .intel-back:hover {
-        color: var(--ink-1);
-    }
+  .intel-section {
+    margin-bottom: 2.25rem;
+  }
+
+  .intel-section h2 {
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    font-weight: 600;
+    margin: 0 0 0.85rem;
+  }
+
+  .intel-section p {
+    font-size: 1.02rem;
+    line-height: 1.75;
+    color: var(--ink-3);
+    margin: 0 0 1.25rem;
+  }
+
+  .intel-footer {
+    padding-top: 2rem;
+    margin-top: 3rem;
+    border-top: 1px solid var(--border-subtle, rgba(0, 0, 0, 0.12));
+  }
+
+  .intel-back {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--ink-1);
+    text-decoration: none;
+  }
 </style>

@@ -1,0 +1,64 @@
+{
+  "subjects": [
+    {
+      "id": "cybersecurity",
+      "name": "Cybersecurity",
+      "slug": "cybersecurity",
+      "tagline": "Defend, attack, and master the digital infrastructure.",
+      "description": "Six structured tracks from entry-level SOC operations to advanced penetration testing and security automation. Real skills for real environments.",
+      "icon": "Shield",
+      "status": "active",
+      "accentColor": "#E8A838",
+      "trackCount": 6,
+      "order": 1
+    },
+    {
+      "id": "finance",
+      "name": "Finance",
+      "slug": "finance",
+      "tagline": "Understand money, markets, and how wealth is built.",
+      "description": "Personal finance, investing fundamentals, markets, and financial modelling. Coming to LaunchPad soon.",
+      "icon": "TrendingUp",
+      "status": "coming-soon",
+      "accentColor": "#34D399",
+      "trackCount": 0,
+      "order": 2
+    },
+    {
+      "id": "dsa",
+      "name": "Data Structures & Algorithms",
+      "slug": "dsa",
+      "tagline": "Think computationally. Solve anything.",
+      "description": "The foundation of technical problem-solving — arrays, trees, graphs, dynamic programming, and system design.",
+      "icon": "GitBranch",
+      "status": "coming-soon",
+      "accentColor": "#818CF8",
+      "trackCount": 0,
+      "order": 3
+    },
+    {
+      "id": "psychology",
+      "name": "Psychology",
+      "slug": "psychology",
+      "tagline": "Understand the mind. Operate at a higher level.",
+      "description": "Cognitive science, behavioral psychology, decision-making, and mental models for high performers.",
+      "icon": "Brain",
+      "status": "coming-soon",
+      "accentColor": "#F472B6",
+      "trackCount": 0,
+      "order": 4
+    },
+    {
+      "id": "business",
+      "name": "Business",
+      "slug": "business",
+      "tagline": "Build, run, and grow real organizations.",
+      "description": "Strategy, operations, marketing, and leadership. How businesses actually work, not how textbooks say they do.",
+      "icon": "Briefcase",
+      "status": "coming-soon",
+      "accentColor": "#FB923C",
+      "trackCount": 0,
+      "order": 5
+    }
+  ]
+}

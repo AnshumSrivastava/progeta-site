@@ -1,0 +1,88 @@
+{
+  "events": [
+    {
+      "id": "evt-001",
+      "date": "MAR 15",
+      "name": "Dark Web Intelligence Workshop",
+      "type": "workshop",
+      "typeLabel": "Workshop",
+      "subjectId": "cybersecurity",
+      "location": "Online",
+      "status": "open",
+      "statusLabel": "Open",
+      "description": "A half-day intensive on OSINT and dark web navigation. No prerequisites.",
+      "action": "Register",
+      "actionLink": "mailto:operations@progeta.in?subject=Register - Dark Web Intelligence"
+    },
+    {
+      "id": "evt-002",
+      "date": "MAR 19",
+      "name": "Campus Drive: Amity University Noida",
+      "type": "campus-drive",
+      "typeLabel": "Campus Drive",
+      "subjectId": null,
+      "location": "Delhi NCR",
+      "status": "confirmed",
+      "statusLabel": "Confirmed",
+      "description": "Full-day awareness session and track introduction for 2nd and 3rd year students.",
+      "action": "View Details",
+      "actionLink": "mailto:operations@progeta.in?subject=Campus Drive - Amity Noida"
+    },
+    {
+      "id": "evt-003",
+      "date": "MAR 22",
+      "name": "Network Analysis Full-Day Lab",
+      "type": "workshop",
+      "typeLabel": "Workshop",
+      "subjectId": "cybersecurity",
+      "location": "Online",
+      "status": "open",
+      "statusLabel": "Open",
+      "description": "Hands-on Wireshark and packet analysis. Bring your laptop.",
+      "action": "Register",
+      "actionLink": "mailto:operations@progeta.in?subject=Register - Network Analysis Lab"
+    },
+    {
+      "id": "evt-004",
+      "date": "APR 5",
+      "name": "Incident Response Simulation",
+      "type": "workshop",
+      "typeLabel": "Workshop",
+      "subjectId": "cybersecurity",
+      "location": "Online",
+      "status": "soon",
+      "statusLabel": "Registering Soon",
+      "description": "A 5-hour simulated SOC exercise. Intermediate level.",
+      "action": "Notify Me",
+      "actionLink": "mailto:operations@progeta.in?subject=Notify - IR Simulation"
+    },
+    {
+      "id": "evt-005",
+      "date": "APR 12",
+      "name": "Chapter Founders Meetup",
+      "type": "chapter-event",
+      "typeLabel": "Chapter Event",
+      "subjectId": null,
+      "location": "Mumbai",
+      "status": "invite-only",
+      "statusLabel": "Invite Only",
+      "description": "Quarterly meeting for Student Chapter leaders. In-person only.",
+      "action": "Apply",
+      "actionLink": "mailto:operations@progeta.in?subject=Chapter Founders Meetup - Apply"
+    },
+    {
+      "id": "evt-006",
+      "date": "MAY 10",
+      "name": "InnerCircle × LaunchPad Founders Mixer",
+      "type": "mixer",
+      "typeLabel": "Mixer",
+      "subjectId": null,
+      "location": "Delhi",
+      "status": "announcing",
+      "statusLabel": "Announcing Soon",
+      "description": "Annual networking event connecting InnerCircle members with LaunchPad graduates.",
+      "action": "Follow",
+      "actionLink": "mailto:operations@progeta.in?subject=Interest - Founders Mixer"
+    }
+  ]
+}

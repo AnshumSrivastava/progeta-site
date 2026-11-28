@@ -56,7 +56,7 @@
 
             <!-- Simulations -->
             <a
-                href="/resources/simulations"
+                href="/resources/games"
                 class="resource-strip resource-strip--simulations"
             >
                 <div class="strip-watermark">G</div>
@@ -78,9 +78,9 @@
                 </div>
             </a>
 
-            <!-- Gallery -->
+            <!-- Events -->
             <a
-                href="/resources/gallery"
+                href="/events"
                 class="resource-strip resource-strip--gallery"
             >
                 <div class="strip-watermark">◻</div>
@@ -137,7 +137,7 @@
             <div class="latest-grid">
                 <!-- Articles -->
                 <a
-                    href="/intel/local-first"
+                    href="/intel/local-first-intelligence"
                     class="latest-cell latest-cell--articles"
                 >
                     <span class="latest-source">LATEST INTEL</span>
@@ -148,27 +148,27 @@
                         Why shared responsibility is shifting toward individual
                         sovereignty.
                     </p>
-                    <span class="latest-cta">Read Brief →</span>
+                    <span class="latest-cta">Read Brief</span>
                 </a>
 
                 <!-- Simulations -->
                 <a
-                    href="/simulations/linux-labyrinth"
+                    href="/resources/games"
                     class="content-card content-card--interactive"
                     style="--delay: 100ms"
                 >
                     <span class="latest-source">ACTIVE LAB</span>
-                    <h3 class="latest-title">Linux Terminal Labyrinth</h3>
+                    <h3 class="latest-title">Interactive Security Labs</h3>
                     <p class="latest-sub">
-                        Navigate the filesystem using real commands: cd, ls,
-                        sudo, chmod.
+                        Navigate real cybersecurity scenarios, CLI drills, and
+                        decision trees.
                     </p>
-                    <span class="latest-cta">Launch Lab →</span>
+                    <span class="latest-cta">Launch Lab</span>
                 </a>
 
-                <!-- Gallery -->
+                <!-- Events -->
                 <a
-                    href="/resources/gallery"
+                    href="/events"
                     class="latest-cell latest-cell--gallery"
                 >
                     <span class="latest-source">RECENT EVENT</span>
@@ -178,7 +178,7 @@
                     <p class="latest-sub">
                         LaunchPad awareness session. 340 students.
                     </p>
-                    <span class="latest-cta">View Record →</span>
+                    <span class="latest-cta">View Record</span>
                 </a>
 
                 <!-- Glossary -->

@@ -167,9 +167,9 @@ export function generateShareCard(
 
     const rarityColors: Record<BadgeRarity, string> = {
         common: '#1E2440',
-        uncommon: '#1A8FE3',
-        rare: '#A78FFF',
-        legendary: '#E05C20',
+        uncommon: '#AAAAAA',
+        rare: '#CCCCCC',
+        legendary: '#FFFFFF',
     };
     const accent = rarityColors[badge.rarity];
 
@@ -207,7 +207,7 @@ export function generateShareCard(
     drawBadgeIcon(ctx, cx, cy, badge.icon, accent);
 
     // Badge name
-    ctx.fillStyle = '#EDF0FF';
+    ctx.fillStyle = '#F0F0F0';
     ctx.font = 'bold 48px Georgia, serif';
     ctx.textAlign = 'center';
     ctx.textBaseline = 'top';
@@ -224,7 +224,7 @@ export function generateShareCard(
     ctx.fillText(badge.rarity.toUpperCase(), cx, cy + r + 112);
 
     // Game name + tags (bottom centre)
-    ctx.fillStyle = '#424870';
+    ctx.fillStyle = '#444444';
     ctx.font = '11px monospace';
     const gameLine = `${gameData.name.toUpperCase()} · ${gameData.tags.join(' · ')}`;
     ctx.fillText(gameLine, cx, H - 80);

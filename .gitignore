@@ -21,3 +21,12 @@ Thumbs.db
 # Vite
 vite.config.js.timestamp-*
 vite.config.ts.timestamp-*
+
+# Agent Customizations, Agile Board & Living Docs (Away from GitHub)
+.agents/
+.agile/
+.docs/
+AGENTS.md
+.gemini/
+GEMINI.md
+

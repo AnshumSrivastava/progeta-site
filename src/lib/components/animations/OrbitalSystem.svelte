@@ -52,7 +52,7 @@
         {#each Array(orbit.dots) as _, di}
           <circle
             r={orbit.dotSize}
-            fill="rgba(242, 240, 236, 0.7)"
+            fill="rgba(242, 242, 242, 0.7)"
             class="orbital__dot"
             style="
               --orbit-radius: {orbit.radius}px;
@@ -96,7 +96,7 @@
     <circle
       r="8"
       fill="none"
-      stroke="rgba(26, 86, 219, 0.4)"
+      stroke="rgba(100, 100, 100, 0.4)"
       stroke-width="1"
       class="orbital__center-glow"
     />
@@ -133,7 +133,7 @@
   }
 
   .orbital__center {
-    filter: drop-shadow(0 0 12px rgba(26, 86, 219, 0.4));
+    filter: drop-shadow(0 0 12px rgba(100, 100, 100, 0.4));
   }
   .orbital__center-glow {
     opacity: 0.4;

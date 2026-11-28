@@ -116,12 +116,12 @@
         font-size: 9px;
         letter-spacing: 0.18em;
         text-transform: uppercase;
-        color: #424870;
+        color: #444444;
         display: block;
         margin-bottom: 16px;
     }
     .si-prompt {
-        font-family: "Cormorant Garamond", Georgia, serif;
+        font-family: var(--font-display);
         font-weight: 700;
         font-size: clamp(20px, 3vw, 28px);
         color: #edf0ff;
@@ -133,7 +133,7 @@
         min-height: 140px;
         background: transparent;
         border: none;
-        border-bottom: 1px solid #171b30;
+        border-bottom: 1px solid #171717;
         color: #edf0ff;
         font-family: "DM Sans", sans-serif;
         font-weight: 300;
@@ -149,7 +149,7 @@
         border-bottom-color: var(--game-accent, #18c96a);
     }
     .si-textarea::placeholder {
-        color: #1e2440;
+        color: #222222;
         font-style: italic;
     }
     .si-nav {
@@ -166,8 +166,8 @@
         border-radius: 3px;
         background: transparent;
         cursor: pointer;
-        color: #424870;
-        border: 1px solid #171b30;
+        color: #444444;
+        border: 1px solid #171717;
     }
     .si-btn.primary {
         color: var(--game-accent, #18c96a);

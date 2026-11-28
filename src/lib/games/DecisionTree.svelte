@@ -321,13 +321,13 @@
         font-size: 9px;
         letter-spacing: 0.18em;
         text-transform: uppercase;
-        color: #424870;
+        color: #444444;
         display: block;
         margin-bottom: 16px;
     }
     .context-box {
-        background: #07090f;
-        border: 1px solid #171b30;
+        background: #070707;
+        border: 1px solid #171717;
         padding: 20px;
         margin-bottom: 20px;
         border-radius: 4px;
@@ -336,7 +336,7 @@
         font-family: "DM Mono", monospace;
         font-size: 9px;
         letter-spacing: 0.14em;
-        color: #424870;
+        color: #444444;
         display: block;
         margin-bottom: 8px;
     }
@@ -344,7 +344,7 @@
         font-family: "DM Sans", sans-serif;
         font-weight: 300;
         font-size: 14px;
-        color: #8890bb;
+        color: #888888;
         line-height: 1.7;
         margin: 0;
     }
@@ -372,14 +372,14 @@
         font-family: "DM Sans", sans-serif;
         font-weight: 300;
         font-size: 12px;
-        color: #8890bb;
+        color: #888888;
         line-height: 1.5;
         margin: 0;
     }
 
     .node-card {
-        background: #07090f;
-        border: 1px solid #171b30;
+        background: #070707;
+        border: 1px solid #171717;
         padding: clamp(20px, 3vw, 28px);
         border-radius: 4px;
     }
@@ -397,10 +397,10 @@
     }
     .sb-option {
         padding: 14px 18px;
-        border: 1px solid #171b30;
+        border: 1px solid #171717;
         border-radius: 4px;
         background: #03040a;
-        color: #8890bb;
+        color: #888888;
         font-family: "DM Sans", sans-serif;
         font-weight: 300;
         font-size: 14px;
@@ -411,7 +411,7 @@
             color 0.2s;
     }
     .sb-option:hover {
-        border-color: #424870;
+        border-color: #444444;
         color: #edf0ff;
     }
 
@@ -423,7 +423,7 @@
         font-family: "DM Mono", monospace;
         font-size: 10px;
         letter-spacing: 0.14em;
-        color: #424870;
+        color: #444444;
         display: block;
         margin-bottom: 12px;
     }
@@ -441,8 +441,8 @@
         border-radius: 3px;
         background: transparent;
         cursor: pointer;
-        color: #424870;
-        border: 1px solid #171b30;
+        color: #444444;
+        border: 1px solid #171717;
     }
     .si-btn.primary {
         color: var(--game-accent, #edf0ff);

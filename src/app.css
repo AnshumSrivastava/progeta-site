@@ -1,9 +1,97 @@
 /* ════════════════════════════════════════════════════
    PROGETA TECHNOLOGIES — Global Styles
-   Only imports — no direct styles here
    ════════════════════════════════════════════════════ */
 
 @import './styles/tokens.css';
 @import './styles/reset.css';
 @import './styles/typography.css';
 @import './styles/utilities.css';
+
+/* ════════════════════════════════════════════════════
+   VIEW TRANSITIONS API — RESTRAINED TWO-AXIS MOTION
+   ════════════════════════════════════════════════════ */
+.nav-island-wrapper {
+  view-transition-name: corporate-nav;
+}
+
+.page-progress-bar {
+  view-transition-name: page-progress;
+}
+
+@keyframes vt-glide-out-left {
+  from { transform: translateX(0); opacity: 1; }
+  to { transform: translateX(-24px); opacity: 0; }
+}
+
+@keyframes vt-glide-in-right {
+  from { transform: translateX(28px); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}
+
+@keyframes vt-glide-out-right {
+  from { transform: translateX(0); opacity: 1; }
+  to { transform: translateX(24px); opacity: 0; }
+}
+
+@keyframes vt-glide-in-left {
+  from { transform: translateX(-28px); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}
+
+@keyframes vt-depth-out {
+  from { transform: scale(1); opacity: 1; }
+  to { transform: scale(0.985); opacity: 0; }
+}
+
+@keyframes vt-depth-in {
+  from { transform: scale(0.985); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+@keyframes vt-fade-out {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+
+@keyframes vt-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+:root[data-swipe-direction="forward"]::view-transition-old(root) {
+  animation: 0.28s cubic-bezier(0.4, 0, 1, 1) both vt-glide-out-left;
+}
+:root[data-swipe-direction="forward"]::view-transition-new(root) {
+  animation: 0.34s cubic-bezier(0.16, 1, 0.3, 1) both vt-glide-in-right;
+}
+
+:root[data-swipe-direction="backward"]::view-transition-old(root) {
+  animation: 0.28s cubic-bezier(0.4, 0, 1, 1) both vt-glide-out-right;
+}
+:root[data-swipe-direction="backward"]::view-transition-new(root) {
+  animation: 0.34s cubic-bezier(0.16, 1, 0.3, 1) both vt-glide-in-left;
+}
+
+:root[data-swipe-direction="depth-in"]::view-transition-old(root),
+:root[data-swipe-direction="depth-out"]::view-transition-old(root) {
+  animation: 0.22s ease both vt-depth-out;
+}
+:root[data-swipe-direction="depth-in"]::view-transition-new(root),
+:root[data-swipe-direction="depth-out"]::view-transition-new(root) {
+  animation: 0.32s cubic-bezier(0.16, 1, 0.3, 1) both vt-depth-in;
+}
+
+:root[data-swipe-direction="same"]::view-transition-old(root) {
+  animation: 0.2s ease both vt-fade-out;
+}
+:root[data-swipe-direction="same"]::view-transition-new(root) {
+  animation: 0.2s ease both vt-fade-in;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(root),
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation: none !important;
+  }
+}

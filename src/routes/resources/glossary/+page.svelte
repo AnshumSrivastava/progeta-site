@@ -1,5 +1,6 @@
 <script lang="ts">
     import ScrollReveal from "$lib/components/animations/ScrollReveal.svelte";
+    import Icon from "$lib/components/ui/Icon.svelte";
     import glossaryData from "../../../data/glossary.json";
 
     let searchQuery = $state("");
@@ -23,10 +24,18 @@
         }),
     );
 
-    function highlightMatch(text: string, query: string) {
-        if (!query) return text;
-        const regex = new RegExp(`(${query})`, "gi");
-        return text.replace(regex, "<mark>$1</mark>");
+    function getHighlightedParts(text: string, query: string): { text: string; match: boolean }[] {
+        const trimmed = query.trim();
+        if (!trimmed) return [{ text, match: false }];
+        const escaped = trimmed.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+        const regex = new RegExp(`(${escaped})`, "gi");
+        return text
+            .split(regex)
+            .filter((part) => part.length > 0)
+            .map((part) => ({
+                text: part,
+                match: part.toLowerCase() === trimmed.toLowerCase()
+            }));
     }
 
     function handleRelatedClick(e: Event, term: string) {
@@ -59,31 +68,22 @@
 
             <!-- Search Input -->
             <div class="glos-search-box">
-                <svg
-                    class="glos-search-icon"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="2"
-                >
-                    <path
-                        stroke-linecap="round"
-                        stroke-linejoin="round"
-                        d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"
-                    />
-                </svg>
+                <Icon name="search" size={18} class="glos-search-icon" />
                 <input
                     type="text"
                     bind:value={searchQuery}
+                    aria-label="Search glossary terms"
                     placeholder="Search for a term or concept..."
                     class="glos-search-input"
                 />
                 {#if searchQuery}
                     <button
+                        type="button"
                         class="glos-clear-btn"
+                        aria-label="Clear glossary search"
                         onclick={() => (searchQuery = "")}
                     >
-                        ×
+                        <Icon name="close" size={18} />
                     </button>
                 {/if}
             </div>
@@ -92,6 +92,7 @@
             <div class="glos-categories">
                 {#each categories as cat}
                     <button
+                        type="button"
                         class="glos-cat-btn"
                         class:active={activeCategory === cat}
                         onclick={() => (activeCategory = cat)}
@@ -123,17 +124,16 @@
                     >
                         <div class="glos-entry-header">
                             <h2 class="glos-term">
-                                <!-- eslint-disable-next-line svelte/no-at-html-tags -->
-                                {@html highlightMatch(entry.term, searchQuery)}
+                                {#each getHighlightedParts(entry.term, searchQuery) as part}
+                                    {#if part.match}<mark>{part.text}</mark>{:else}{part.text}{/if}
+                                {/each}
                             </h2>
                             <span class="glos-entry-cat">{entry.category}</span>
                         </div>
                         <p class="glos-def">
-                            <!-- eslint-disable-next-line svelte/no-at-html-tags -->
-                            {@html highlightMatch(
-                                entry.definition,
-                                searchQuery,
-                            )}
+                            {#each getHighlightedParts(entry.definition, searchQuery) as part}
+                                {#if part.match}<mark>{part.text}</mark>{:else}{part.text}{/if}
+                            {/each}
                         </p>
 
                         {#if entry.related && entry.related.length > 0}
@@ -399,12 +399,12 @@
     }
     .glos-related-link:hover {
         border-color: var(--accent-innercircle);
-        background: rgba(24, 201, 106, 0.05); /* very faint green */
+        background: rgba(120, 120, 120, 0.05); /* very faint green */
     }
 
     /* Search Highlight */
     :global(mark) {
-        background: rgba(24, 201, 106, 0.2);
+        background: rgba(120, 120, 120, 0.2);
         color: inherit;
         padding: 0 2px;
         border-radius: 2px;

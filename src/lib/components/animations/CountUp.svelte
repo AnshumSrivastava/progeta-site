@@ -13,16 +13,22 @@
     prefix?: string;
   } = $props();
 
-  let el: HTMLElement;
+  let el: HTMLElement | undefined = $state(undefined);
   let displayValue = $state('0');
-  let observer: IntersectionObserver;
+  let observer: IntersectionObserver | undefined;
 
-  onMount(async () => {
+  onMount(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      displayValue = target.toLocaleString('en-IN');
+      return;
+    }
+
+    if (!el) return;
     observer = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {
           startCount();
-          observer.unobserve(el);
+          if (el) observer?.unobserve(el);
         }
       },
       { threshold: 0.3 }
@@ -33,7 +39,6 @@
   async function startCount() {
     const gsapModule = await import('gsap');
     const gsap = gsapModule.gsap;
-
     const proxy = { value: 0 };
     gsap.to(proxy, {
       value: target,
@@ -58,10 +63,6 @@
 <style>
   .count-up {
     font-family: var(--font-display);
-    font-weight: 700;
-    font-size: var(--text-2xl);
-    color: var(--ink-1);
-    line-height: var(--leading-tight);
-    display: inline-block;
+    font-variant-numeric: tabular-nums;
   }
 </style>

@@ -213,12 +213,12 @@
         font-size: 9px;
         letter-spacing: 0.18em;
         text-transform: uppercase;
-        color: #424870;
+        color: #444444;
         display: block;
         margin-bottom: 16px;
     }
     .si-prompt {
-        font-family: "Cormorant Garamond", Georgia, serif;
+        font-family: var(--font-display);
         font-weight: 700;
         font-size: clamp(20px, 3vw, 28px);
         color: #edf0ff;
@@ -228,8 +228,8 @@
 
     .cipher-block {
         padding: 24px;
-        background: #07090f;
-        border: 1px solid #171b30;
+        background: #070707;
+        border: 1px solid #171717;
         border-radius: 4px;
         margin-bottom: 16px;
         text-align: center;
@@ -238,7 +238,7 @@
         font-family: "DM Mono", monospace;
         font-size: 9px;
         letter-spacing: 0.16em;
-        color: #424870;
+        color: #444444;
         display: block;
         margin-bottom: 8px;
     }
@@ -261,15 +261,15 @@
         font-size: 9px;
         letter-spacing: 0.1em;
         padding: 6px 12px;
-        border: 1px solid #171b30;
+        border: 1px solid #171717;
         border-radius: 3px;
         background: transparent;
-        color: #424870;
+        color: #444444;
         cursor: pointer;
     }
     .tool-btn:hover:not(:disabled) {
-        border-color: #424870;
-        color: #8890bb;
+        border-color: #444444;
+        color: #888888;
     }
     .tool-btn:disabled {
         opacity: 0.4;
@@ -278,7 +278,7 @@
 
     .info-box {
         padding: 12px 16px;
-        border-left: 2px solid #424870;
+        border-left: 2px solid #444444;
         background: rgba(255, 255, 255, 0.02);
         margin-bottom: 12px;
     }
@@ -289,7 +289,7 @@
         font-family: "DM Mono", monospace;
         font-size: 9px;
         letter-spacing: 0.14em;
-        color: #424870;
+        color: #444444;
         display: block;
         margin-bottom: 4px;
     }
@@ -297,7 +297,7 @@
         font-family: "DM Sans", sans-serif;
         font-weight: 300;
         font-size: 13px;
-        color: #8890bb;
+        color: #888888;
         line-height: 1.6;
         margin: 0;
     }
@@ -306,7 +306,7 @@
         width: 100%;
         background: transparent;
         border: none;
-        border-bottom: 1px solid #171b30;
+        border-bottom: 1px solid #171717;
         color: #edf0ff;
         font-family: "DM Mono", monospace;
         font-size: 15px;
@@ -348,7 +348,7 @@
         font-weight: 300;
         font-size: 14px;
         line-height: 1.72;
-        color: #8890bb;
+        color: #888888;
         margin: 0;
     }
     .sq-reveal-text strong {

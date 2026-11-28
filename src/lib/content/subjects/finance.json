@@ -1,0 +1,12 @@
+{
+  "id": "finance",
+  "name": "Finance",
+  "slug": "finance",
+  "tagline": "Understand money, markets, and how wealth is built.",
+  "description": "Personal finance, investing fundamentals, markets, and financial modelling. Coming to LaunchPad soon.",
+  "icon": "TrendingUp",
+  "status": "coming-soon",
+  "accentColor": "#34D399",
+  "order": 2,
+  "tracks": []
+}

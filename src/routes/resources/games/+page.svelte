@@ -243,9 +243,9 @@
             <div class="sidebar-block">
                 <span class="sidebar-label">DOMAINS</span>
                 <div class="domain-pills">
-                    <span class="domain-pill" style="--d: #E05C20;">CYBER</span>
-                    <span class="domain-pill" style="--d: #1A8FE3;">AI</span>
-                    <span class="domain-pill" style="--d: #A78FFF;"
+                    <span class="domain-pill" style="--d: #FFFFFF;">CYBER</span>
+                    <span class="domain-pill" style="--d: #AAAAAA;">AI</span>
+                    <span class="domain-pill" style="--d: #CCCCCC;"
                         >QUANTUM</span
                     >
                 </div>
@@ -262,7 +262,7 @@
     </aside>
 
     <!-- ── RIGHT PANEL — GAME CARDS ── -->
-    <main class="game-panel">
+    <section class="game-panel" aria-label="Game catalog">
         {#if filteredGames.length === 0}
             <div class="no-results">
                 <span class="no-results-text">No labs match that filter.</span>
@@ -353,11 +353,11 @@
 
         <!-- Export utility -->
         <div class="export-row">
-            <button class="export-btn" onclick={() => Store.exportAll()}
-                >EXPORT ALL MY DATA →</button
+            <button type="button" class="export-btn" onclick={() => Store.exportAll()}
+                >EXPORT ALL MY DATA</button
             >
         </div>
-    </main>
+    </section>
 </div>
 
 <!-- ═══════ GAME SHELL OVERLAY ═══════ -->
@@ -403,7 +403,7 @@
     .hero-bar {
         background: #020408;
         padding: clamp(100px, 14vw, 160px) 0 clamp(40px, 5vw, 60px);
-        border-bottom: 1px solid #0f1220;
+        border-bottom: 1px solid var(--border-1);
     }
     .hero-bar__inner {
         display: flex;
@@ -418,11 +418,11 @@
         flex: 1;
     }
     .hero-bar__heading {
-        font-family: "Cormorant Garamond", Georgia, serif;
+        font-family: var(--font-display);
         font-weight: 700;
         font-size: clamp(48px, 7vw, 72px);
         line-height: 0.9;
-        color: #edf0ff;
+        color: #FFFFFF;
         margin-top: 12px;
         letter-spacing: -0.03em;
     }
@@ -444,7 +444,7 @@
     }
     .geo {
         position: absolute;
-        border: 1px solid #0f1220;
+        border: 1px solid var(--border-1);
         top: 50%;
         left: 50%;
     }
@@ -509,7 +509,7 @@
      SIDEBAR
      ═══════════════════════════════════════════════════ */
     .sidebar {
-        border-right: 1px solid #0f1220;
+        border-right: 1px solid var(--border-1);
         padding: 0;
         position: relative;
     }
@@ -543,7 +543,7 @@
     .search-input {
         width: 100%;
         background: var(--ground);
-        border: 1px solid #0f1220;
+        border: 1px solid var(--border-1);
         border-radius: 3px;
         padding: 8px 10px;
         font-family: "DM Mono", monospace;
@@ -603,22 +603,22 @@
         color: var(--ink-2);
     }
     .filter-btn.active {
-        color: #edf0ff;
-        background: rgba(237, 240, 255, 0.04);
+        color: #FFFFFF;
+        background: rgba(240, 240, 240, 0.04);
     }
     .filter-dot {
         width: 5px;
         height: 5px;
         border-radius: 50%;
-        border: 1px solid #1e2440;
+        border: 1px solid var(--border-2);
         flex-shrink: 0;
         transition:
             background 0.15s,
             border-color 0.15s;
     }
     .filter-dot.on {
-        background: #edf0ff;
-        border-color: #edf0ff;
+        background: #FFFFFF;
+        border-color: #FFFFFF;
     }
 
     /* Sidebar stats */
@@ -626,7 +626,7 @@
         display: grid;
         grid-template-columns: 1fr 1fr;
         gap: 1px;
-        background: #0f1220;
+        background: var(--border-1);
     }
     .sidebar-stat {
         background: #020408;
@@ -637,7 +637,7 @@
         font-family: "DM Mono", monospace;
         font-weight: 700;
         font-size: 18px;
-        color: #edf0ff;
+        color: #FFFFFF;
         display: block;
     }
     .sidebar-stat-lbl {
@@ -717,9 +717,9 @@
         font-family: "DM Mono", monospace;
         font-size: 10px;
         letter-spacing: 0.12em;
-        color: #edf0ff;
+        color: #FFFFFF;
         background: transparent;
-        border: 1px solid #0f1220;
+        border: 1px solid var(--border-1);
         padding: 6px 14px;
         border-radius: 2px;
         cursor: pointer;
@@ -730,7 +730,7 @@
         display: grid;
         grid-template-columns: repeat(2, 1fr);
         gap: 1px;
-        background: #0f1220;
+        background: var(--border-1);
     }
 
     /* Game card (button reset) */
@@ -763,7 +763,7 @@
         left: 0;
         width: 0;
         height: 2px;
-        background: var(--game-accent, #edf0ff);
+        background: var(--game-accent, #FFFFFF);
         transition: width 0.5s cubic-bezier(0.76, 0, 0.24, 1);
     }
     .game-card:hover .card-accent-line {
@@ -792,7 +792,7 @@
         width: 5px;
         height: 5px;
         border-radius: 50%;
-        background: #1e2440;
+        background: var(--border-2);
     }
     .status-dot.live {
         background: #18c96a;
@@ -847,10 +847,10 @@
 
     /* Card name */
     .card-name {
-        font-family: "Cormorant Garamond", Georgia, serif;
+        font-family: var(--font-display);
         font-weight: 700;
         font-size: clamp(20px, 2.2vw, 28px);
-        color: #edf0ff;
+        color: #FFFFFF;
         line-height: 1.05;
         margin: 0 0 8px 0;
         letter-spacing: -0.01em;
@@ -885,7 +885,7 @@
         letter-spacing: 0.1em;
         text-transform: uppercase;
         padding: 2px 5px;
-        border: 1px solid #0f1220;
+        border: 1px solid var(--border-1);
         border-radius: 2px;
         color: var(--ink-3);
         transition:
@@ -893,7 +893,7 @@
             color 0.2s;
     }
     .game-card:hover .card-tag {
-        border-color: #1e2440;
+        border-color: var(--border-2);
         color: var(--ink-2);
     }
 
@@ -921,7 +921,7 @@
         gap: 3px;
     }
     .star-icon {
-        color: #e05c20;
+        color: #FFFFFF;
         font-size: 10px;
     }
     .user-icon {
@@ -952,7 +952,7 @@
         margin-top: auto;
     }
     .game-card:hover .card-cta {
-        color: var(--game-accent, #edf0ff);
+        color: var(--game-accent, #FFFFFF);
     }
 
     /* ═══════════════════════════════════════════════════
@@ -961,7 +961,7 @@
     .export-row {
         margin-top: 32px;
         padding-top: 24px;
-        border-top: 1px solid #0f1220;
+        border-top: 1px solid var(--border-1);
     }
     .export-btn {
         font-family: "DM Mono", monospace;
@@ -970,7 +970,7 @@
         text-transform: uppercase;
         color: var(--ink-3);
         background: transparent;
-        border: 1px solid #0f1220;
+        border: 1px solid var(--border-1);
         padding: 8px 14px;
         border-radius: 2px;
         cursor: pointer;
@@ -979,8 +979,8 @@
             color 0.2s;
     }
     .export-btn:hover {
-        border-color: #edf0ff;
-        color: #edf0ff;
+        border-color: #FFFFFF;
+        color: #FFFFFF;
     }
 
     /* ═══════════════════════════════════════════════════
@@ -998,7 +998,7 @@
         }
         .sidebar {
             border-right: none;
-            border-bottom: 1px solid #0f1220;
+            border-bottom: 1px solid var(--border-1);
         }
         .sidebar__sticky {
             position: static;

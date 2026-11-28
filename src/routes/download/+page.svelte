@@ -12,12 +12,12 @@
   <div class="download__container">
     <ScrollReveal>
       <div class="download__header">
-        <Tag label="SELFOS · ONBOARDING" variant="active" />
+        <Tag label="SELFOS · PRIVATE ALPHA / SOURCE PREVIEW" variant="active" />
         <h1 class="download__heading">Choose your environment.</h1>
         <p class="download__body">
-          SelfOS is designed for true digital sovereignty. Run it on your own
-          hardware, or leverage our web ecosystem with complete control over
-          your data.
+          SelfOS is in Private Alpha (Source Preview) and engineered for true
+          digital sovereignty. Run it on your own hardware, or explore our
+          browser preview with complete control over your data.
         </p>
       </div>
     </ScrollReveal>
@@ -27,17 +27,17 @@
       <ScrollReveal delay={150}>
         <div class="split-card split-card--local">
           <div class="card-header">
-            <h2>Host Locally</h2>
+            <h2>Host Locally (Private Alpha / Source Preview)</h2>
             <p>
-              Full control. Air-gapped capable. Run the source code directly on
-              your machine.
+              Full control. Air-gapped capable. Run the source preview directly
+              on your machine.
             </p>
           </div>
           <div class="download__steps">
             <div class="download__step">
               <span class="download__num">1</span>
               <code class="download__code"
-                >git clone https://github.com/progeta/selfos.git</code
+                >git clone https://github.com/progetatechnologies/selfos.git</code
               >
             </div>
             <div class="download__step">
@@ -51,7 +51,7 @@
           </div>
           <Button
             variant="secondary"
-            href="https://github.com/progeta-site/selfos"
+            href="https://github.com/progetatechnologies/selfos"
             target="_blank">View Repository →</Button
           >
         </div>

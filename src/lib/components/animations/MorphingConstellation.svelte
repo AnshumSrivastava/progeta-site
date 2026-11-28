@@ -165,7 +165,7 @@
         if (dist < currentConnectDist) {
           const alpha = (1 - dist / currentConnectDist) * (isShapeLine ? 0.7 : 0.25);
           ctx.beginPath();
-          ctx.strokeStyle = `rgba(245, 247, 250, ${alpha})`; // Whiter color instead of greyish
+          ctx.strokeStyle = `rgba(250, 250, 250, ${alpha})`; // Whiter color instead of greyish
           ctx.moveTo(n1.x, n1.y);
           ctx.lineTo(n2.x, n2.y);
           ctx.stroke();
@@ -180,14 +180,14 @@
 
       ctx.beginPath();
       // Target nodes are slightly brighter and use the accent color randomly or white
-      ctx.fillStyle = isTarget ? `rgba(245, 247, 250, ${glow * 0.9})` : `rgba(245, 247, 250, ${glow * 0.4})`;
+      ctx.fillStyle = isTarget ? `rgba(250, 250, 250, ${glow * 0.9})` : `rgba(250, 250, 250, ${glow * 0.4})`;
       ctx.arc(n.x, n.y, isTarget ? n.size * 1.5 : n.size, 0, Math.PI * 2);
       ctx.fill();
 
       // Subtle glow for target nodes
       if (isTarget) {
           ctx.beginPath();
-          ctx.fillStyle = `rgba(211, 84, 0, ${glow * 0.15})`; // Accent orange glow
+          ctx.fillStyle = `rgba(255, 255, 255, ${glow * 0.15})`; // Accent cyan glow
           ctx.arc(n.x, n.y, n.size * 4, 0, Math.PI * 2);
           ctx.fill();
       }

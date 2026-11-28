@@ -1,66 +1,107 @@
 /* ════════════════════════════════════════════════════
-   PROGETA TECHNOLOGIES — DESIGN TOKENS v4.0
-   Single source of truth. No hardcoded values elsewhere.
+   PROGETA TECHNOLOGIES — DESIGN TOKENS (LIGHT CORPORATE)
+   Pure corporate professional, minimal, high-contrast
    ════════════════════════════════════════════════════ */
 
-:root {
-    /* ── BASE ─────────────────────────────────────────
-     The void: near-black with faint blue-grey undertone.
-     Deep space between stars.                        */
-    --ground: #0F111A;
-    --surface-1: #171A24;
-    --surface-2: #1F232E;
-    --surface-3: #272B38;
+:root,
+[data-theme="light"] {
+    color-scheme: light;
+    /* ── BASE (LIGHT MODE) ───────────────────────────
+     Pure crisp white foundation with subtle off-white surfaces */
+    --ground: #FFFFFF;        /* Pure white */
+    --surface-1: #F8FAFC;     /* slate-50 / subtle section fill */
+    --surface-2: #FFFFFF;     /* Elevated pure white card */
+    --surface-3: #F1F5F9;     /* slate-100 */
+    --surface-4: #E2E8F0;     /* slate-200 */
+    --surface-glass: rgba(255, 255, 255, 0.88);
+    --surface-tint: rgba(9, 9, 11, 0.04);
 
-    /* ── BORDERS ──────────────────────────────────────
-     Three levels: felt → seen → active              */
-    --border-1: #1E222D;
-    --border-2: #2C3242;
-    --border-3: #3A4257;
+    /* ── CORPORATE MONOCHROME SYSTEM (LIGHT) ─────────
+       Authoritative deep charcoal / slate text hierarchy */
+    --mono-black: #000000;
+    --mono-950: #09090B;       /* Deep obsidian black */
+    --mono-900: #0F172A;       /* Headings primary */
+    --mono-850: #1E293B;       /* Emphasized titles */
+    --mono-800: #334155;       /* Primary body copy */
+    --mono-700: #475569;       /* Secondary body copy */
+    --mono-600: #64748B;       /* Metadata, captions */
+    --mono-500: #94A3B8;       /* Subtle labels */
+    --mono-400: #CBD5E1;       /* Light border */
+    --mono-300: #E2E8F0;       /* Hairline rule */
+    --mono-200: #F1F5F9;       /* Muted pill fill */
+    --mono-100: #F8FAFC;       /* Surface tinted */
+    --mono-white: #FFFFFF;     /* Canvas white */
 
-    /* ── INK ──────────────────────────────────────────
-     Primary: cool near-white (distant blue-white star)
-     Ghost: edge of perception                        */
-    --ink-1: #F5F7FA;
-    --ink-2: #C4CFDD;
-    --ink-3: #718096;
-    --ink-4: #4A5568;
+    /* ── BORDERS & RULES ────────────────────────────── */
+    --border-hairline: rgba(0, 0, 0, 0.08);
+    --border-subtle: rgba(0, 0, 0, 0.12);
+    --border-active: rgba(0, 0, 0, 0.35);
+    --border-1: #E2E8F0;
+    --border-2: #CBD5E1;
+    --border-3: #94A3B8;
+    --border-4: #64748B;
 
-    /* ── ACCENTS ──────────────────────────────────────
-     Colour is information, not decoration.
-     LaunchPad: Deep Ember — the moment before ignition
-     SelfOS: Signal Blue — instruments and precision
-     InnerCircle: Growth Green — alive in shade        */
-    --accent-launchpad: #D35400;
-    --accent-selfos: #2980B9;
-    --accent-innercircle: #1B5E20;
+    /* ── FLUID EDITORIAL & ANTI-BOX SPATIAL TOKENS ───── */
+    --curve-sm: 8px;
+    --curve-md: 14px;
+    --curve-lg: 24px;
+    --curve-pill: 9999px;
+    --space-narrative-gap: clamp(4rem, 8vw, 8rem);
+    --space-section-asym: clamp(3rem, 6vw, 6rem);
+    --surface-tint-soft: rgba(0, 0, 0, 0.02);
+    --surface-tint-hover: rgba(0, 0, 0, 0.04);
 
-    /* Accent hover states */
-    --accent-launchpad-h: #E67E22;
-    --accent-selfos-h: #3498DB;
-    --accent-innercircle-h: #27AE60;
+    /* ── OBSIDIAN VOID (INVERTED DRAMA TOKENS) ───────── */
+    --void-bg: #09090B;
+    --void-surface: #121216;
+    --void-surface-hover: #18181F;
+    --void-border: rgba(255, 255, 255, 0.12);
+    --void-border-subtle: rgba(255, 255, 255, 0.07);
+    --void-text-1: #FFFFFF;
+    --void-text-2: #F4F4F5;
+    --void-text-3: #A1A1AA;
+    --void-text-4: #71717A;
 
-    /* Accent backgrounds (low opacity) */
-    --accent-launchpad-bg: rgba(211, 84, 0, 0.08);
-    --accent-selfos-bg: rgba(41, 128, 185, 0.08);
-    --accent-innercircle-bg: rgba(27, 94, 32, 0.08);
+    /* ── INK (TEXT) ─────────────────────────────────── */
+    --ink-1: #09090B;         /* Almost pure black */
+    --ink-2: #1E293B;         /* Dark slate */
+    --ink-3: #475569;         /* Readable body slate */
+    --ink-4: #64748B;         /* Muted label */
+    --ink-5: #94A3B8;         /* Subdued */
 
-    /* Legacy aliases */
-    --accent-red: var(--accent-launchpad);
-    --accent-blue: var(--accent-selfos);
-    --accent-green: var(--accent-innercircle);
+    /* ── CORPORATE ACCENT ───────────────────────────── */
+    --accent-corporate: #09090B;
+    --accent-corporate-text: #FFFFFF;
+    --accent-corporate-dim: rgba(0, 0, 0, 0.05);
+    --accent-corporate-hover: #18181B;
 
-    /* ── GLOW ─────────────────────────────────────────
-     For cursor aura, particle glow, hover auras     */
-    --glow-6: rgba(245, 247, 250, 0.06);
-    --glow-12: rgba(245, 247, 250, 0.12);
-    --glow-18: rgba(245, 247, 250, 0.18);
-    --glow-launchpad: rgba(211, 84, 0, 0.12);
-    --glow-selfos: rgba(41, 128, 185, 0.12);
-    --glow-innercircle: rgba(27, 94, 32, 0.12);
+    /* Legacy fallbacks mapped gracefully */
+    --accent-launchpad: #09090B;
+    --accent-launchpad-dim: rgba(0, 0, 0, 0.05);
+    --accent-launchpad-text: #FFFFFF;
+    --accent-innercircle: #09090B;
+    --accent-innercircle-dim: rgba(0, 0, 0, 0.05);
+    --accent-innercircle-text: #FFFFFF;
+    --accent-selfos: #09090B;
+    --accent-selfos-dim: rgba(0, 0, 0, 0.05);
+    --accent-selfos-text: #FFFFFF;
 
-    /* ── SPACING ──────────────────────────────────────
-     Base unit: 8px                                   */
+    /* ── SEMANTIC COLORS (MUTED CORPORATE) ────────────*/
+    --color-success: #059669;
+    --color-warn: #D97706;
+    --color-error: #DC2626;
+    --color-info: #2563EB;
+
+    /* ── SHAPE / RADII ──────────────────────────────── */
+    --radius-xs: 2px;
+    --radius-sm: 4px;
+    --radius-md: 6px;
+    --radius-lg: 8px;
+    --radius-xl: 12px;
+    --radius-2xl: 16px;
+    --radius-pill: 9999px;
+
+    /* ── SPACING ────────────────────────────────────── */
     --sp-1: 4px;
     --sp-2: 8px;
     --sp-3: 12px;
@@ -74,40 +115,73 @@
     --sp-11: 192px;
     --sp-12: 256px;
 
-    /* Section vertical rhythm (fluid) */
-    --section-pad: clamp(72px, 10vw, 140px);
+    /* Section padding */
+    --section-pad: clamp(64px, 8vw, 128px);
 
-    /* Container widths */
-    --w-text: 640px;
-    --w-wide: 1000px;
-    --w-full: 1200px;
-    --w-bleed: 100%;
+    /* Container widths & typography helpers */
+    --w-text: 680px;
+    --w-content: 920px;
+    --w-wide: 1140px;
+    --w-site: 1200px;
+    --w-full: 1400px;
+    --container-pad: clamp(1rem, 4vw, 2.5rem);
+    --text-2xs: 10px;
+    --tracking-tight: -0.03em;
+    --tracking-wide: 0.06em;
+    --tracking-widest: 0.14em;
+    --accent-solid: #09090B;
+    --accent-solid-hover: #27272A;
+    --accent-ink: #FFFFFF;
+    --focus-ring: #09090B;
 
-    /* Container horizontal padding */
-    --container-pad: clamp(16px, 4vw, 64px);
-
-    /* ── MOTION ────────────────────────────────────────
-     Physics-based. Nothing bounces, springs, or wiggles.
-     Things arrive. Things recede. Things find their place. */
-
-    /* Easing functions */
+    /* ── MOTION PHYSICS ────────────────────────────── */
     --ease-standard: cubic-bezier(0.16, 1, 0.3, 1);
-    --ease-enter: cubic-bezier(0.16, 1, 0.3, 1);
+    --ease-editorial: cubic-bezier(0.16, 1, 0.3, 1);
+    --ease-tactile: cubic-bezier(0.2, 0.9, 0.2, 1);
     --ease-exit: cubic-bezier(0.4, 0, 1, 1);
-    --ease-precise: linear;
+    --dur-micro: 160ms;
+    --dur-short: 180ms;
+    --dur-tactile: 240ms;
+    --dur-medium: 300ms;
+    --dur-morph: 420ms;
+    --dur-reveal: 520ms;
+    --dur-dramatic: 760ms;
 
-    /* Duration tokens */
-    --dur-instant: 80ms;
-    --dur-micro: 180ms;
-    --dur-short: 350ms;
-    --dur-medium: 600ms;
-    --dur-long: 1000ms;
-    --dur-extended: 1400ms;
+    /* ── SHADOWS (LIGHT ELEVATION) ────────────────────*/
+    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.04);
+    --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.05);
+    --shadow-lg: 0 10px 24px rgba(0, 0, 0, 0.06);
+    --shadow-xl: 0 20px 48px rgba(0, 0, 0, 0.08);
+}
 
-    /* Stagger timing */
-    --stagger-siblings: 110ms;
-    --stagger-grid: 70ms;
+/* ── INVERTED OBSIDIAN THEME CONTRACT ───────────────── */
+[data-theme="dark"] {
+    color-scheme: dark;
+    --ground: #09090B;
+    --surface-1: #121216;
+    --surface-2: #18181F;
+    --surface-3: #27272A;
+    --surface-4: #3F3F46;
+    --surface-glass: rgba(12, 13, 17, 0.90);
+    --surface-tint: rgba(255, 255, 255, 0.06);
 
-    /* Legacy alias */
-    --ease-out: var(--ease-standard);
+    --ink-1: #FFFFFF;
+    --ink-2: #F4F4F5;
+    --ink-3: #A1A1AA;
+    --ink-4: #71717A;
+    --ink-5: #52525B;
+
+    --border-hairline: rgba(255, 255, 255, 0.08);
+    --border-subtle: rgba(255, 255, 255, 0.14);
+    --border-active: rgba(255, 255, 255, 0.35);
+
+    --accent-solid: #FFFFFF;
+    --accent-solid-hover: #E4E4E7;
+    --accent-ink: #09090B;
+    --focus-ring: #FFFFFF;
+
+    --color-success: #34D399;
+    --color-warn: #FBBF24;
+    --color-error: #F87171;
+    --color-info: #38BDF8;
 }

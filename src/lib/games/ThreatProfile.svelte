@@ -260,12 +260,12 @@
         font-size: 9px;
         letter-spacing: 0.18em;
         text-transform: uppercase;
-        color: #424870;
+        color: #444444;
         margin-bottom: 16px;
     }
     .brief-box {
-        background: #07090f;
-        border: 1px solid #171b30;
+        background: #070707;
+        border: 1px solid #171717;
         padding: 20px;
         border-radius: 4px;
         margin-bottom: 16px;
@@ -274,7 +274,7 @@
         font-family: "DM Mono", monospace;
         font-size: 9px;
         letter-spacing: 0.14em;
-        color: #e05c20;
+        color: #FFFFFF;
         display: block;
         margin-bottom: 8px;
     }
@@ -282,7 +282,7 @@
         font-family: "DM Sans", sans-serif;
         font-weight: 300;
         font-size: 14px;
-        color: #8890bb;
+        color: #888888;
         line-height: 1.7;
         margin: 0;
     }
@@ -293,7 +293,7 @@
         font-family: "DM Mono", monospace;
         font-size: 9px;
         letter-spacing: 0.14em;
-        color: #424870;
+        color: #444444;
         display: block;
         margin-bottom: 8px;
     }
@@ -301,12 +301,12 @@
         font-family: "DM Sans", sans-serif;
         font-weight: 300;
         font-size: 13px;
-        color: #8890bb;
+        color: #888888;
         display: block;
         margin-bottom: 4px;
     }
     .sq-question {
-        font-family: "Cormorant Garamond", Georgia, serif;
+        font-family: var(--font-display);
         font-weight: 700;
         font-size: clamp(22px, 3.5vw, 28px);
         color: #edf0ff;
@@ -320,10 +320,10 @@
     }
     .sq-option {
         padding: 14px 18px;
-        border: 1px solid #171b30;
+        border: 1px solid #171717;
         border-radius: 4px;
-        background: #07090f;
-        color: #8890bb;
+        background: #070707;
+        color: #888888;
         font-family: "DM Sans", sans-serif;
         font-weight: 300;
         font-size: 14px;
@@ -332,18 +332,18 @@
         transition: border-color 0.15s;
     }
     .sq-option:hover:not(:disabled) {
-        border-color: var(--game-accent, #e05c20);
+        border-color: var(--game-accent, #FFFFFF);
         color: #edf0ff;
     }
     .sq-option.correct {
         border-color: #18c96a;
         color: #18c96a;
-        background: rgba(24, 201, 106, 0.06);
+        background: rgba(120, 120, 120, 0.06);
     }
     .sq-option.wrong {
-        border-color: #e05c20;
-        color: #e05c20;
-        background: rgba(224, 92, 32, 0.06);
+        border-color: #FFFFFF;
+        color: #FFFFFF;
+        background: rgba(130, 130, 130, 0.06);
     }
     .sq-option:disabled {
         cursor: default;
@@ -351,7 +351,7 @@
     .sq-reveal {
         margin-top: 20px;
         padding: 16px 18px;
-        border-left: 2px solid var(--game-accent, #e05c20);
+        border-left: 2px solid var(--game-accent, #FFFFFF);
         background: rgba(255, 255, 255, 0.02);
     }
     .sq-reveal-text {
@@ -359,7 +359,7 @@
         font-weight: 300;
         font-size: 14px;
         line-height: 1.72;
-        color: #8890bb;
+        color: #888888;
         margin: 0;
     }
     .sq-reveal-text strong {
@@ -370,10 +370,10 @@
         align-self: flex-end;
         margin-top: 20px;
         padding: 10px 24px;
-        border: 1px solid var(--game-accent, #e05c20);
+        border: 1px solid var(--game-accent, #FFFFFF);
         border-radius: 3px;
         background: transparent;
-        color: var(--game-accent, #e05c20);
+        color: var(--game-accent, #FFFFFF);
         font-family: "DM Mono", monospace;
         font-size: 10px;
         letter-spacing: 0.14em;

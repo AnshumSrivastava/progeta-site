@@ -1,173 +1,148 @@
 /* ════════════════════════════════════════════════════
-   TYPOGRAPHY v4.0 — Font definitions & type scale
+   PROGETA TECHNOLOGIES — TYPOGRAPHY v9.1
    ════════════════════════════════════════════════════ */
 
-/*
-  Display: Cormorant Garamond
-  — Extreme thin-to-thick stroke contrast. At display sizes it looks carved.
-  — For hero headlines, mission statements, pull quotes.
-  — Never below 18-20px in marketing context.
-
-  Body: DM Sans
-  — Precise, readable, not cold, not friendly. The workhorse.
-  — For everything that is not display text.
-
-  Mono: DM Mono
-  — For labels, tags, status indicators, timestamps, cert IDs.
-  — Categorical or technical text only.
-*/
-
-@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600;1,700&family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=DM+Mono:ital,wght@0,300;0,400;0,500;1,300;1,400;1,500&family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&display=swap');
-
 :root {
-    --font-display: 'Roboto', system-ui, sans-serif;
-    --font-body: 'Roboto', system-ui, sans-serif;
-    --font-mono: 'DM Mono', 'Courier New', monospace;
-    --font-roboto: 'Roboto', sans-serif;
+    --font-display: 'Outfit', system-ui, sans-serif;
+    --font-body: 'Inter', system-ui, sans-serif;
+    --font-mono: 'DM Mono', monospace;
 
-    /* Legacy alias for components using --font-head */
-    --font-head: var(--font-display);
+    /* TYPE SCALE */
+    --text-xs: 11px;
+    --text-sm: 13px;
+    --text-base: 15px;
+    --text-md: 18px;
+    --text-lg: 24px;
+    --text-xl: 32px;
+    --text-2xl: 48px;
+    --text-3xl: 72px;
+    --text-4xl: clamp(56px, 8vw, 120px);
 
-    /* ── TYPE SCALE (fluid) ─────────────────────────── */
-    --text-2xs: clamp(10px, 1.1vw, 11px);
-    --text-xs: clamp(11px, 1.2vw, 12px);
-    --text-sm: clamp(12px, 1.3vw, 13px);
-    --text-base: clamp(14px, 1.5vw, 16px);
-    --text-md: clamp(16px, 1.8vw, 19px);
-    --text-lg: clamp(20px, 2.2vw, 26px);
-    --text-xl: clamp(28px, 3.5vw, 40px);
-    --text-2xl: clamp(38px, 5vw, 60px);
-    --text-3xl: clamp(52px, 7vw, 88px);
-    --text-4xl: clamp(72px, 10vw, 140px);
-
-    /* ── LINE HEIGHTS ──────────────────────────────── */
-    --leading-display: 0.93;
-    /* Headlines press together. Density = authority. */
-    --leading-tight: 0.95;
-    /* Alternate display leading */
-    --leading-snug: 1.2;
-    /* Subheadings */
-    --leading-normal: 1.7;
-    /* Standard body */
-    --leading-body: 1.8;
-    /* Reading should feel unhurried */
+    /* LINE HEIGHTS */
+    --leading-tight: 1.1;
+    --leading-snug: 1.3;
+    --leading-normal: 1.6;
     --leading-relaxed: 1.8;
-    /* Alias for body */
-    --leading-longform: 1.9;
-    /* Articles, about page */
-    --leading-mono: 1.5;
-    /* Monospace text */
-
-    /* ── LETTER SPACING ────────────────────────────── */
-    --tracking-compressed: -0.04em;
-    /* Large display text — architectural, weighty */
-    --tracking-tight: -0.02em;
-    --tracking-normal: 0;
-    --tracking-wide: 0.07em;
-    /* All-caps body text */
-    --tracking-widest: 0.14em;
-    /* Mono tags, status labels */
 }
-
-/* ── BASE TYPOGRAPHY RULES ──────────────────────────  */
 
 body {
     font-family: var(--font-body);
     font-size: var(--text-base);
-    line-height: var(--leading-body);
+    font-weight: 400;
+    line-height: var(--leading-normal);
     color: var(--ink-2);
+    background-color: var(--ground);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
 }
 
-h1,
-h2,
-h4,
-h5,
-h6 {
+/* Headings — display font, NOT universally uppercase */
+h1, h2, h3, h4, h5, h6 {
     font-family: var(--font-display);
     color: var(--ink-1);
     font-weight: 600;
-    line-height: var(--leading-display);
-    letter-spacing: var(--tracking-compressed);
+    line-height: var(--leading-tight);
+    letter-spacing: -0.02em;
 }
 
-h1 {
-    font-size: clamp(48px, 6vw, 84px);
-    line-height: 0.95;
-    font-weight: 700;
-}
-
-h2 {
-    font-size: clamp(36px, 4vw, 56px);
-    line-height: 1.0;
-    color: #EDF0FF;
-}
-
-h3 {
-    font-family: var(--font-body);
-    font-size: clamp(20px, 2vw, 24px);
-    font-weight: 400;
-    color: #EDF0FF;
-}
-
-h4 {
-    font-size: var(--text-lg);
-}
+h1 { font-size: clamp(40px, 7vw, 88px); font-weight: 700; }
+h2 { font-size: clamp(28px, 4vw, 52px); }
+h3 { font-size: clamp(20px, 2.5vw, 28px); }
+h4 { font-size: var(--text-lg); font-weight: 500; }
+h5 { font-size: var(--text-md); font-weight: 500; }
+h6 { font-size: var(--text-base); font-weight: 500; }
 
 p {
     font-family: var(--font-body);
-    font-size: clamp(16px, 1.5vw, 18px);
     font-weight: 400;
-    line-height: 1.7;
-    color: #A0AEC0;
+    color: var(--ink-3);
+    line-height: var(--leading-relaxed);
     max-width: 65ch;
-    margin-bottom: var(--sp-4);
 }
 
-p a,
-.text-link {
-    color: var(--ink-1);
+a {
+    color: inherit;
     text-decoration: none;
-    transition: opacity 0.3s ease;
+    transition: color var(--dur-short) ease;
 }
 
-p a:hover,
-.text-link:hover {
-    opacity: 0.7;
-}
-
-.section-label {
-    font-family: var(--font-roboto);
-    font-size: 10px;
-    letter-spacing: 0.18em;
-    color: var(--ink-4);
-    text-transform: uppercase;
-    display: block;
-    margin-bottom: var(--sp-4);
-}
-
+/* ── MONO UTILITY ────────────────────────────────────
+ Used for labels, tags, badges, metadata. 
+ Uppercase only where semantically appropriate. */
 .mono {
     font-family: var(--font-mono);
-    letter-spacing: var(--tracking-normal);
-}
-
-.label {
-    font-family: var(--font-roboto);
+    font-weight: 400;
+    font-size: 11px;
+    letter-spacing: 0.1em;
     text-transform: uppercase;
-    letter-spacing: var(--tracking-widest);
-    font-size: var(--text-2xs);
-    font-weight: 600;
 }
 
-.technical-label {
-    font-family: var(--font-roboto);
-    font-size: var(--text-xs);
-    letter-spacing: var(--tracking-normal);
-    color: var(--ink-3);
+/* ── EYEBROW / LABEL ─────────────────────────────────
+ Section labels that appear above headings. */
+.eyebrow {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 400;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--ink-4);
+    display: block;
 }
 
-strong {
-    font-weight: 600;
+/* Colored eyebrows for pillar sections */
+.eyebrow--launchpad { color: var(--accent-launchpad); }
+.eyebrow--innercircle { color: var(--accent-innercircle); }
+.eyebrow--selfos { color: var(--accent-selfos); }
+
+/* ── DISPLAY HEADLINE ────────────────────────────────
+ For hero sections — very large, editorial. */
+.display {
+    font-family: var(--font-display);
+    font-size: var(--text-4xl);
+    font-weight: 700;
+    line-height: var(--leading-tight);
+    letter-spacing: -0.03em;
     color: var(--ink-1);
+}
+
+/* ── LEAD PARAGRAPH ──────────────────────────────────
+ Larger body text for opening paragraphs. */
+.lead {
+    font-size: clamp(17px, 1.8vw, 21px);
+    font-weight: 400;
+    line-height: var(--leading-relaxed);
+    color: var(--ink-2);
+}
+
+/* ── KEYBOARD FOCUS ──────────────────────────────────*/
+:focus-visible {
+    outline: 2px solid var(--focus-ring, #09090B) !important;
+    outline-offset: 4px !important;
+}
+
+/* ── MATERIAL SYMBOLS ROUNDED (MATERIAL YOU) ─────────*/
+.material-symbols-rounded {
+    font-family: 'Material Symbols Rounded', sans-serif;
+    font-weight: normal;
+    font-style: normal;
+    font-size: 20px;
+    line-height: 1;
+    letter-spacing: normal;
+    text-transform: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    white-space: nowrap;
+    word-wrap: normal;
+    direction: ltr;
+    overflow: hidden;
+    contain: strict;
+    vertical-align: middle;
+    -webkit-font-feature-settings: 'liga';
+    font-feature-settings: 'liga';
+    -webkit-font-smoothing: antialiased;
+    font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    transition: font-variation-settings 220ms cubic-bezier(0.16, 1, 0.3, 1), transform 220ms cubic-bezier(0.16, 1, 0.3, 1);
+    user-select: none;
+    flex-shrink: 0;
 }

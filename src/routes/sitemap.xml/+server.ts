@@ -1,67 +1,62 @@
 import { careerTracks } from '$lib/content/jobs';
-import { games } from '$lib/content/simulations';
 import { technicalModules, softSkillsModules } from '$lib/content/modules';
 
 export const prerender = true;
 
-const siteUrl = 'https://progeta.tech';
+const siteUrl = 'https://www.progeta.in';
 
 export async function GET() {
-    const pages = [
-        '',
-        '/about',
-        '/download',
-        '/innercircle',
-        '/tracks',
-        '/modules',
-        '/calendar',
-        '/resources',
-        '/resources/articles',
-        '/resources/simulations',
-        '/resources/gallery',
-        '/resources/glossary',
-        '/launchpad/students',
-        '/launchpad/colleges',
-        '/launchpad/chapters',
-        '/legal/privacy-policy',
-        '/legal/terms-of-service',
-        '/legal/cookie-policy',
-        '/legal/disclaimer'
-    ];
+  const pages = [
+    '',
+    '/about',
+    '/dpdp',
+    '/ai-cybersecurity',
+    '/launchpad',
+    '/selfos',
+    '/innercircle',
+    '/workshops',
+    '/events',
+    '/intel',
+    '/community',
+    '/pricing',
+    '/verify',
+    '/contact',
+    '/resources',
+    '/resources/games',
+    '/resources/glossary',
+    '/legal',
+    '/legal/privacy-policy',
+    '/legal/terms-of-service',
+    '/legal/cookie-policy',
+    '/legal/disclaimer'
+  ];
 
-    // Dynamic routes
-    const trackUrls = careerTracks.map((t: any) => `/tracks/${t.id}`);
-    const gameUrls = games.map((g: any) => `/simulations/${g.id}`);
+  const subjectUrls = careerTracks.map((t) => `/launchpad/${t.slug ?? t.id}`);
+  const techModuleUrls = technicalModules.map((m) => `/modules/technical/${m.id}`);
+  const profModuleUrls = softSkillsModules.map((m) => `/modules/soft_skills/${m.id}`);
 
-    const techModuleUrls = technicalModules.map((m: any) => `/modules/technical/${m.id}`);
-    const profModuleUrls = softSkillsModules.map((m: any) => `/modules/soft_skills/${m.id}`);
+  const allPages = Array.from(
+    new Set([...pages, ...subjectUrls, ...techModuleUrls, ...profModuleUrls])
+  );
 
-    const allPages = [
-        ...pages,
-        ...trackUrls,
-        ...gameUrls,
-        ...techModuleUrls,
-        ...profModuleUrls
-    ];
-
-    const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
+  const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   ${allPages
-            .map(
-                (page) => `
+    .map(
+      (page) => `
   <url>
     <loc>${siteUrl}${page}</loc>
     <changefreq>weekly</changefreq>
     <priority>${page === '' ? '1.0' : '0.8'}</priority>
   </url>`
-            )
-            .join('')}
+    )
+    .join('')}
 </urlset>`;
 
-    return new Response(sitemap, {
-        headers: {
-            'Content-Type': 'application/xml',
-            'Cache-Control': 'max-age=0, s-maxage=3600'
-        }
-    });
+  return new Response(sitemap, {
+    headers: {
+      'Content-Type': 'application/xml',
+      'Cache-Control': 'max-age=0, s-maxage=3600'
+    }
+  });
 }

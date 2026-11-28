@@ -52,7 +52,7 @@
         if (dist < CONNECT_DIST) {
           const alpha = (1 - dist / CONNECT_DIST) * 0.15;
           ctx.beginPath();
-          ctx.strokeStyle = `rgba(180, 185, 200, ${alpha})`;
+          ctx.strokeStyle = `rgba(180, 180, 180, ${alpha})`;
           ctx.lineWidth = 0.5;
           ctx.moveTo(n1.x, n1.y);
           ctx.lineTo(n2.x, n2.y);
@@ -73,13 +73,13 @@
       const glow = Math.sin(n.pulse) * 0.3 + 0.7;
 
       ctx.beginPath();
-      ctx.fillStyle = `rgba(245, 247, 250, ${glow * 0.6})`;
+      ctx.fillStyle = `rgba(250, 250, 250, ${glow * 0.6})`;
       ctx.arc(n.x, n.y, n.size, 0, Math.PI * 2);
       ctx.fill();
 
       // Subtle glow
       ctx.beginPath();
-      ctx.fillStyle = `rgba(245, 247, 250, ${glow * 0.1})`;
+      ctx.fillStyle = `rgba(250, 250, 250, ${glow * 0.1})`;
       ctx.arc(n.x, n.y, n.size * 3, 0, Math.PI * 2);
       ctx.fill();
     }

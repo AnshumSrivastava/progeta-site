@@ -9,18 +9,9 @@
 
   let loadingScreen: HTMLElement;
   let lineEl: HTMLElement;
-  let subTextEl: HTMLElement;
-  let counterEl: HTMLElement;
-  
-  const LETTERS = ['P', 'R', 'O', 'G', 'E', 'T', 'A'];
-  let letterEls: HTMLElement[] = [];
-  
-  let intervalId: ReturnType<typeof setInterval>;
-  let timeouts: ReturnType<typeof setTimeout>[] = [];
+  let wordmarkEl: HTMLElement;
 
-  function bindLetter(el: HTMLElement, idx: number) {
-    if (el) letterEls[idx] = el;
-  }
+  let timeouts: ReturnType<typeof setTimeout>[] = [];
 
   onMount(() => {
     if (!browser) return;
@@ -28,127 +19,79 @@
     const alreadyLoaded = sessionStorage.getItem('progeta_loaded');
 
     if (alreadyLoaded) {
-      // Skip full sequence — just briefly show the screen then hide it
       timeouts.push(setTimeout(() => {
         if (loadingScreen) {
-          loadingScreen.style.transition = 'opacity 0.3s ease';
+          loadingScreen.style.transition = 'opacity 0.25s ease';
           loadingScreen.style.opacity = '0';
           timeouts.push(setTimeout(() => {
             if (loadingScreen) loadingScreen.style.display = 'none';
             onComplete?.();
-          }, 300));
+          }, 250));
         } else {
           onComplete?.();
         }
-      }, 500));
+      }, 300));
       return;
     }
 
     sessionStorage.setItem('progeta_loaded', 'true');
     runFullSequence();
   });
-  
+
   onDestroy(() => {
-    if (intervalId) clearInterval(intervalId);
     timeouts.forEach(clearTimeout);
   });
 
   function runFullSequence() {
-    // Phase 1: 0ms: Pure black (default)
+    // Phase 1 — 0ms: pure black
 
-    // Phase 2: 200ms: Horizon line draws centre-outward
+    // Phase 2 — 200ms: horizon line expands
     timeouts.push(setTimeout(() => {
-      if (lineEl) lineEl.style.width = '100%';
+      if (lineEl) lineEl.style.width = '180px';
     }, 200));
 
-    // Phase 3: 900ms: Letters materialise centre-outward
-    timeouts.push(setTimeout(() => { if (letterEls[3]) letterEls[3].style.opacity = '1'; }, 900));
-    timeouts.push(setTimeout(() => { 
-      if (letterEls[2]) letterEls[2].style.opacity = '1'; 
-      if (letterEls[4]) letterEls[4].style.opacity = '1'; 
-    }, 960));
-    timeouts.push(setTimeout(() => { 
-      if (letterEls[1]) letterEls[1].style.opacity = '1'; 
-      if (letterEls[5]) letterEls[5].style.opacity = '1'; 
-    }, 1020));
-    timeouts.push(setTimeout(() => { 
-      if (letterEls[0]) letterEls[0].style.opacity = '1'; 
-      if (letterEls[6]) letterEls[6].style.opacity = '1'; 
-    }, 1080));
-
-    // Phase 4: 1300ms: "Technologies" appears
+    // Phase 3 — 600ms: wordmark fades in
     timeouts.push(setTimeout(() => {
-      if (subTextEl) subTextEl.style.opacity = '1';
-    }, 1300));
+      if (wordmarkEl) wordmarkEl.style.opacity = '1';
+    }, 600));
 
-    // Phase 5: 1800ms: Counter runs
+    // Phase 4 — 1400ms: begin exit — wordmark fades
     timeouts.push(setTimeout(() => {
-      if (counterEl) {
-        counterEl.style.opacity = '1';
-        let value = 0;
-        intervalId = setInterval(() => {
-          value += 3;
-          if (value >= 100) {
-            value = 100;
-            clearInterval(intervalId);
-          }
-          if (counterEl) {
-            counterEl.textContent = String(value).padStart(3, '0');
-          }
-        }, 12);
-      }
-    }, 1800));
+      if (wordmarkEl) wordmarkEl.style.opacity = '0';
+    }, 1400));
 
-    // Phase 6: Exit sequence
-    // Step A (2200ms)
+    // Phase 5 — 1550ms: line contracts
     timeouts.push(setTimeout(() => {
-      letterEls.forEach(el => {
-        if (el) el.style.opacity = '0';
-      });
-      if (subTextEl) subTextEl.style.opacity = '0';
-    }, 2200));
+      if (lineEl) lineEl.style.width = '0px';
+    }, 1550));
 
-    // Step B (2300ms)
-    timeouts.push(setTimeout(() => {
-      if (lineEl) lineEl.style.width = '0%';
-    }, 2300));
-
-    // Step C (2600ms)
+    // Phase 6 — 1750ms: screen fades
     timeouts.push(setTimeout(() => {
       if (loadingScreen) {
-        loadingScreen.style.transition = 'opacity 0.3s ease';
+        loadingScreen.style.transition = 'opacity 0.25s ease';
         loadingScreen.style.opacity = '0';
       }
-    }, 2600));
+    }, 1750));
 
-    // Step D (2900ms)
+    // Phase 7 — 2000ms: complete
     timeouts.push(setTimeout(() => {
-      if (loadingScreen) {
-        loadingScreen.style.display = 'none';
-      }
+      if (loadingScreen) loadingScreen.style.display = 'none';
       onComplete?.();
-    }, 2900));
+    }, 2000));
   }
 </script>
 
 <div class="loading-screen" bind:this={loadingScreen}>
-  <!-- Horizon line wrapped for centre-outward contraction -->
-  <div class="horizon-wrapper">
+  <div class="loading-center">
+    <!-- Horizon line -->
     <div class="horizon-line" bind:this={lineEl}></div>
+
+    <!-- Wordmark -->
+    <div class="wordmark" bind:this={wordmarkEl}>
+      <span class="wordmark__main">PROGETA</span>
+      <span class="wordmark__sub">Technologies</span>
+    </div>
   </div>
-
-  <!-- PROGETA letters -->
-  <div class="letters-wrap">
-    {#each LETTERS as letter, i}
-      <span class="letter" use:bindLetter={i}>{letter}</span>
-    {/each}
-  </div>
-
-  <!-- Technologies sub-text -->
-  <div class="sub-text" bind:this={subTextEl}>Technologies</div>
-
-  <!-- Counter -->
-  <div class="counter" bind:this={counterEl}>000</div>
 </div>
 
 <style>
@@ -159,75 +102,53 @@
     width: 100%;
     height: 100%;
     z-index: 9999;
-    background-color: #020408;
+    background-color: #000000;
     display: flex;
-    flex-direction: column;
     align-items: center;
     justify-content: center;
   }
 
-  .horizon-wrapper {
-    position: absolute;
-    top: calc(50% + 52px);
-    left: 50%;
-    transform: translateX(-50%);
-    width: 100%;
-    height: 1px;
-  }
-
-  .horizon-line {
-    position: absolute;
-    top: 0;
-    left: 50%;
-    transform: translateX(-50%);
-    height: 1px;
-    width: 0%;
-    background-color: #222840;
-    transition: width 0.6s cubic-bezier(0.76, 0, 0.24, 1);
-  }
-
-  .letters-wrap {
+  .loading-center {
     position: relative;
-    z-index: 2;
     display: flex;
+    flex-direction: column;
+    align-items: center;
     gap: 0;
   }
 
-  .letter {
-    opacity: 0;
-    transition: opacity 0.3s ease;
-    font-family: 'Cormorant Garamond', Georgia, serif;
-    font-weight: 700;
-    font-size: clamp(56px, 8vw, 96px);
-    letter-spacing: -0.04em;
-    color: #EDF0FF;
-    line-height: 1;
-    display: inline-block;
+  .horizon-line {
+    width: 0px;
+    height: 1px;
+    background: #1E1E1E;
+    transition: width 0.5s cubic-bezier(0.76, 0, 0.24, 1);
+    margin-bottom: 28px;
   }
 
-  .sub-text {
+  .wordmark {
     opacity: 0;
     transition: opacity 0.4s ease;
-    font-family: 'DM Sans', system-ui, sans-serif;
-    font-weight: 300;
-    font-size: clamp(16px, 2.2vw, 28px);
-    letter-spacing: 0.14em;
-    color: #424870;
-    text-transform: uppercase;
-    position: absolute;
-    top: calc(50% + 64px); /* Positioned below the horizon line */
-    left: 50%;
-    transform: translateX(calc(-50% + 4px)); /* offset by letter-spacing to center visually */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
   }
 
-  .counter {
-    opacity: 0;
-    position: absolute;
-    bottom: 44px;
-    right: 52px;
+  .wordmark__main {
+    font-family: 'Inter', system-ui, sans-serif;
+    font-weight: 200;
+    font-size: clamp(28px, 5vw, 48px);
+    letter-spacing: 0.24em;
+    color: #FFFFFF;
+    line-height: 1;
+  }
+
+  .wordmark__sub {
     font-family: 'DM Mono', monospace;
-    font-size: 10px;
-    letter-spacing: 0.14em;
-    color: #424870;
+    font-weight: 300;
+    font-size: 9px;
+    letter-spacing: 0.28em;
+    color: #282828;
+    text-transform: uppercase;
+    line-height: 1;
   }
 </style>

@@ -224,12 +224,12 @@
         font-size: 9px;
         letter-spacing: 0.18em;
         text-transform: uppercase;
-        color: #424870;
+        color: #444444;
         display: block;
         margin-bottom: 16px;
     }
     .si-prompt {
-        font-family: "Cormorant Garamond", Georgia, serif;
+        font-family: var(--font-display);
         font-weight: 700;
         font-size: clamp(20px, 3vw, 28px);
         color: #edf0ff;
@@ -245,8 +245,8 @@
         align-items: flex-start;
         gap: 12px;
         width: 100%;
-        background: #07090f;
-        border: 1px solid #171b30;
+        background: #070707;
+        border: 1px solid #171717;
         border-radius: 4px;
         padding: 14px 16px;
         cursor: pointer;
@@ -254,7 +254,7 @@
         transition: border-color 0.15s;
     }
     .audit-toggle:hover {
-        border-color: #424870;
+        border-color: #444444;
     }
     .audit-toggle.yes {
         border-color: #18c96a;
@@ -262,7 +262,7 @@
     .audit-check {
         font-family: "DM Mono", monospace;
         font-size: 14px;
-        color: #424870;
+        color: #444444;
         flex-shrink: 0;
         width: 20px;
     }
@@ -273,14 +273,14 @@
         font-family: "DM Sans", sans-serif;
         font-weight: 300;
         font-size: 14px;
-        color: #8890bb;
+        color: #888888;
         line-height: 1.5;
     }
     .audit-explain {
         font-family: "DM Sans", sans-serif;
         font-weight: 300;
         font-size: 12px;
-        color: #424870;
+        color: #444444;
         line-height: 1.5;
         margin: 6px 0 0 32px;
         font-style: italic;
@@ -300,8 +300,8 @@
         border-radius: 3px;
         background: transparent;
         cursor: pointer;
-        color: #424870;
-        border: 1px solid #171b30;
+        color: #444444;
+        border: 1px solid #171717;
     }
     .si-btn.primary {
         color: var(--game-accent, #18c96a);

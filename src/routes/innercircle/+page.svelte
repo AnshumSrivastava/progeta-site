@@ -1,1661 +1,1014 @@
 <script lang="ts">
-  import { onMount } from "svelte";
-  import ScrollReveal from "$lib/components/animations/ScrollReveal.svelte";
+  import SEO from "$lib/components/seo/SEO.svelte";
+  import Icon from "$lib/components/ui/Icon.svelte";
 
-  /* ── State ── */
-  let overlayOpen = $state(false);
-  let stage = $state(0);
-  let stageReady = $state(false);
-  let gatePhase = $state(0); // 0=idle,1=grow,2=slide,3=fade,4=done
+  const GOOGLE_SCRIPT_URL =
+    "https://script.google.com/macros/s/AKfycbxqh1zkmUbgAB_GGkj3M2xxMfCMnJ_qaFGXe_WveQe3_rpH_08bh2BaqEuorXfVNLOp/exec";
 
+  // Application Modal & Form State
+  let modalOpen = $state(false);
+  let step = $state(0); // 0: intro, 1: q1, 2: q2, 3: q3, 4: contact, 5: success
   let q1 = $state("");
   let q2 = $state("");
   let q3 = $state("");
   let applicantName = $state("");
   let applicantEmail = $state("");
-  let submitting = $state(false);
-  let submitError = $state("");
+  let projectUrl = $state("");
+  let formError = $state("");
+  let isSubmitting = $state(false);
+  let modalDialogEl: HTMLElement | undefined = $state(undefined);
 
-  // Stage 0 reveals
-  let s0_mark = $state(false);
-  let s0_label = $state(false);
-  let s0_heading = $state(false);
-  let s0_body = $state(false);
-  let s0_btn = $state(false);
-
-  // Stage 4 reveals
-  let s4_line = $state(false);
-  let s4_label = $state(false);
-  let s4_heading = $state(false);
-  let s4_email = $state(false);
-  let s4_return = $state(false);
-
-  // Hero entrance
-  let heroLine = $state(false);
-  let heroEyebrow = $state(false);
-  let heroH1a = $state(false);
-  let heroH1b = $state(false);
-  let heroH1c = $state(false);
-  let heroBody = $state(false);
-  let heroCta = $state(false);
-
-  // Aria live
-  let ariaAnnouncement = $state("");
-
-  // Network SVG
-  let networkSvgEl: SVGSVGElement | undefined = $state(undefined);
-
-  // Reduced motion
-  let reducedMotion = $state(false);
-
-  // Focus trap refs
-  let triggerBtnRef: HTMLButtonElement | undefined = $state(undefined);
-  let overlayRef: HTMLDivElement | undefined = $state(undefined);
-
-  function charCountClass(len: number) {
-    if (len >= 80) return "cc-green";
-    if (len >= 20) return "cc-mid";
-    return "";
+  function openApplication() {
+    modalOpen = true;
+    step = 0;
+    formError = "";
+    requestAnimationFrame(() => modalDialogEl?.focus());
   }
 
-  function openGate() {
-    overlayOpen = true;
-    gatePhase = 0;
-    stage = -1; // no stage yet
-    stageReady = false;
-    s0_mark = false;
-    s0_label = false;
-    s0_heading = false;
-    s0_body = false;
-    s0_btn = false;
-    s4_line = false;
-    s4_label = false;
-    s4_heading = false;
-    s4_email = false;
-    s4_return = false;
-    q1 = "";
-    q2 = "";
-    q3 = "";
-    applicantName = "";
-    applicantEmail = "";
-    submitting = false;
-    submitError = "";
+  function closeModal() {
+    modalOpen = false;
+  }
 
-    if (reducedMotion) {
-      gatePhase = 4;
-      stage = 0;
-      showStage0();
+  async function nextStep() {
+    formError = "";
+    if (step === 1 && q1.trim().length < 20) {
+      formError =
+        "Please share a few meaningful details about what you are doing (min 20 characters).";
       return;
     }
-    // Phase 1: bars grow
-    requestAnimationFrame(() => {
-      gatePhase = 1;
-      setTimeout(() => {
-        gatePhase = 2;
-      }, 620); // Phase 2: slide apart
-      setTimeout(() => {
-        gatePhase = 3;
-      }, 1340); // Phase 3: fade
-      setTimeout(() => {
-        gatePhase = 4;
-        stage = 0;
-        showStage0();
-      }, 1560);
-    });
-  }
-
-  function showStage0() {
-    ariaAnnouncement =
-      "InnerCircle Application. Before you apply, be sure you mean it.";
-    const d = reducedMotion ? 0 : 120;
-    setTimeout(() => {
-      s0_mark = true;
-    }, d * 0);
-    setTimeout(() => {
-      s0_label = true;
-    }, d * 1);
-    setTimeout(() => {
-      s0_heading = true;
-    }, d * 2);
-    setTimeout(() => {
-      s0_body = true;
-    }, d * 3);
-    setTimeout(() => {
-      s0_btn = true;
-      stageReady = true;
-    }, d * 4);
-    // Focus trap
-    setTimeout(() => {
-      const el = overlayRef?.querySelector<HTMLElement>("button, [tabindex]");
-      el?.focus();
-    }, d * 5);
-  }
-
-  function closeGate() {
-    overlayOpen = false;
-    gatePhase = 0;
-    stage = 0;
-    triggerBtnRef?.focus();
-  }
-
-  function goToStage(n: number) {
-    stageReady = false;
-    stage = n;
-    const labels: Record<number, string> = {
-      1: "Question 1 of 3. What are you doing with your time right now that actually matters to you?",
-      2: "Question 2 of 3. Why does this matter to you?",
-      3: "Question 3 of 3. What do you bring to the people around you?",
-    };
-    if (labels[n]) ariaAnnouncement = labels[n];
-    setTimeout(() => {
-      stageReady = true;
-    }, 300);
-  }
-
-  async function submitApplication() {
-    submitting = true;
-    submitError = "";
-    try {
-      const resp = await fetch("https://formspree.io/f/YOUR_FORM_ID", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          Accept: "application/json",
-        },
-        body: JSON.stringify({
-          name: applicantName,
-          email: applicantEmail,
-          q1: q1,
-          q2: q2,
-          q3: q3,
-          _subject: `InnerCircle Application — ${applicantName}`,
-          _replyto: applicantEmail,
-        }),
-      });
-      if (resp.ok) {
-        stage = 4;
-        ariaAnnouncement =
-          "Application received. We will read this. You will hear from us within 72 hours.";
-        const d = reducedMotion ? 0 : 1;
-        setTimeout(() => {
-          s4_line = true;
-        }, 300 * d);
-        setTimeout(() => {
-          s4_label = true;
-        }, 1100 * d);
-        setTimeout(() => {
-          s4_heading = true;
-        }, 1700 * d);
-        setTimeout(() => {
-          s4_email = true;
-        }, 2300 * d);
-        setTimeout(() => {
-          s4_return = true;
-          stageReady = true;
-        }, 3000 * d);
-      } else {
-        submitError =
-          "Something went wrong. Try again or email operations@progeta.tech.";
-        submitting = false;
+    if (step === 2 && q2.trim().length < 20) {
+      formError = "Please explain why this matters to you (min 20 characters).";
+      return;
+    }
+    if (step === 3 && q3.trim().length < 20) {
+      formError =
+        "Please describe what you bring to the circle (min 20 characters).";
+      return;
+    }
+    if (step === 4) {
+      if (
+        !applicantName.trim() ||
+        !applicantEmail.trim() ||
+        !applicantEmail.includes("@")
+      ) {
+        formError = "Please provide your name and a valid email address.";
+        return;
       }
-    } catch {
-      submitError =
-        "Something went wrong. Try again or email operations@progeta.tech.";
-      submitting = false;
-    }
-  }
-
-  function handleOverlayKeydown(e: KeyboardEvent) {
-    if (e.key === "Escape") {
-      closeGate();
+      isSubmitting = true;
+      try {
+        const formData = new FormData();
+        formData.append("name", applicantName.trim());
+        formData.append("email", applicantEmail.trim());
+        formData.append("subject", "InnerCircle Application");
+        formData.append("organization", projectUrl.trim() || "Independent");
+        formData.append(
+          "message",
+          `Q1: ${q1.trim()}\n\nQ2: ${q2.trim()}\n\nQ3: ${q3.trim()}`,
+        );
+        await fetch(GOOGLE_SCRIPT_URL, {
+          method: "POST",
+          body: formData,
+          mode: "no-cors",
+        });
+        step = 5;
+      } catch {
+        formError = "Transmission failed. Please try again.";
+      } finally {
+        isSubmitting = false;
+      }
       return;
     }
-    if (e.key !== "Tab" || !overlayRef) return;
-    const focusable = overlayRef.querySelectorAll<HTMLElement>(
-      'button, textarea, input, [tabindex]:not([tabindex="-1"])',
-    );
-    if (!focusable.length) return;
-    const first = focusable[0];
-    const last = focusable[focusable.length - 1];
-    if (e.shiftKey && document.activeElement === first) {
-      e.preventDefault();
-      last.focus();
-    } else if (!e.shiftKey && document.activeElement === last) {
-      e.preventDefault();
-      first.focus();
+    step += 1;
+  }
+
+  function prevStep() {
+    formError = "";
+    if (step > 0 && step < 5) {
+      step -= 1;
     }
   }
 
-  // Network SVG animation
-  function initNetwork(svg: SVGSVGElement) {
-    if (reducedMotion) return;
-    const nodes = svg.querySelectorAll<SVGCircleElement>(".net-node");
-    const lines = svg.querySelectorAll<SVGLineElement>(".net-line");
-    // Pulse nodes independently
-    nodes.forEach((n, i) => {
-      const dur = 3000 + Math.random() * 4000;
-      const delay = Math.random() * 2000;
-      n.style.animation = `node-pulse ${dur}ms ${delay}ms infinite ease-in-out`;
-    });
-    // Periodically toggle line visibility
-    function cycleLines() {
-      lines.forEach((l) => {
-        const visible = Math.random() > 0.3;
-        l.style.opacity = visible ? String(0.1 + Math.random() * 0.2) : "0";
-        l.style.transition = `opacity ${1 + Math.random() * 2}s ease`;
-      });
-    }
-    cycleLines();
-    const interval = setInterval(cycleLines, 4000);
-    return () => clearInterval(interval);
-  }
+  const standards = [
+    {
+      num: "01",
+      title: "You are expected to be doing something.",
+      description:
+        "Not waiting to start. Not thinking about starting. Doing — even if you're not yet sure what it becomes. If you pause, say so. The circle does not penalise pauses — it penalises pretending.",
+    },
+    {
+      num: "02",
+      title: "You are expected to show up.",
+      description:
+        "The Founders Mixer is quarterly. The check-in is weekly. Consistent absence without communication results in membership review. We do not hold space in a small circle for someone who is not present in it.",
+    },
+    {
+      num: "03",
+      title: "You are expected to contribute, not just consume.",
+      description:
+        "If the weekly check-in is the only time you engage, you are not a member of the circle — you are an observer of it. The distinction matters.",
+    },
+    {
+      num: "04",
+      title: "You are expected to be honest.",
+      description:
+        "About where your project is. About what is not working. The circle is not a performance. It is a working environment. The builders who benefit most from it are the ones who bring real problems, not polished updates.",
+    },
+  ];
 
-  let cleanupNetwork: (() => void) | undefined;
-
-  onMount(() => {
-    reducedMotion = window.matchMedia(
-      "(prefers-reduced-motion: reduce)",
-    ).matches;
-
-    // Hero entrance
-    const d = reducedMotion ? 0 : 1;
-    setTimeout(() => {
-      heroLine = true;
-    }, 100 * d);
-    setTimeout(() => {
-      heroEyebrow = true;
-    }, 1100 * d);
-    setTimeout(() => {
-      heroH1a = true;
-    }, 1500 * d);
-    setTimeout(() => {
-      heroH1b = true;
-    }, 1650 * d);
-    setTimeout(() => {
-      heroH1c = true;
-    }, 2100 * d);
-    setTimeout(() => {
-      heroBody = true;
-    }, 2700 * d);
-    setTimeout(() => {
-      heroCta = true;
-    }, 3200 * d);
-
-    // Network
-    if (networkSvgEl) {
-      cleanupNetwork = initNetwork(networkSvgEl) as (() => void) | undefined;
-    }
-
-    return () => {
-      cleanupNetwork?.();
-    };
-  });
-
-  let q3Ready = $derived(q3.length >= 20);
-  let canSubmit = $derived(
-    q1.length >= 20 &&
-      q2.length >= 20 &&
-      q3.length >= 20 &&
-      applicantName.length > 0 &&
-      applicantEmail.length > 0,
-  );
+  const meetingFormats = [
+    {
+      cadence: "QUARTERLY",
+      title: "Founders Mixer",
+      format: "IN PERSON · 4 HOURS",
+      description:
+        "An in-person gathering of InnerCircle members. Half structured, half open. The structured half is a challenge — a real problem presented by a real member, addressed by the group. The open half is what it sounds like. These are not networking events. They are working sessions with people you trust.",
+    },
+    {
+      cadence: "WEEKLY",
+      title: "Virtual Check-in",
+      format: "VIRTUAL · 40 MIN",
+      description:
+        "Forty minutes. Every week. A structured check-in format: what you are building, where you are stuck, what you need from the circle. No presentations. No updates for the sake of updates. Real questions only.",
+    },
+    {
+      cadence: "MEMBER-RUN",
+      title: "Workshops",
+      format: "VIRTUAL OR IN PERSON · VARIABLE",
+      description:
+        "Members teach what they know. If you have built something, run a workshop on one specific part of how you built it. Not a lecture — a working session. The only requirement is that it is specific, honest, and practitioner-level.",
+    },
+  ];
 </script>
 
-<svelte:head>
-  <title>InnerCircle — Progeta Technologies</title>
-  <meta
-    name="description"
-    content="A vetted circle of people who are serious about what they are doing with their time. Application-only membership reviewed within 72 hours."
-  />
-</svelte:head>
+<SEO
+  title="InnerCircle — The Vetted Circle · Progeta Technologies"
+  description="Some communities let anyone in. We don't. InnerCircle is a vetted circle of people serious about what they do with their time."
+/>
 
-<!-- ═══════ SECTION 1 — THE OPENING ═══════ -->
-<section class="ic-hero">
-  <div class="ic-hero__ground" class:drawn={heroLine}></div>
-  <div class="ic-hero__content">
-    <span class="ic-eyebrow" class:vis={heroEyebrow}
-      >INNERCIRCLE · INITIATIVE 03</span
-    >
-    <h1 class="ic-h1">
-      <span class="ic-h1__line ic-h1__a" class:vis={heroH1a}
-        >Some communities</span
-      >
-      <span class="ic-h1__line ic-h1__a" class:vis={heroH1b}
-        >let anyone in.</span
-      >
-    </h1>
-    <div class="ic-h1__gap"></div>
-    <span class="ic-h1__c" class:vis={heroH1c}>We don't.</span>
-    <p class="ic-hero__body" class:vis={heroBody}>
-      InnerCircle is a vetted circle of people who are serious about what they
-      are doing with their time. Not aspiring to start. Not planning to. Doing.
-      If that is you, read what follows carefully. Then decide if you want to
-      apply.
-    </p>
-    <button
-      class="gate-trigger"
-      class:vis={heroCta}
-      bind:this={triggerBtnRef}
-      onclick={openGate}
-    >
-      <span class="gate-icon"
-        ><span class="gate-bar"></span><span class="gate-bar"></span></span
-      >
-      APPLY FOR ACCESS
-    </button>
-  </div>
-  <div class="ic-scroll-hint" class:vis={heroCta}>
-    <span class="ic-scroll-hint__line"></span>
-  </div>
-</section>
+<div class="innercircle-page">
+  <!-- ─── HERO SECTION ─────────────────────────────────── -->
+  <section class="ic-hero" data-theme="light">
+    <div class="content-container">
+      <span class="meta-tag">INNERCIRCLE · INITIATIVE 03</span>
 
-<!-- ═══════ SECTION 2 — WHAT IT IS ═══════ -->
-<section class="ic-what">
-  <div class="ic-container">
-    <div class="ic-what__grid">
-      <div class="ic-what__left">
-        <ScrollReveal>
-          <span class="ic-eyebrow ic-eyebrow--static">WHAT IT IS</span>
-          <h2 class="ic-section-h">Not a community.<br />A circle.</h2>
-          <div class="ic-rule"></div>
-        </ScrollReveal>
-      </div>
-      <div class="ic-what__right">
-        <ScrollReveal delay={150}>
-          <p>
-            InnerCircle is not a Discord server. It is not a LinkedIn group. It
-            is not a cohort. It is a circle — a small, maintained network of
-            people who are building something real and are held to that standard
-            continuously.
-          </p>
-          <p>
-            Membership is free. But it costs participation. You are expected to
-            show up to the quarterly Founders Mixer, engage in the weekly
-            virtual check-ins, and contribute to the member-run workshops. If
-            you stop showing up, your membership is reviewed. We do not hold
-            space for absent members.
-          </p>
-          <p>
-            The circle is deliberately small. We grow slowly and deliberately.
-            Every new member changes the dynamic of the circle — so every
-            admission is made carefully. If you are not accepted this round, you
-            can reapply in six months.
-          </p>
-        </ScrollReveal>
-      </div>
-    </div>
-  </div>
-</section>
+      <h1 class="hero-title">
+        Some communities let anyone in.<br />
+        <span class="emphasis">We don't.</span>
+      </h1>
 
-<!-- ═══════ SECTION 3 — THREE EVENTS ═══════ -->
-<section class="ic-events">
-  <div class="ic-container">
-    <ScrollReveal>
-      <span class="ic-eyebrow ic-eyebrow--static"
-        >WHAT MEMBERSHIP LOOKS LIKE</span
-      >
-      <h2 class="ic-section-h">Three ways we meet.</h2>
-    </ScrollReveal>
-    <div class="ic-events__list">
-      <ScrollReveal delay={100}>
-        <div class="event-strip">
-          <span class="event-freq">QUARTERLY</span>
-          <div class="event-body">
-            <h3 class="event-name">Founders Mixer</h3>
-            <p class="event-desc">
-              An in-person gathering of InnerCircle members. Half structured,
-              half open. The structured half is a challenge — a real problem
-              presented by a real member, addressed by the group. The open half
-              is what it sounds like. These are not networking events. They are
-              working sessions with people you trust.
-            </p>
-          </div>
-          <span class="event-format">IN PERSON · 4 HOURS</span>
-        </div>
-      </ScrollReveal>
-      <ScrollReveal delay={200}>
-        <div class="event-strip">
-          <span class="event-freq">WEEKLY</span>
-          <div class="event-body">
-            <h3 class="event-name">Virtual Check-in</h3>
-            <p class="event-desc">
-              Forty minutes. Every week. A structured check-in format: what you
-              are building, where you are stuck, what you need from the circle.
-              No presentations. No updates for the sake of updates. Real
-              questions only.
-            </p>
-          </div>
-          <span class="event-format">VIRTUAL · 40 MIN</span>
-        </div>
-      </ScrollReveal>
-      <ScrollReveal delay={300}>
-        <div class="event-strip">
-          <span class="event-freq">MEMBER-RUN</span>
-          <div class="event-body">
-            <h3 class="event-name">Workshops</h3>
-            <p class="event-desc">
-              Members teach what they know. If you have built something, run a
-              workshop on one specific part of how you built it. Not a lecture —
-              a working session. The only requirement is that it is specific,
-              honest, and practitioner-level.
-            </p>
-          </div>
-          <span class="event-format">VIRTUAL OR IN PERSON · VARIABLE</span>
-        </div>
-      </ScrollReveal>
-    </div>
-  </div>
-</section>
+      <p class="hero-lead">
+        InnerCircle is a vetted circle of people who are serious about what they
+        are doing with their time. Not aspiring to start. Not planning to.
+        Doing. If that is you, read what follows carefully. Then decide if you
+        want to apply.
+      </p>
 
-<!-- ═══════ SECTION 4 — THE STANDARD ═══════ -->
-<section class="ic-standard">
-  <div class="ic-container">
-    <div class="ic-standard__inner">
-      <ScrollReveal>
-        <span class="ic-eyebrow ic-eyebrow--static ic-eyebrow--center"
-          >THE STANDARD</span
+      <div class="hero-actions">
+        <button type="button" onclick={openApplication} class="btn-primary">
+          <span>Apply for Access</span>
+          <Icon name="arrow_forward" size={16} />
+        </button>
+        <span class="hero-subtext"
+          >Review turnaround: 72 hours · Exactly two outcomes</span
         >
-        <h2 class="ic-section-h ic-section-h--center">
-          What we hold each other to.
-        </h2>
-        <div class="ic-rule ic-rule--center"></div>
-      </ScrollReveal>
-      <ScrollReveal delay={80}>
-        <p>
-          You are expected to be doing something. Not waiting to start. Not
-          thinking about starting. Doing — even if you're not yet sure what it
-          becomes. If you pause, say so. The circle does not penalise pauses —
-          it penalises pretending.
-        </p>
-      </ScrollReveal>
-      <ScrollReveal delay={160}>
-        <p>
-          You are expected to show up. The Founders Mixer is quarterly. The
-          check-in is weekly. Consistent absence without communication results
-          in membership review. We do not hold space in a small circle for
-          someone who is not present in it.
-        </p>
-      </ScrollReveal>
-      <ScrollReveal delay={240}>
-        <p>
-          You are expected to contribute, not just consume. If the weekly
-          check-in is the only time you engage, you are not a member of the
-          circle — you are an observer of it. The distinction matters.
-        </p>
-      </ScrollReveal>
-      <ScrollReveal delay={320}>
-        <p>
-          You are expected to be honest. About where your project is. About what
-          is not working. The circle is not a performance. It is a working
-          environment. The builders who benefit most from it are the ones who
-          bring real problems, not polished updates.
-        </p>
-      </ScrollReveal>
+      </div>
     </div>
-  </div>
-</section>
+  </section>
 
-<!-- ═══════ SECTION 5 — NETWORK SVG ═══════ -->
-<section class="ic-network">
-  <svg
-    bind:this={networkSvgEl}
-    class="ic-network__svg"
-    viewBox="0 0 800 280"
-    preserveAspectRatio="xMidYMid meet"
-    aria-hidden="true"
-  >
-    <!-- Connections -->
-    <line class="net-line" x1="400" y1="140" x2="160" y2="80" />
-    <line class="net-line" x1="400" y1="140" x2="620" y2="70" />
-    <line class="net-line" x1="400" y1="140" x2="200" y2="210" />
-    <line class="net-line" x1="400" y1="140" x2="580" y2="220" />
-    <line class="net-line" x1="400" y1="140" x2="100" y2="160" />
-    <line class="net-line" x1="400" y1="140" x2="700" y2="140" />
-    <line class="net-line" x1="160" y1="80" x2="100" y2="160" />
-    <line class="net-line" x1="620" y1="70" x2="700" y2="140" />
-    <line class="net-line" x1="200" y1="210" x2="100" y2="160" />
-    <line class="net-line" x1="580" y1="220" x2="700" y2="140" />
-    <line class="net-line" x1="160" y1="80" x2="200" y2="210" />
-    <line class="net-line" x1="620" y1="70" x2="580" y2="220" />
-    <!-- Nodes -->
-    <circle class="net-node net-node--center" cx="400" cy="140" r="6" />
-    <circle class="net-node" cx="160" cy="80" r="4" />
-    <circle class="net-node" cx="620" cy="70" r="3.5" />
-    <circle class="net-node" cx="200" cy="210" r="4" />
-    <circle class="net-node" cx="580" cy="220" r="3.5" />
-    <circle class="net-node" cx="100" cy="160" r="3" />
-    <circle class="net-node" cx="700" cy="140" r="3" />
-  </svg>
-</section>
+  <!-- ─── WHAT IT IS ───────────────────────────────────── -->
+  <section class="what-section">
+    <div class="content-container what-grid">
+      <div class="what-left">
+        <span class="meta-tag">WHAT IT IS</span>
+        <h2 class="section-title">Not a community. A circle.</h2>
+      </div>
+      <div class="what-right">
+        <p class="lead-text">
+          InnerCircle is not a Discord server. It is not a LinkedIn group. It is
+          not a cohort. It is a circle — a small, maintained network of people
+          who are building something real and are held to that standard
+          continuously.
+        </p>
+        <p class="body-text">
+          Membership is free. But it costs participation. You are expected to
+          show up to the quarterly Founders Mixer, engage in the weekly virtual
+          check-ins, and contribute to the member-run workshops. If you stop
+          showing up, your membership is reviewed. We do not hold space for
+          absent members.
+        </p>
+        <p class="body-text">
+          The circle is deliberately small. We grow slowly and deliberately.
+          Every new member changes the dynamic of the circle — so every
+          admission is made carefully. If you are not accepted this round, you
+          can reapply in six months.
+        </p>
+      </div>
+    </div>
+  </section>
 
-<!-- ═══════ SECTION 6 — CLOSING GATE ═══════ -->
-<section class="ic-closing">
-  <div class="ic-container">
-    <div class="ic-closing__inner">
-      <ScrollReveal>
-        <h2 class="ic-section-h ic-section-h--center">
-          This requires something specific from you.
-        </h2>
-        <p class="ic-closing__body">
+  <!-- ─── THREE WAYS WE MEET ───────────────────────────── -->
+  <section class="formats-section">
+    <div class="content-container">
+      <div class="section-header">
+        <span class="meta-tag">WHAT MEMBERSHIP LOOKS LIKE</span>
+        <h2 class="section-title">Three ways we meet.</h2>
+        <p class="section-subtext">
+          No mandatory socials. No corporate icebreakers. Just dense, high-trust
+          operational cadences.
+        </p>
+      </div>
+
+      <div class="formats-grid">
+        {#each meetingFormats as fmt}
+          <div class="format-card">
+            <div class="format-top">
+              <span class="format-cadence">{fmt.cadence}</span>
+              <span class="format-badge">{fmt.format}</span>
+            </div>
+            <h3 class="format-title">{fmt.title}</h3>
+            <p class="format-desc">{fmt.description}</p>
+          </div>
+        {/each}
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── THE STANDARD ─────────────────────────────────── -->
+  <section class="standards-section">
+    <div class="content-container">
+      <div class="section-header">
+        <span class="meta-tag">THE STANDARD</span>
+        <h2 class="section-title">What we hold each other to.</h2>
+      </div>
+
+      <div class="standards-grid">
+        {#each standards as s}
+          <div class="standard-card">
+            <span class="standard-num">{s.num}</span>
+            <h3 class="standard-title">{s.title}</h3>
+            <p class="standard-desc">{s.description}</p>
+          </div>
+        {/each}
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── CALL TO ACTION BANNER ────────────────────────── -->
+  <section class="cta-section">
+    <div class="content-container">
+      <div class="cta-card" data-theme="dark">
+        <span class="meta-tag-light">FINAL INVITATION</span>
+        <h2 class="cta-title">This requires something specific from you.</h2>
+        <p class="cta-lead">
           If you are serious about what you are doing with your time and you
           want to be surrounded by people of equal drive and equal honesty —
-          apply. You will know if this is for you. The application is five
-          minutes. The review is 72 hours. There are only two outcomes.
+          apply. You will know if this is for you. The application takes five
+          minutes. The review takes 72 hours.
         </p>
-        <button class="closing-gate-btn" onclick={openGate}>
-          <span class="gate-icon"
-            ><span class="gate-bar"></span><span class="gate-bar"></span></span
-          >
-          APPLY FOR ACCESS
+        <button
+          type="button"
+          onclick={openApplication}
+          class="btn-primary-inverted"
+        >
+          <span>Apply for Access</span>
+          <Icon name="arrow_forward" size={16} />
         </button>
-        <span class="ic-closing__note"
-          >We respond to every application within 72 hours.</span
-        >
-      </ScrollReveal>
+      </div>
     </div>
-  </div>
-</section>
+  </section>
 
-<!-- ═══════ GATE BARS (always in DOM, hidden) ═══════ -->
-<div
-  class="gate-bar-left"
-  class:phase-1={gatePhase >= 1}
-  class:phase-2={gatePhase >= 2}
-  class:phase-3={gatePhase >= 3}
-></div>
-<div
-  class="gate-bar-right"
-  class:phase-1={gatePhase >= 1}
-  class:phase-2={gatePhase >= 2}
-  class:phase-3={gatePhase >= 3}
-></div>
-
-<!-- ═══════ GATE OVERLAY ═══════ -->
-<!-- svelte-ignore a11y_no_noninteractive_element_interactions -->
-<div
-  bind:this={overlayRef}
-  id="gate-overlay"
-  class="gate-overlay"
-  class:active={overlayOpen && gatePhase >= 4}
-  role="dialog"
-  aria-modal="true"
-  aria-label="InnerCircle application"
-  tabindex="-1"
-  onkeydown={handleOverlayKeydown}
->
-  <div class="gate-progress-bar">
-    <div class="gate-seg" class:active={stage >= 1}></div>
-    <div class="gate-seg" class:active={stage >= 2}></div>
-    <div class="gate-seg" class:active={stage >= 3}></div>
-  </div>
-  <button class="gate-close" aria-label="Close application" onclick={closeGate}
-    >✕</button
-  >
-
-  <!-- Aria live region -->
-  <div class="sr-only" aria-live="polite">{ariaAnnouncement}</div>
-
-  <div class="gate-stage">
-    <!-- STAGE 0 — Acknowledgement -->
+  <!-- ─── APPLICATION MODAL ────────────────────────────── -->
+  {#if modalOpen}
     <div
-      class="gate-stage-content"
-      style:display={stage === 0 ? "flex" : "none"}
+      class="modal-backdrop"
+      onclick={closeModal}
+      onkeydown={(e) => e.key === "Escape" && closeModal()}
+      role="presentation"
     >
+      <!-- svelte-ignore a11y_no_noninteractive_element_interactions -->
       <div
-        class="gate-mark"
-        class:ic-appear={s0_mark}
-        class:ic-hidden={!s0_mark}
+        bind:this={modalDialogEl}
+        class="modal-dialog"
+        onclick={(e) => e.stopPropagation()}
+        onkeydown={(e) => e.key === "Escape" && closeModal()}
+        role="dialog"
+        aria-modal="true"
+        aria-label="InnerCircle application"
+        tabindex="-1"
       >
-        <svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true">
-          <circle
-            class="gate-mark-circle"
-            cx="20"
-            cy="20"
-            r="18"
-            fill="none"
-            stroke="#18C96A"
-            stroke-width="2"
-          />
-          <circle class="gate-mark-dot" cx="20" cy="20" r="2" fill="#18C96A" />
-        </svg>
-      </div>
-      <span
-        class="gate-label"
-        class:ic-appear={s0_label}
-        class:ic-hidden={!s0_label}>INNERCIRCLE · APPLICATION</span
-      >
-      <h2
-        class="gate-heading"
-        class:ic-appear={s0_heading}
-        class:ic-hidden={!s0_heading}
-      >
-        Before you apply, be sure you mean it.
-      </h2>
-      <p class="gate-body" class:ic-appear={s0_body} class:ic-hidden={!s0_body}>
-        This application is read by a person, not filtered by a keyword. Three
-        questions. No word limits. We are looking for people who are serious
-        about their time — people who are doing something right now, not people
-        who plan to.<br /><br />If you are accepted, you receive an invitation
-        within 72 hours. If you are not accepted this round, you will be told
-        why and when to reapply. There is no automatic rejection — just timing
-        and fit.
-      </p>
-      <button
-        class="gate-continue"
-        class:ic-appear={s0_btn}
-        class:ic-hidden={!s0_btn}
-        onclick={() => goToStage(1)}>I UNDERSTAND. CONTINUE →</button
-      >
-    </div>
-
-    <!-- STAGE 1 — Q1 -->
-    <div
-      class="gate-stage-content"
-      class:ic-appear={stage === 1}
-      style:display={stage === 1 ? "flex" : "none"}
-    >
-      <span class="gate-label">QUESTION 01 OF 03</span>
-      <h2 class="gate-q-heading">
-        What are you doing with your time right now that actually matters to
-        you?
-      </h2>
-      <p class="gate-subtext">
-        Not what you're supposed to be doing. What you're actually working on,
-        pursuing, or figuring out.
-      </p>
-      <textarea
-        class="gate-textarea"
-        bind:value={q1}
-        placeholder="Be specific."
-        maxlength="400"
-      ></textarea>
-      <div class="gate-charcount {charCountClass(q1.length)}">
-        {q1.length} / 400
-      </div>
-      {#if q1.length >= 20}
-        <button class="gate-continue ic-appear" onclick={() => goToStage(2)}
-          >CONTINUE →</button
+        <button
+          type="button"
+          class="modal-close"
+          onclick={closeModal}
+          aria-label="Close dialog"
         >
-      {/if}
-    </div>
+          <Icon name="close" size={20} />
+        </button>
 
-    <!-- STAGE 2 — Q2 -->
-    <div
-      class="gate-stage-content"
-      class:ic-appear={stage === 2}
-      style:display={stage === 2 ? "flex" : "none"}
-    >
-      <span class="gate-label">QUESTION 02 OF 03</span>
-      <h2 class="gate-q-heading">Why does this matter to you?</h2>
-      <p class="gate-subtext">Not the impressive version. The real one.</p>
-      <textarea
-        class="gate-textarea"
-        bind:value={q2}
-        placeholder="No performance necessary."
-        maxlength="400"
-      ></textarea>
-      <div class="gate-charcount {charCountClass(q2.length)}">
-        {q2.length} / 400
-      </div>
-      {#if q2.length >= 20}
-        <button class="gate-continue ic-appear" onclick={() => goToStage(3)}
-          >CONTINUE →</button
-        >
-      {/if}
-    </div>
-
-    <!-- STAGE 3 — Q3 + Contact -->
-    <div
-      class="gate-stage-content"
-      class:ic-appear={stage === 3}
-      style:display={stage === 3 ? "flex" : "none"}
-    >
-      <span class="gate-label">QUESTION 03 OF 03</span>
-      <h2 class="gate-q-heading">
-        What do you bring to the people around you?
-      </h2>
-      <p class="gate-subtext">
-        InnerCircle is an exchange, not a resource. What do you give to a circle
-        like this?
-      </p>
-      <textarea
-        class="gate-textarea"
-        bind:value={q3}
-        placeholder="Think honestly before you answer."
-        maxlength="400"
-      ></textarea>
-      <div class="gate-charcount {charCountClass(q3.length)}">
-        {q3.length} / 400
-      </div>
-      {#if q3Ready}
-        <div class="gate-field-row ic-appear">
-          <div>
-            <label class="gate-field-label" for="ic-name">YOUR NAME</label>
-            <input
-              id="ic-name"
-              class="gate-input"
-              type="text"
-              bind:value={applicantName}
-              required
-            />
+        {#if step === 0}
+          <div class="modal-step">
+            <span class="step-tag">INNERCIRCLE · APPLICATION</span>
+            <h3 class="modal-heading">
+              Before you apply, be sure you mean it.
+            </h3>
+            <p class="modal-body-p">
+              This application is read by a person, not filtered by an
+              algorithm. Three questions. No word limits. We are looking for
+              people who are serious about their time — people who are doing
+              something right now, not people who plan to.
+            </p>
+            <p class="modal-body-p">
+              If you are accepted, you receive an invitation within 72 hours. If
+              you are not accepted this round, you will be told why and when to
+              reapply. There is no automatic rejection — just timing and fit.
+            </p>
+            <div class="modal-actions">
+              <button type="button" onclick={nextStep} class="btn-modal-next">
+                <span>I understand. Continue</span>
+                <Icon name="arrow_forward" size={16} />
+              </button>
+            </div>
           </div>
-          <div>
-            <label class="gate-field-label" for="ic-email">YOUR EMAIL</label>
-            <input
-              id="ic-email"
-              class="gate-input"
-              type="email"
-              bind:value={applicantEmail}
-              required
-            />
+        {:else if step === 1}
+          <div class="modal-step">
+            <span class="step-tag">QUESTION 01 OF 03</span>
+            <label for="ic-q1" class="modal-question">
+              What are you doing with your time right now that actually matters
+              to you?
+            </label>
+            <p class="question-helper">
+              Not what you're supposed to be doing. What you're actually working
+              on, pursuing, or figuring out.
+            </p>
+            <textarea
+              id="ic-q1"
+              bind:value={q1}
+              rows={6}
+              placeholder="Be direct and specific..."
+              class="answer-textarea"></textarea>
+            {#if formError}<p class="modal-error">{formError}</p>{/if}
+            <div class="modal-step-footer">
+              <button type="button" onclick={prevStep} class="btn-modal-back"
+                >Back</button
+              >
+              <button type="button" onclick={nextStep} class="btn-modal-next">
+                <span>Next Question</span>
+                <Icon name="arrow_forward" size={16} />
+              </button>
+            </div>
           </div>
-        </div>
-        {#if canSubmit}
-          <button
-            class="gate-submit ic-appear"
-            onclick={submitApplication}
-            disabled={submitting}
-          >
-            {submitting ? "SENDING..." : "SUBMIT APPLICATION →"}
-          </button>
+        {:else if step === 2}
+          <div class="modal-step">
+            <span class="step-tag">QUESTION 02 OF 03</span>
+            <label for="ic-q2" class="modal-question">
+              Why does this matter to you?
+            </label>
+            <p class="question-helper">
+              Not the impressive version for an interview. The real one.
+            </p>
+            <textarea
+              id="ic-q2"
+              bind:value={q2}
+              rows={6}
+              placeholder="Your core motivation..."
+              class="answer-textarea"></textarea>
+            {#if formError}<p class="modal-error">{formError}</p>{/if}
+            <div class="modal-step-footer">
+              <button type="button" onclick={prevStep} class="btn-modal-back"
+                >Back</button
+              >
+              <button type="button" onclick={nextStep} class="btn-modal-next">
+                <span>Next Question</span>
+                <Icon name="arrow_forward" size={16} />
+              </button>
+            </div>
+          </div>
+        {:else if step === 3}
+          <div class="modal-step">
+            <span class="step-tag">QUESTION 03 OF 03</span>
+            <label for="ic-q3" class="modal-question">
+              What do you bring to the people around you?
+            </label>
+            <p class="question-helper">
+              InnerCircle is an exchange, not a resource. What do you give to a
+              circle like this?
+            </p>
+            <textarea
+              id="ic-q3"
+              bind:value={q3}
+              rows={6}
+              placeholder="Your skills, perspective, willingness to challenge..."
+              class="answer-textarea"></textarea>
+            {#if formError}<p class="modal-error">{formError}</p>{/if}
+            <div class="modal-step-footer">
+              <button type="button" onclick={prevStep} class="btn-modal-back"
+                >Back</button
+              >
+              <button type="button" onclick={nextStep} class="btn-modal-next">
+                <span>Final Step: Contact</span>
+                <Icon name="arrow_forward" size={16} />
+              </button>
+            </div>
+          </div>
+        {:else if step === 4}
+          <div class="modal-step">
+            <span class="step-tag">FINAL DETAILS</span>
+            <h3 class="modal-question">Where should we send your decision?</h3>
+            <div class="contact-inputs">
+              <div class="field-block">
+                <label for="app-name" class="field-label">Full Name</label>
+                <input
+                  id="app-name"
+                  type="text"
+                  bind:value={applicantName}
+                  class="field-input"
+                  placeholder="Your name"
+                  required
+                />
+              </div>
+              <div class="field-block">
+                <label for="app-email" class="field-label">Email Address</label>
+                <input
+                  id="app-email"
+                  type="email"
+                  bind:value={applicantEmail}
+                  class="field-input"
+                  placeholder="name@domain.com"
+                  required
+                />
+              </div>
+              <div class="field-block">
+                <label for="app-link" class="field-label"
+                  >GitHub, Website, or Portfolio (Optional)</label
+                >
+                <input
+                  id="app-link"
+                  type="url"
+                  bind:value={projectUrl}
+                  class="field-input"
+                  placeholder="https://..."
+                />
+              </div>
+            </div>
+            {#if formError}<p class="modal-error">{formError}</p>{/if}
+            <div class="modal-step-footer">
+              <button type="button" onclick={prevStep} class="btn-modal-back"
+                >Back</button
+              >
+              <button
+                type="button"
+                onclick={nextStep}
+                class="btn-modal-submit"
+                disabled={isSubmitting}
+              >
+                {isSubmitting ? "Submitting..." : "Submit Application"}
+              </button>
+            </div>
+          </div>
+        {:else if step === 5}
+          <div class="modal-step success-step">
+            <Icon name="check_circle" size={40} fill={true} />
+            <h3 class="modal-heading">Application Received.</h3>
+            <p class="modal-body-p">
+              We will read this. You will hear from us within 72 hours. Check
+              your inbox at <strong>{applicantEmail}</strong>.
+            </p>
+            <button type="button" onclick={closeModal} class="btn-modal-next">
+              <span>Return to InnerCircle</span>
+            </button>
+          </div>
         {/if}
-        {#if submitError}
-          <p class="gate-error">{submitError}</p>
-        {/if}
-      {/if}
+      </div>
     </div>
-
-    <!-- STAGE 4 — Confirmation -->
-    <div
-      class="gate-stage-content gate-confirm"
-      style:display={stage === 4 ? "flex" : "none"}
-    >
-      <div class="gate-confirm-line" class:drawn={s4_line}></div>
-      <span
-        class="gate-confirm-label"
-        class:ic-appear={s4_label}
-        class:ic-hidden={!s4_label}>APPLICATION RECEIVED</span
-      >
-      <p
-        class="gate-confirm-text"
-        class:ic-appear={s4_heading}
-        class:ic-hidden={!s4_heading}
-      >
-        We will read this. You will hear from us within 72 hours.
-      </p>
-      <p
-        class="gate-confirm-email"
-        class:ic-appear={s4_email}
-        class:ic-hidden={!s4_email}
-      >
-        Check your inbox at {applicantEmail}.
-      </p>
-      <button
-        class="gate-confirm-return"
-        class:ic-appear={s4_return}
-        class:ic-hidden={!s4_return}
-        onclick={() => {
-          closeGate();
-          window.scrollTo({ top: 0, behavior: "smooth" });
-        }}>Return to InnerCircle ↗</button
-      >
-    </div>
-  </div>
+  {/if}
 </div>
 
 <style>
-  /* ── SHARED ── */
-  .ic-container {
-    max-width: 1000px;
+  .innercircle-page {
+    background-color: var(--ground, #ffffff);
+    color: var(--ink-1, #09090b);
+    font-family: var(--font-sans, system-ui, -apple-system, sans-serif);
+    min-height: 100vh;
+  }
+
+  .content-container {
+    max-width: 1200px;
     margin: 0 auto;
-    padding: 0 clamp(16px, 4vw, 64px);
-  }
-  .ic-eyebrow {
-    font-family: "DM Mono", monospace;
-    font-size: 10px;
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
-    color: var(--ink-3);
-    display: block;
-  }
-  .ic-eyebrow--static {
-    opacity: 1;
-  }
-  .ic-eyebrow--center {
-    text-align: center;
-  }
-  .ic-section-h {
-    font-family: "Cormorant Garamond", Georgia, serif;
-    font-weight: 700;
-    font-size: clamp(28px, 3.5vw, 42px);
-    line-height: 0.95;
-    color: #edf0ff;
-    margin-top: 16px;
-  }
-  .ic-section-h--center {
-    text-align: center;
-  }
-  .ic-rule {
-    width: 32px;
-    height: 2px;
-    background: #18c96a;
-    margin-top: 20px;
-  }
-  .ic-rule--center {
-    margin-left: auto;
-    margin-right: auto;
-    width: 40px;
-    margin-top: 20px;
-    margin-bottom: 32px;
-  }
-  .sr-only {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    padding: 0;
-    margin: -1px;
-    overflow: hidden;
-    clip: rect(0, 0, 0, 0);
-    border: 0;
+    padding: 0 2rem;
   }
 
-  @keyframes ic-fade-up {
-    from {
-      opacity: 0;
-      transform: translateY(16px);
-    }
-    to {
-      opacity: 1;
-      transform: translateY(0);
-    }
-  }
-  .ic-appear {
-    animation: ic-fade-up 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-    opacity: 0;
-  }
-  .ic-hidden {
-    opacity: 0 !important;
-  }
-
-  /* ── HERO ── */
-  .ic-hero {
-    min-height: 100dvh;
-    display: flex;
-    flex-direction: column;
-    justify-content: flex-end;
-    padding-bottom: clamp(60px, 8vw, 100px);
-    position: relative;
-    background: #020408;
-  }
-  .ic-hero__ground {
-    position: absolute;
-    bottom: 40%;
-    left: 0;
-    height: 1px;
-    background: #0f1220;
-    width: 0;
-    transition: width 0.8s cubic-bezier(0.76, 0, 0.24, 1);
-  }
-  .ic-hero__ground.drawn {
-    width: 100%;
-  }
-  .ic-hero__content {
-    max-width: 680px;
-    padding: 0 clamp(16px, 4vw, 64px);
-    position: relative;
-    z-index: 1;
-  }
-
-  .ic-hero .ic-eyebrow {
-    opacity: 0;
-    transform: translateY(12px);
-    transition:
-      opacity 0.6s ease,
-      transform 0.6s ease;
-  }
-  .ic-hero .ic-eyebrow.vis {
-    opacity: 1;
-    transform: translateY(0);
-  }
-
-  .ic-h1 {
-    margin-top: 20px;
-    overflow: hidden;
-  }
-  .ic-h1__line {
-    display: block;
-    font-family: "Cormorant Garamond", Georgia, serif;
-    font-weight: 700;
-    font-size: clamp(44px, 6vw, 72px);
-    line-height: 0.93;
-    color: #edf0ff;
-    opacity: 0;
-    transform: translateY(100%);
-    transition:
-      opacity 0.7s ease,
-      transform 0.7s ease;
-  }
-  .ic-h1__line.vis {
-    opacity: 1;
-    transform: translateY(0);
-  }
-  .ic-h1__gap {
-    height: clamp(20px, 3vw, 36px);
-  }
-  .ic-h1__c {
-    display: block;
-    font-family: "Cormorant Garamond", Georgia, serif;
-    font-weight: 700;
-    font-size: clamp(52px, 7.5vw, 84px);
-    line-height: 0.93;
-    color: #18c96a;
-    opacity: 0;
-    transform: translateY(100%);
-    transition:
-      opacity 0.7s ease,
-      transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
-  }
-  .ic-h1__c.vis {
-    opacity: 1;
-    transform: translateY(0);
-  }
-
-  .ic-hero__body {
-    font-family: "DM Sans", sans-serif;
-    font-weight: 400;
-    font-size: clamp(15px, 1.5vw, 17px);
-    color: var(--ink-2);
-    max-width: 460px;
-    margin-top: 22px;
-    line-height: 1.78;
-    opacity: 0;
-    transition: opacity 0.6s ease;
-    transform: none;
-  }
-  .ic-hero__body.vis {
-    opacity: 1;
-  }
-
-  /* Gate trigger button */
-  .gate-trigger {
+  /* ─── TAGS & LABELS ─── */
+  .header-tag {
     display: inline-flex;
     align-items: center;
-    gap: 12px;
-    padding: 15px 30px;
-    border: 1px solid #18c96a;
-    background: transparent;
-    color: #18c96a;
-    font-family: "DM Mono", monospace;
-    font-size: 12px;
-    letter-spacing: 0.16em;
+    gap: 0.5rem;
+    padding: 0.35rem 0.85rem;
+    background: #f1f5f9;
+    border: 1px solid rgba(0, 0, 0, 0.08);
+    border-radius: 9999px;
+    margin-bottom: 2rem;
+  }
+
+  .tag-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #09090b;
+  }
+
+  .tag-label {
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
     text-transform: uppercase;
-    cursor: pointer;
-    border-radius: 4px;
-    transition:
-      background 0.25s ease,
-      opacity 0.5s ease,
-      transform 0.5s ease;
-    margin-top: 36px;
-    opacity: 0;
-    transform: scale(0.96);
-  }
-  .gate-trigger.vis {
-    opacity: 1;
-    transform: scale(1);
-  }
-  .gate-trigger:hover {
-    background: rgba(24, 201, 106, 0.07);
-  }
-  .gate-icon {
-    display: flex;
-    gap: 4px;
-    align-items: center;
-  }
-  .gate-bar {
-    width: 2px;
-    height: 14px;
-    background: #18c96a;
-    border-radius: 1px;
-    transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-  }
-  .gate-trigger:hover .gate-bar:first-child {
-    transform: translateX(-3px);
-  }
-  .gate-trigger:hover .gate-bar:last-child {
-    transform: translateX(3px);
+    color: #475569;
   }
 
-  /* Scroll indicator */
-  .ic-scroll-hint {
-    position: absolute;
-    bottom: 28px;
-    left: 50%;
-    transform: translateX(-50%);
-    opacity: 0;
-    transition: opacity 1s ease 0.5s;
-  }
-  .ic-scroll-hint.vis {
-    opacity: 1;
-  }
-  .ic-scroll-hint__line {
-    display: block;
-    width: 1px;
-    height: 32px;
-    background: #1e2440;
-    animation: scroll-pulse 2s ease-in-out infinite;
-  }
-  @keyframes scroll-pulse {
-    0%,
-    100% {
-      opacity: 0.3;
-    }
-    50% {
-      opacity: 1;
-    }
-  }
-
-  /* ── SECTION 2 — WHAT ── */
-  .ic-what {
-    background: var(--ground);
-    padding: clamp(80px, 11vw, 144px) 0;
-  }
-  .ic-what__grid {
-    display: grid;
-    grid-template-columns: 40% 60%;
-    gap: 0 clamp(32px, 5vw, 72px);
-    align-items: start;
-  }
-  .ic-what__right p {
-    font-family: "DM Sans", sans-serif;
-    font-weight: 400;
-    font-size: 15px;
-    line-height: 1.8;
-    color: var(--ink-2);
-    margin-bottom: 1.5em;
-  }
-  .ic-what__right p:last-child {
-    margin-bottom: 0;
-  }
-
-  /* ── SECTION 3 — EVENTS ── */
-  .ic-events {
-    padding: clamp(80px, 11vw, 144px) 0;
-    background: #020408;
-  }
-  .ic-events__list {
-    margin-top: clamp(32px, 5vw, 56px);
-  }
-  .event-strip {
-    display: grid;
-    grid-template-columns: 80px 1fr 120px;
-    gap: 0 32px;
-    padding: 32px 0;
-    border-top: 1px solid #0f1220;
-    align-items: start;
-    position: relative;
-    overflow: hidden;
-  }
-  .event-strip:last-child {
-    border-bottom: 1px solid #0f1220;
-  }
-  .event-strip::before {
-    content: "";
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 0;
-    height: 1px;
-    background: #18c96a;
-    transition: width 0.55s cubic-bezier(0.76, 0, 0.24, 1);
-  }
-  .event-strip:hover::before {
-    width: 100%;
-  }
-  .event-freq {
-    font-family: "DM Mono", monospace;
-    font-size: 9px;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: var(--ink-3);
-    padding-top: 3px;
-  }
-  .event-name {
-    font-family: "Cormorant Garamond", Georgia, serif;
+  .meta-tag {
+    display: inline-block;
+    font-size: 0.75rem;
     font-weight: 700;
-    font-size: clamp(20px, 2.5vw, 28px);
-    color: #edf0ff;
-    line-height: 1;
-    margin-bottom: 10px;
-  }
-  .event-desc {
-    font-family: "DM Sans", sans-serif;
-    font-weight: 400;
-    font-size: 14px;
-    line-height: 1.72;
-    color: var(--ink-2);
-    max-width: 560px;
-  }
-  .event-format {
-    font-family: "DM Mono", monospace;
-    font-size: 10px;
     letter-spacing: 0.1em;
     text-transform: uppercase;
-    color: var(--ink-3);
-    text-align: right;
-    padding-top: 3px;
+    color: #64748b;
+    margin-bottom: 0.75rem;
   }
 
-  /* ── SECTION 4 — STANDARD ── */
-  .ic-standard {
-    background: var(--ground);
-    padding: clamp(80px, 11vw, 144px) 0;
-  }
-  .ic-standard__inner {
-    max-width: 680px;
-    margin: 0 auto;
-    text-align: center;
-  }
-  .ic-standard__inner p {
-    font-family: "DM Sans", sans-serif;
-    font-weight: 400;
-    font-size: 15px;
-    line-height: 1.8;
-    color: var(--ink-2);
-    text-align: center;
-    margin-bottom: 1.8em;
-  }
-  .ic-standard__inner p:last-child {
-    margin-bottom: 0;
+  .meta-tag-light {
+    display: inline-block;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #94a3b8;
+    margin-bottom: 1rem;
   }
 
-  /* ── SECTION 5 — NETWORK ── */
-  .ic-network {
-    padding: clamp(48px, 7vw, 96px) 0;
-    background: #020408;
-  }
-  .ic-network__svg {
-    width: 100%;
-    height: 280px;
-    display: block;
-  }
-  .net-line {
-    stroke: #18c96a;
-    stroke-width: 0.5;
-    opacity: 0.15;
-  }
-  .net-node {
-    fill: #18c96a;
-    opacity: 0.4;
-  }
-  .net-node--center {
-    opacity: 0.8;
-  }
-  @keyframes node-pulse {
-    0%,
-    100% {
-      opacity: 0.3;
-    }
-    50% {
-      opacity: 0.7;
-    }
+  /* ─── HERO ─── */
+  .ic-hero {
+    padding: clamp(4rem, 8vw, 7rem) 0 4rem;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.07);
+    background: #ffffff;
   }
 
-  /* ── SECTION 6 — CLOSING ── */
-  .ic-closing {
-    background: #0c0e18;
-    padding: clamp(80px, 11vw, 144px) 0;
+  .hero-title {
+    font-size: clamp(2.5rem, 5vw, 4.5rem);
+    font-weight: 700;
+    letter-spacing: -0.035em;
+    line-height: 1.1;
+    color: #09090b;
+    max-width: 900px;
+    margin: 0 0 1.5rem;
   }
-  .ic-closing__inner {
-    max-width: 520px;
-    margin: 0 auto;
-    text-align: center;
+
+  .hero-title .emphasis {
+    color: #475569;
+    font-weight: 600;
   }
-  .ic-closing__body {
-    font-family: "Cormorant Garamond", Georgia, serif;
-    font-weight: 400;
-    font-style: italic;
-    font-size: clamp(17px, 2vw, 22px);
-    color: var(--ink-2);
-    line-height: 1.85;
-    margin-top: 18px;
+
+  .hero-lead {
+    font-size: clamp(1.15rem, 2vw, 1.35rem);
+    line-height: 1.6;
+    color: #475569;
+    max-width: 820px;
+    margin: 0 0 2.5rem;
   }
-  .closing-gate-btn {
+
+  .hero-actions {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+  }
+
+  .btn-primary {
     display: inline-flex;
     align-items: center;
-    justify-content: center;
-    gap: 16px;
-    padding: 18px 40px;
-    border: 1px solid #18c96a;
-    background: transparent;
-    color: #18c96a;
-    font-family: "DM Mono", monospace;
-    font-size: 13px;
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
+    gap: 0.5rem;
+    background: #09090b;
+    color: #ffffff;
+    font-weight: 600;
+    font-size: 0.95rem;
+    padding: 0.85rem 1.75rem;
+    border-radius: 6px;
+    border: none;
     cursor: pointer;
-    border-radius: 4px;
-    transition: background 0.25s ease;
-    width: 100%;
-    max-width: 400px;
-    margin-top: 36px;
-  }
-  .closing-gate-btn:hover {
-    background: rgba(24, 201, 106, 0.07);
-  }
-  .ic-closing__note {
-    display: block;
-    font-family: "DM Mono", monospace;
-    font-size: 10px;
-    color: #1e2440;
-    margin-top: 16px;
+    transition: background 0.2s ease;
   }
 
-  /* ── GATE BARS ── */
-  .gate-bar-left,
-  .gate-bar-right {
-    position: fixed;
-    top: 0;
-    width: 1px;
-    height: 100vh;
-    background: #18c96a;
-    z-index: 2100;
-    pointer-events: none;
-    left: 50%;
-    transform: scaleY(0);
-    transform-origin: center center;
-    opacity: 0;
-  }
-  .gate-bar-left.phase-1,
-  .gate-bar-right.phase-1 {
-    opacity: 1;
-    transform: scaleY(1);
-    transition:
-      transform 0.6s cubic-bezier(0.16, 1, 0.3, 1),
-      opacity 0.1s;
-  }
-  .gate-bar-left.phase-2 {
-    left: -2px;
-    transition: left 0.7s cubic-bezier(0.76, 0, 0.24, 1);
-  }
-  .gate-bar-right.phase-2 {
-    left: calc(100% + 2px);
-    transition: left 0.7s cubic-bezier(0.76, 0, 0.24, 1);
-  }
-  .gate-bar-left.phase-3,
-  .gate-bar-right.phase-3 {
-    opacity: 0;
-    transition: opacity 0.2s ease;
+  .btn-primary:hover {
+    background: #27272a;
   }
 
-  /* ── GATE OVERLAY ── */
-  .gate-overlay {
-    position: fixed;
-    inset: 0;
-    background: rgba(2, 4, 8, 0);
-    z-index: 2050;
+  .hero-subtext {
+    font-size: 0.85rem;
+    color: #64748b;
+  }
+
+  /* ─── WHAT IT IS ─── */
+  .what-section {
+    padding: clamp(4rem, 7vw, 6rem) 0;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.07);
+    background: #fbfcfd;
+  }
+
+  .what-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.5fr;
+    gap: 4rem;
+  }
+
+  .section-title {
+    font-size: clamp(2rem, 3.5vw, 2.75rem);
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    line-height: 1.15;
+    color: #09090b;
+    margin: 0;
+  }
+
+  .lead-text {
+    font-size: 1.25rem;
+    line-height: 1.6;
+    font-weight: 500;
+    color: #09090b;
+    margin: 0 0 1.5rem;
+  }
+
+  .body-text {
+    font-size: 1.05rem;
+    line-height: 1.7;
+    color: #475569;
+    margin: 0 0 1.5rem;
+  }
+
+  /* ─── FORMATS ─── */
+  .formats-section {
+    padding: clamp(4rem, 7vw, 6rem) 0;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.07);
+    background: #ffffff;
+  }
+
+  .section-header {
+    max-width: 720px;
+    margin-bottom: 3.5rem;
+  }
+
+  .section-subtext {
+    font-size: 1.1rem;
+    line-height: 1.6;
+    color: #64748b;
+    margin: 0.5rem 0 0;
+  }
+
+  .formats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+  }
+
+  .format-card {
+    background: #fbfcfd;
+    border: 1px solid rgba(0, 0, 0, 0.08);
+    border-radius: 8px;
+    padding: 2.25rem;
     display: flex;
     flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    pointer-events: none;
-    opacity: 0;
-    transition:
-      opacity 0.4s ease,
-      background 0.6s ease;
-    padding: clamp(32px, 5vw, 72px);
-  }
-  .gate-overlay.active {
-    pointer-events: all;
-    opacity: 1;
-    background: rgba(2, 4, 8, 0.97);
   }
 
-  .gate-progress-bar {
-    position: absolute;
+  .format-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.25rem;
+  }
+
+  .format-cadence {
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: #09090b;
+  }
+
+  .format-badge {
+    font-size: 0.7rem;
+    font-weight: 600;
+    color: #64748b;
+    background: #f1f5f9;
+    padding: 0.2rem 0.5rem;
+    border-radius: 4px;
+  }
+
+  .format-title {
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: #09090b;
+    margin: 0 0 0.85rem;
+    letter-spacing: -0.02em;
+  }
+
+  .format-desc {
+    font-size: 0.95rem;
+    line-height: 1.6;
+    color: #475569;
+    margin: 0;
+  }
+
+  /* ─── STANDARDS ─── */
+  .standards-section {
+    padding: clamp(4rem, 7vw, 6rem) 0;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.07);
+    background: #fbfcfd;
+  }
+
+  .standards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 2rem;
+  }
+
+  .standard-card {
+    background: #ffffff;
+    border: 1px solid rgba(0, 0, 0, 0.08);
+    border-radius: 8px;
+    padding: 2.25rem;
+  }
+
+  .standard-num {
+    display: block;
+    font-size: 1.25rem;
+    font-weight: 800;
+    color: #09090b;
+    margin-bottom: 1.25rem;
+  }
+
+  .standard-title {
+    font-size: 1.15rem;
+    font-weight: 700;
+    line-height: 1.4;
+    color: #09090b;
+    margin: 0 0 0.85rem;
+  }
+
+  .standard-desc {
+    font-size: 0.95rem;
+    line-height: 1.6;
+    color: #64748b;
+    margin: 0;
+  }
+
+  /* ─── CTA SECTION ─── */
+  .cta-section {
+    padding: clamp(4rem, 7vw, 6rem) 0;
+    background: #ffffff;
+  }
+
+  .cta-card {
+    background: #09090b;
+    color: #ffffff;
+    border-radius: 12px;
+    padding: clamp(2.5rem, 5vw, 4.5rem);
+    text-align: center;
+    max-width: 860px;
+    margin: 0 auto;
+  }
+
+  .cta-title {
+    font-size: clamp(2rem, 3.5vw, 3rem);
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    line-height: 1.15;
+    color: #ffffff;
+    margin: 0 0 1.25rem;
+  }
+
+  .cta-lead {
+    font-size: 1.15rem;
+    line-height: 1.65;
+    color: #cbd5e1;
+    max-width: 700px;
+    margin: 0 auto 2.5rem;
+  }
+
+  .btn-primary-inverted {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: #ffffff;
+    color: #09090b;
+    font-weight: 600;
+    font-size: 0.95rem;
+    padding: 0.85rem 1.75rem;
+    border-radius: 6px;
+    border: none;
+    cursor: pointer;
+    transition: background 0.2s ease;
+  }
+
+  .btn-primary-inverted:hover {
+    background: #e2e8f0;
+  }
+
+  /* ─── MODAL ─── */
+  .modal-backdrop {
+    position: fixed;
     top: 0;
     left: 0;
-    width: 100%;
-    height: 2px;
-    display: flex;
-    gap: 2px;
-    background: var(--ground);
-  }
-  .gate-seg {
-    flex: 1;
-    height: 100%;
-    background: #1e2440;
-    transition: background 0.4s ease;
-  }
-  .gate-seg.active {
-    background: #18c96a;
-  }
-
-  .gate-close {
-    position: absolute;
-    top: 28px;
-    right: 28px;
-    width: 36px;
-    height: 36px;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(9, 9, 11, 0.6);
+    backdrop-filter: blur(4px);
     display: flex;
     align-items: center;
     justify-content: center;
-    background: transparent;
-    border: 1px solid #171b30;
-    border-radius: 50%;
-    color: var(--ink-3);
-    font-size: 14px;
-    cursor: pointer;
-    transition:
-      border-color 0.2s ease,
-      color 0.2s ease;
-    z-index: 2060;
-  }
-  .gate-close:hover {
-    border-color: var(--ink-3);
-    color: #edf0ff;
+    z-index: 1000;
+    padding: 1.5rem;
   }
 
-  .gate-stage {
-    max-width: 560px;
+  .modal-dialog {
+    background: #ffffff;
+    border-radius: 12px;
     width: 100%;
-    text-align: center;
-  }
-  .gate-stage-content {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
+    max-width: 620px;
+    padding: 2.5rem;
+    position: relative;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
   }
 
-  .gate-mark {
-    margin-bottom: 16px;
-  }
-  @keyframes circle-draw {
-    from {
-      stroke-dashoffset: 113;
-    }
-    to {
-      stroke-dashoffset: 0;
-    }
-  }
-  :global(.gate-mark-circle) {
-    stroke-dasharray: 113;
-    stroke-dashoffset: 113;
-    animation: circle-draw 1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-  }
-  :global(.gate-mark-dot) {
-    opacity: 0;
-    animation: ic-fade-up 0.4s 1s forwards;
-  }
-
-  .gate-label {
-    display: block;
-    font-family: "DM Mono", monospace;
-    font-size: 10px;
-    letter-spacing: 0.2em;
-    text-transform: uppercase;
-    color: var(--ink-3);
-    margin-bottom: 16px;
-  }
-  .gate-heading {
-    font-family: "Cormorant Garamond", Georgia, serif;
-    font-weight: 700;
-    font-style: italic;
-    font-size: clamp(26px, 3.5vw, 38px);
-    color: #edf0ff;
-    margin: 0 0 18px 0;
-    line-height: 1.1;
-  }
-  .gate-body {
-    font-family: "DM Sans", sans-serif;
-    font-weight: 400;
-    font-size: 15px;
-    line-height: 1.8;
-    color: var(--ink-2);
-    max-width: 440px;
-    margin: 0 auto 32px;
-  }
-  .gate-continue {
-    padding: 13px 32px;
-    background: transparent;
-    border: 1px solid #18c96a;
-    color: #18c96a;
-    font-family: "DM Mono", monospace;
-    font-size: 11px;
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
-    cursor: pointer;
-    border-radius: 4px;
-    transition: background 0.2s ease;
-  }
-  .gate-continue:hover {
-    background: rgba(24, 201, 106, 0.07);
-  }
-
-  .gate-q-heading {
-    font-family: "Cormorant Garamond", Georgia, serif;
-    font-weight: 700;
-    font-size: clamp(28px, 3.5vw, 44px);
-    color: #edf0ff;
-    line-height: 1.05;
-    margin: 14px 0 0 0;
-  }
-  .gate-subtext {
-    font-family: "DM Sans", sans-serif;
-    font-weight: 400;
-    font-size: 14px;
-    color: var(--ink-3);
-    font-style: italic;
-    margin-top: 10px;
-  }
-  .gate-textarea {
-    width: 100%;
-    min-height: 140px;
-    margin-top: 24px;
-    padding: 0;
-    background: transparent;
-    border: none;
-    border-bottom: 1px solid #171b30;
-    color: #edf0ff;
-    font-family: "DM Sans", sans-serif;
-    font-weight: 400;
-    font-size: 15px;
-    line-height: 1.75;
-    resize: none;
-    outline: none;
-    transition: border-color 0.2s ease;
-  }
-  .gate-textarea:focus {
-    border-bottom-color: #18c96a;
-  }
-  .gate-textarea::placeholder {
-    color: #1e2440;
-    font-style: italic;
-  }
-
-  .gate-charcount {
-    font-family: "DM Mono", monospace;
-    font-size: 9px;
-    color: #1e2440;
-    text-align: right;
-    margin-top: 8px;
-    transition: color 0.2s ease;
-  }
-  .gate-charcount.cc-mid {
-    color: var(--ink-3);
-  }
-  .gate-charcount.cc-green {
-    color: #18c96a;
-  }
-
-  .gate-field-row {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 24px;
-    margin-top: 24px;
-    width: 100%;
-  }
-  .gate-field-label {
-    display: block;
-    font-family: "DM Mono", monospace;
-    font-size: 9px;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: var(--ink-3);
-    margin-bottom: 8px;
-    text-align: left;
-  }
-  .gate-input {
-    width: 100%;
-    padding: 0 0 10px 0;
-    background: transparent;
-    border: none;
-    border-bottom: 1px solid #171b30;
-    color: #edf0ff;
-    font-family: "DM Sans", sans-serif;
-    font-weight: 400;
-    font-size: 14px;
-    outline: none;
-    transition: border-color 0.2s ease;
-  }
-  .gate-input:focus {
-    border-bottom-color: #18c96a;
-  }
-
-  .gate-submit {
-    width: 100%;
-    margin-top: 24px;
-    padding: 16px;
-    background: #18c96a;
-    border: none;
-    color: #020408;
-    font-family: "DM Mono", monospace;
-    font-size: 12px;
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
-    cursor: pointer;
-    border-radius: 4px;
-    transition: background 0.2s ease;
-  }
-  .gate-submit:hover {
-    background: #14b05c;
-  }
-  .gate-submit:disabled {
-    background: #1e2440;
-    color: var(--ink-3);
-    cursor: not-allowed;
-  }
-  .gate-error {
-    font-family: "DM Mono", monospace;
-    font-size: 10px;
-    color: #e05c20;
-    margin-top: 12px;
-  }
-
-  /* Confirmation */
-  .gate-confirm {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-  }
-  .gate-confirm-line {
-    height: 1px;
-    background: rgba(24, 201, 106, 0.25);
-    width: 0;
-    max-width: 100%;
-    margin: 24px 0;
-    transition: width 0.7s cubic-bezier(0.76, 0, 0.24, 1);
-  }
-  .gate-confirm-line.drawn {
-    width: 100%;
-  }
-  .gate-confirm-label {
-    display: block;
-    font-family: "DM Mono", monospace;
-    font-size: 11px;
-    letter-spacing: 0.2em;
-    text-transform: uppercase;
-    color: #18c96a;
-    margin-bottom: 16px;
-  }
-  .gate-confirm-text {
-    font-family: "Cormorant Garamond", Georgia, serif;
-    font-weight: 400;
-    font-style: italic;
-    font-size: clamp(20px, 2.5vw, 28px);
-    color: #edf0ff;
-    line-height: 1.6;
-    max-width: 440px;
-    margin: 0 0 16px 0;
-  }
-  .gate-confirm-email {
-    font-family: "DM Sans", sans-serif;
-    font-weight: 400;
-    font-size: 14px;
-    color: var(--ink-2);
-    margin: 0 0 48px 0;
-  }
-  .gate-confirm-return {
-    font-family: "DM Mono", monospace;
-    font-size: 10px;
-    color: var(--ink-3);
+  .modal-close {
+    position: absolute;
+    top: 1.25rem;
+    right: 1.25rem;
     background: none;
     border: none;
     cursor: pointer;
-    transition: color 0.2s ease;
-  }
-  .gate-confirm-return:hover {
-    color: var(--ink-2);
+    color: #64748b;
   }
 
-  /* ── RESPONSIVE ── */
-  @media (max-width: 640px) {
-    .ic-what__grid {
+  .modal-close:hover {
+    color: #09090b;
+  }
+
+  .step-tag {
+    display: inline-block;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: #64748b;
+    margin-bottom: 1rem;
+  }
+
+  .modal-heading {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #09090b;
+    margin: 0 0 1rem;
+    letter-spacing: -0.02em;
+  }
+
+  .modal-question {
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: #09090b;
+    line-height: 1.3;
+    margin: 0 0 0.5rem;
+    letter-spacing: -0.02em;
+  }
+
+  .question-helper {
+    font-size: 0.95rem;
+    color: #64748b;
+    margin: 0 0 1.25rem;
+  }
+
+  .modal-body-p {
+    font-size: 1rem;
+    line-height: 1.6;
+    color: #475569;
+    margin: 0 0 1rem;
+  }
+
+  .answer-textarea {
+    width: 100%;
+    padding: 1rem;
+    border: 1px solid rgba(0, 0, 0, 0.15);
+    border-radius: 6px;
+    font-family: inherit;
+    font-size: 0.95rem;
+    line-height: 1.5;
+    outline: none;
+    resize: vertical;
+    box-sizing: border-box;
+  }
+
+  .answer-textarea:focus {
+    border-color: #09090b;
+  }
+
+  .contact-inputs {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    margin-top: 1.5rem;
+  }
+
+  .field-block {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+  }
+
+  .field-label {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: #475569;
+  }
+
+  .field-input {
+    height: 44px;
+    padding: 0 0.85rem;
+    border: 1px solid rgba(0, 0, 0, 0.15);
+    border-radius: 6px;
+    font-size: 0.95rem;
+    outline: none;
+  }
+
+  .field-input:focus {
+    border-color: #09090b;
+  }
+
+  .modal-step-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 1.75rem;
+  }
+
+  .btn-modal-back {
+    background: none;
+    border: none;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #64748b;
+    cursor: pointer;
+  }
+
+  .btn-modal-back:hover {
+    color: #09090b;
+  }
+
+  .btn-modal-next,
+  .btn-modal-submit {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: #09090b;
+    color: #ffffff;
+    font-weight: 600;
+    font-size: 0.95rem;
+    padding: 0.75rem 1.5rem;
+    border-radius: 6px;
+    border: none;
+    cursor: pointer;
+    transition: background 0.2s ease;
+  }
+
+  .btn-modal-next:hover,
+  .btn-modal-submit:hover {
+    background: #27272a;
+  }
+
+  .modal-error {
+    color: #dc2626;
+    font-size: 0.85rem;
+    margin-top: 0.75rem;
+  }
+
+  .success-step {
+    text-align: center;
+    padding: 1rem 0;
+  }
+
+  .success-step :global(.modal-success-icon) {
+    color: #16a34a;
+    margin-bottom: 1rem;
+  }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 860px) {
+    .what-grid {
       grid-template-columns: 1fr;
-      gap: 32px 0;
-    }
-    .event-strip {
-      grid-template-columns: 1fr;
-      gap: 12px 0;
-    }
-    .event-format {
-      text-align: left;
-    }
-    .ic-network__svg {
-      height: 160px;
-    }
-    .ic-h1__c {
-      font-size: clamp(44px, 8vw, 64px);
-    }
-    .gate-field-row {
-      grid-template-columns: 1fr;
+      gap: 2rem;
     }
   }
 
-  /* ── REDUCED MOTION ── */
-  @media (prefers-reduced-motion: reduce) {
-    .ic-h1__line,
-    .ic-h1__c,
-    .ic-hero__body,
-    .gate-trigger,
-    .ic-hero .ic-eyebrow {
-      transition: none !important;
-      opacity: 1 !important;
-      transform: none !important;
+  @media (max-width: 600px) {
+    .content-container {
+      padding: 0 1.25rem;
     }
-    .ic-hero__ground {
-      transition: none !important;
-      width: 100% !important;
-    }
-    .ic-appear {
-      animation: none !important;
-      opacity: 1 !important;
-    }
-    .net-node {
-      animation: none !important;
-    }
-    .gate-bar-left,
-    .gate-bar-right {
-      display: none !important;
+
+    .modal-dialog {
+      padding: 1.75rem;
     }
   }
 </style>

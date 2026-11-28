@@ -1,0 +1,12 @@
+{
+  "id": "psychology",
+  "name": "Psychology",
+  "slug": "psychology",
+  "tagline": "Understand the mind. Operate at a higher level.",
+  "description": "Cognitive science, behavioral psychology, decision-making, and mental models for high performers. Coming to LaunchPad soon.",
+  "icon": "Brain",
+  "status": "coming-soon",
+  "accentColor": "#F472B6",
+  "order": 4,
+  "tracks": []
+}

@@ -9,7 +9,7 @@ export const games = [
         playTime: "--",
         lastPlayed: "Now",
         coverImage: "/simulations/cmd_hero_cover.png",
-        coverGradient: "linear-gradient(135deg, #10b981 0%, #059669 100%)",
+        coverGradient: "linear-gradient(135deg, #AAAAAA 0%, #888888 100%)",
         achievements: 0,
         size: "12 KB",
         learnedSkills: ["cd (Navigation)", "ls (Discovery)", "mv (File Managment)", "rm (Deletion)", "chmod (Permissions)", "sudo (Admin/Root)"],

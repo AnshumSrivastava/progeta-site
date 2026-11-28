@@ -14,7 +14,8 @@ const config = {
 			strict: true
 		}),
 		prerender: {
-			handleHttpError: 'warn',
+			handleHttpError: 'fail',
+			handleMissingId: 'warn'
 		},
 	},
 };

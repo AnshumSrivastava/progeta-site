@@ -181,7 +181,7 @@
         font-family: "DM Mono", monospace;
         font-weight: 700;
         font-size: clamp(48px, 8vw, 72px);
-        color: #edf0ff;
+        color: #FFFFFF;
         line-height: 1;
     }
     .level-info {
@@ -198,7 +198,7 @@
     .level-bar {
         width: 100%;
         height: 4px;
-        background: #0f1220;
+        background: var(--border-1);
         border-radius: 2px;
         overflow: hidden;
     }
@@ -218,7 +218,7 @@
         display: grid;
         grid-template-columns: repeat(3, 1fr);
         gap: 1px;
-        background: #0f1220;
+        background: var(--border-1);
         margin-bottom: 40px;
     }
     .pstat {
@@ -230,7 +230,7 @@
         font-family: "DM Mono", monospace;
         font-weight: 700;
         font-size: 24px;
-        color: #edf0ff;
+        color: #FFFFFF;
         display: block;
     }
     .pstat-lbl {
@@ -261,7 +261,7 @@
     }
     .badge-card {
         padding: 16px;
-        border: 1px solid #171b30;
+        border: 1px solid #171717;
         border-radius: 4px;
         display: flex;
         flex-direction: column;
@@ -282,10 +282,10 @@
         color: var(--ink-3);
     }
     .badge-name {
-        font-family: "Cormorant Garamond", Georgia, serif;
+        font-family: var(--font-display);
         font-weight: 700;
         font-size: 16px;
-        color: #edf0ff;
+        color: #FFFFFF;
     }
     .badge-desc {
         font-family: "DM Sans", sans-serif;
@@ -313,7 +313,7 @@
         font-size: 10px;
         letter-spacing: 0.14em;
         padding: 10px 20px;
-        border: 1px solid #171b30;
+        border: 1px solid #171717;
         border-radius: 3px;
         background: transparent;
         color: var(--ink-3);

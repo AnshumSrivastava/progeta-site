@@ -25,7 +25,28 @@
 /* ── SECTION PADDING ────────────────────────────────  */
 
 .section {
-    padding-block: var(--section-pad);
+    padding-block: clamp(80px, 12vh, 160px);
+}
+
+/* ── SECTION DIVIDERS ───────────────────────────────  */
+
+.section-rule {
+    width: 100%;
+    height: 1px;
+    background: var(--border-1);
+    border: none;
+    margin: 0;
+}
+
+.section-rule--visible {
+    background: var(--border-2);
+}
+
+.rule-short {
+    width: 32px;
+    height: 1px;
+    background: var(--border-3);
+    display: block;
 }
 
 /* ── FLEX UTILITIES ─────────────────────────────────  */
@@ -54,52 +75,37 @@
     justify-content: space-between;
 }
 
-.gap-1 {
-    gap: var(--sp-1);
-}
-
-.gap-2 {
-    gap: var(--sp-2);
-}
-
-.gap-3 {
-    gap: var(--sp-3);
-}
-
-.gap-4 {
-    gap: var(--sp-4);
-}
-
-.gap-5 {
-    gap: var(--sp-5);
-}
-
-.gap-6 {
-    gap: var(--sp-6);
-}
-
-.gap-7 {
-    gap: var(--sp-7);
-}
-
-.gap-8 {
-    gap: var(--sp-8);
-}
+.gap-1 { gap: var(--sp-1); }
+.gap-2 { gap: var(--sp-2); }
+.gap-3 { gap: var(--sp-3); }
+.gap-4 { gap: var(--sp-4); }
+.gap-5 { gap: var(--sp-5); }
+.gap-6 { gap: var(--sp-6); }
+.gap-7 { gap: var(--sp-7); }
+.gap-8 { gap: var(--sp-8); }
 
 /* ── TEXT ALIGNMENT ─────────────────────────────────  */
 
-.text-center {
-    text-align: center;
-}
+.text-center { text-align: center; }
+.text-right { text-align: right; }
 
-.text-right {
-    text-align: right;
+/* ── VISIBILITY ─────────────────────────────────────  */
+
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border-width: 0;
 }
 
 /* ── RESPONSIVE ─────────────────────────────────────  */
 
 @media (max-width: 1024px) {
-
     .container,
     .container--text,
     .container--wide {
@@ -108,7 +114,6 @@
 }
 
 @media (max-width: 768px) {
-
     .container,
     .container--text,
     .container--wide {
@@ -117,10 +122,85 @@
 }
 
 @media (max-width: 480px) {
-
     .container,
     .container--text,
     .container--wide {
         padding-inline: var(--sp-4);
     }
+}
+
+/* ── ELITE MINIMAL INTERACTIONS ─────────────────────  */
+
+/* Subtle lift and glow for interactive elements */
+.premium-hover {
+    transition: transform 0.4s cubic-bezier(0.23, 1, 0.32, 1), 
+                box-shadow 0.4s cubic-bezier(0.23, 1, 0.32, 1),
+                background-color 0.4s ease,
+                color 0.4s ease;
+    will-change: transform;
+}
+
+.premium-hover:hover, 
+.premium-hover:focus-visible {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-lg);
+    outline: none;
+}
+
+/* High-precision focus ring for keyboard navigation */
+.keyboard-focus:focus-visible {
+    outline: 2px solid var(--focus-ring, #09090B);
+    outline-offset: 4px;
+}
+
+/* Subtle data-glimmer for cards */
+.elite-card {
+    position: relative;
+    overflow: hidden;
+}
+
+.elite-card::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 50%;
+    height: 100%;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        var(--surface-tint, rgba(9, 9, 11, 0.03)),
+        transparent
+    );
+    transition: left 0.6s ease;
+}
+
+.elite-card:hover::after {
+    left: 200%;
+}
+
+/* Minimal text link effect */
+.link-minimal {
+    position: relative;
+    color: var(--ink-3);
+    transition: color 0.25s ease;
+}
+
+.link-minimal::after {
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    left: 0;
+    width: 0;
+    height: 1px;
+    background: var(--ink-1);
+    transition: width 0.3s var(--ease-editorial, cubic-bezier(0.16, 1, 0.3, 1));
+}
+
+.link-minimal:hover {
+    color: var(--ink-1);
+}
+
+.link-minimal:hover::after {
+    width: 100%;
 }

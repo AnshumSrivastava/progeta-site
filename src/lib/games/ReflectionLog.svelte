@@ -155,12 +155,12 @@
         font-size: 9px;
         letter-spacing: 0.18em;
         text-transform: uppercase;
-        color: #424870;
+        color: #444444;
         display: block;
         margin-bottom: 16px;
     }
     .si-prompt {
-        font-family: "Cormorant Garamond", Georgia, serif;
+        font-family: var(--font-display);
         font-weight: 700;
         font-size: clamp(20px, 3vw, 28px);
         color: #edf0ff;
@@ -171,7 +171,7 @@
         font-family: "DM Sans", sans-serif;
         font-weight: 300;
         font-size: 13px;
-        color: #424870;
+        color: #444444;
         font-style: italic;
         margin: 0 0 20px 0;
     }
@@ -180,7 +180,7 @@
         min-height: 140px;
         background: transparent;
         border: none;
-        border-bottom: 1px solid #171b30;
+        border-bottom: 1px solid #171717;
         color: #edf0ff;
         font-family: "DM Sans", sans-serif;
         font-weight: 300;
@@ -197,14 +197,14 @@
         border-bottom-color: var(--game-accent, #18c96a);
     }
     .si-textarea::placeholder {
-        color: #1e2440;
+        color: #222222;
         font-style: italic;
     }
     .si-char-count {
         font-family: "DM Mono", monospace;
         font-size: 9px;
         letter-spacing: 0.1em;
-        color: #1e2440;
+        color: #222222;
         text-align: right;
         display: block;
         margin-top: 6px;
@@ -223,8 +223,8 @@
         border-radius: 3px;
         background: transparent;
         cursor: pointer;
-        color: #424870;
-        border: 1px solid #171b30;
+        color: #444444;
+        border: 1px solid #171717;
     }
     .si-btn.primary {
         color: var(--game-accent, #18c96a);
@@ -246,14 +246,14 @@
         font-family: "DM Mono", monospace;
         font-size: 11px;
         letter-spacing: 0.1em;
-        color: #424870;
+        color: #444444;
         margin: 0 0 8px 0;
     }
     .review-response {
         font-family: "DM Sans", sans-serif;
         font-weight: 300;
         font-size: 14px;
-        color: #8890bb;
+        color: #888888;
         line-height: 1.7;
         margin: 0;
     }
@@ -261,7 +261,7 @@
         font-family: "DM Sans", sans-serif;
         font-weight: 300;
         font-size: 14px;
-        color: #424870;
+        color: #444444;
         font-style: italic;
         margin: 20px 0;
     }

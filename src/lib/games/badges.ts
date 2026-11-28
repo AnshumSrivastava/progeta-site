@@ -130,8 +130,8 @@ export function getBadgesForGame(gameSlug: string): [string, Badge][] {
 
 /** Rarity colour mapping. */
 export const RARITY_COLORS: Record<BadgeRarity, { border: string; bg: string; text: string }> = {
-    common: { border: '#1E2440', bg: '#07090F', text: '#424870' },
-    uncommon: { border: '#1A8FE3', bg: 'rgba(26,143,227,0.06)', text: '#1A8FE3' },
-    rare: { border: '#A78FFF', bg: 'rgba(167,143,255,0.06)', text: '#A78FFF' },
-    legendary: { border: '#E05C20', bg: 'rgba(224,92,32,0.06)', text: '#E05C20' },
+    common: { border: '#1E2440', bg: '#07090F', text: '#444444' },
+    uncommon: { border: '#AAAAAA', bg: 'rgba(26,143,227,0.06)', text: '#AAAAAA' },
+    rare: { border: '#CCCCCC', bg: 'rgba(167,143,255,0.06)', text: '#CCCCCC' },
+    legendary: { border: '#FFFFFF', bg: 'rgba(224,92,32,0.06)', text: '#FFFFFF' },
 };

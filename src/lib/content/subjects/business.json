@@ -1,0 +1,12 @@
+{
+  "id": "business",
+  "name": "Business",
+  "slug": "business",
+  "tagline": "Build, run, and grow real organizations.",
+  "description": "Strategy, operations, marketing, and leadership. How businesses actually work, not how textbooks say they do. Coming to LaunchPad soon.",
+  "icon": "Briefcase",
+  "status": "coming-soon",
+  "accentColor": "#FB923C",
+  "order": 5,
+  "tracks": []
+}

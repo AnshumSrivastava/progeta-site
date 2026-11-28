@@ -196,7 +196,7 @@
     }
     .rs-score-total {
         font-size: 0.45em;
-        color: #424870;
+        color: #444444;
         vertical-align: baseline;
     }
     .rs-score-label {
@@ -204,7 +204,7 @@
         font-size: 10px;
         letter-spacing: 0.14em;
         text-transform: uppercase;
-        color: #424870;
+        color: #444444;
         margin-top: 8px;
     }
 
@@ -249,10 +249,10 @@
     @keyframes legendary-pulse {
         0%,
         100% {
-            box-shadow: 0 0 0 0 rgba(224, 92, 32, 0);
+            box-shadow: 0 0 0 0 rgba(130, 130, 130, 0);
         }
         50% {
-            box-shadow: 0 0 20px 4px rgba(224, 92, 32, 0.12);
+            box-shadow: 0 0 20px 4px rgba(130, 130, 130, 0.12);
         }
     }
     .rs-badge-icon {
@@ -260,7 +260,7 @@
         height: 48px;
     }
     .rs-badge-name {
-        font-family: "Cormorant Garamond", Georgia, serif;
+        font-family: var(--font-display);
         font-weight: 700;
         font-size: 22px;
         color: #edf0ff;
@@ -270,7 +270,7 @@
         font-family: "DM Sans", sans-serif;
         font-weight: 300;
         font-size: 13px;
-        color: #8890bb;
+        color: #888888;
         text-align: center;
         max-width: 300px;
     }
@@ -298,7 +298,7 @@
         font-size: 9px;
         letter-spacing: 0.18em;
         text-transform: uppercase;
-        color: #424870;
+        color: #444444;
     }
     .rs-canvas-wrap {
         width: 100%;
@@ -319,10 +319,10 @@
     }
     .rs-post-text {
         width: 100%;
-        background: #07090f;
-        border: 1px solid #171b30;
+        background: #070707;
+        border: 1px solid #171717;
         border-radius: 4px;
-        color: #8890bb;
+        color: #888888;
         font-family: "DM Sans", sans-serif;
         font-size: 13px;
         line-height: 1.6;
@@ -332,7 +332,7 @@
         box-sizing: border-box;
     }
     .rs-post-text:focus {
-        border-color: #424870;
+        border-color: #444444;
     }
 
     /* Buttons */
@@ -354,14 +354,14 @@
         border: 1px solid var(--game-accent, #edf0ff);
     }
     .rs-download-btn:hover {
-        background: rgba(237, 240, 255, 0.04);
+        background: rgba(240, 240, 240, 0.04);
     }
     .rs-copy-btn {
         color: #18c96a;
         border: 1px solid #18c96a;
     }
     .rs-copy-btn:hover {
-        background: rgba(24, 201, 106, 0.06);
+        background: rgba(120, 120, 120, 0.06);
     }
     .rs-actions {
         display: flex;
@@ -373,14 +373,14 @@
         border: 1px solid var(--game-accent, #edf0ff);
     }
     .rs-play-again:hover {
-        background: rgba(237, 240, 255, 0.04);
+        background: rgba(240, 240, 240, 0.04);
     }
     .rs-all-games {
-        color: #424870;
-        border: 1px solid #171b30;
+        color: #444444;
+        border: 1px solid #171717;
     }
     .rs-all-games:hover {
-        border-color: #424870;
-        color: #8890bb;
+        border-color: #444444;
+        color: #888888;
     }
 </style>

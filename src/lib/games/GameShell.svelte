@@ -170,13 +170,13 @@
         text-transform: uppercase;
     }
     .gs-game-id {
-        color: #1e2440;
+        color: #222222;
     }
     .gs-separator {
-        color: #1e2440;
+        color: #222222;
     }
     .gs-game-name {
-        color: #424870;
+        color: #444444;
     }
 
     /* Progress */
@@ -207,24 +207,24 @@
         gap: 6px;
         font-family: "DM Mono", monospace;
         font-size: 10px;
-        color: #424870;
+        color: #444444;
     }
     .gs-streak-icon {
         color: var(--game-accent, #edf0ff);
         font-size: 12px;
     }
     .gs-streak-count {
-        color: #8890bb;
+        color: #888888;
     }
 
     /* Close */
     .gs-close {
         width: 32px;
         height: 32px;
-        border: 1px solid #171b30;
+        border: 1px solid #171717;
         border-radius: 50%;
         background: transparent;
-        color: #424870;
+        color: #444444;
         font-size: 13px;
         cursor: pointer;
         display: flex;
@@ -235,7 +235,7 @@
             color 0.15s;
     }
     .gs-close:hover {
-        border-color: #424870;
+        border-color: #444444;
         color: #edf0ff;
     }
 

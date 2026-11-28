@@ -607,7 +607,7 @@
         --bg-viz: #111;
         --bg-term: #050505;
         --bg-panel: #0a0a0c;
-        --accent: #10b981;
+        --accent: #AAAAAA;
         --border: 1px solid #222;
     }
 
@@ -741,9 +741,9 @@
     
     /* GOAL STYLING */
     .entity.goal {
-        background: rgba(74, 222, 128, 0.25);
-        border: 1px solid rgba(74, 222, 128, 0.4);
-        box-shadow: inset 0 0 30px rgba(74, 222, 128, 0.1);
+        background: rgba(180, 180, 180, 0.25);
+        border: 1px solid rgba(180, 180, 180, 0.4);
+        box-shadow: inset 0 0 30px rgba(180, 180, 180, 0.1);
     }
     .entity.goal .entity-content, 
     .entity.goal .entity-label {
@@ -791,7 +791,7 @@
     }
     .modal-card {
         background: #111; border: 1px solid var(--accent); padding: 2rem;
-        text-align: center; box-shadow: 0 0 50px rgba(16, 185, 129, 0.2);
+        text-align: center; box-shadow: 0 0 50px rgba(150, 150, 150, 0.2);
     }
     .modal-card h1 { color: var(--accent); margin-bottom: 2rem; }
     button {

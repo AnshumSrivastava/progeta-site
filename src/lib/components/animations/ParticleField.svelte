@@ -113,7 +113,7 @@
         // Draw particle
         ctx.beginPath();
         ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(242, 240, 236, ${p.opacity})`;
+        ctx.fillStyle = `rgba(242, 242, 242, ${p.opacity})`;
         ctx.fill();
       }
 
@@ -128,7 +128,7 @@
             ctx.beginPath();
             ctx.moveTo(particles[i].x, particles[i].y);
             ctx.lineTo(particles[j].x, particles[j].y);
-            ctx.strokeStyle = `rgba(242, 240, 236, ${alpha})`;
+            ctx.strokeStyle = `rgba(242, 242, 242, ${alpha})`;
             ctx.lineWidth = 0.5;
             ctx.stroke();
           }

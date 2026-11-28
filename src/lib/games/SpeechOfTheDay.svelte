@@ -119,7 +119,7 @@
                     const barWidth = waveCanvas!.width / dataArray.length;
                     dataArray.forEach((v, i) => {
                         const barH = (v / 128 - 1) * (waveCanvas!.height / 2);
-                        ctx.fillStyle = "#18C96A";
+                        ctx.fillStyle = "#BBBBBB";
                         ctx.fillRect(
                             i * barWidth,
                             waveCanvas!.height / 2,
@@ -235,7 +235,7 @@
         font-size: 9px;
         letter-spacing: 0.18em;
         text-transform: uppercase;
-        color: #424870;
+        color: #444444;
         display: block;
         margin-bottom: 16px;
     }
@@ -243,7 +243,7 @@
         margin-bottom: 24px;
     }
     .script-text {
-        font-family: "Cormorant Garamond", Georgia, serif;
+        font-family: var(--font-display);
         font-weight: 300;
         font-size: clamp(18px, 2.5vw, 24px);
         line-height: 1.85;
@@ -254,7 +254,7 @@
     .script-instruction {
         font-family: "DM Mono", monospace;
         font-size: 10px;
-        color: #424870;
+        color: #444444;
         text-align: center;
         margin: 0 0 20px 0;
     }
@@ -272,8 +272,8 @@
         border-radius: 3px;
         background: transparent;
         cursor: pointer;
-        color: #424870;
-        border: 1px solid #171b30;
+        color: #444444;
+        border: 1px solid #171717;
     }
     .si-btn.primary {
         color: var(--game-accent, #18c96a);
@@ -291,8 +291,8 @@
     .waveform {
         width: 100%;
         height: 80px;
-        background: #07090f;
-        border: 1px solid #171b30;
+        background: #070707;
+        border: 1px solid #171717;
         border-radius: 4px;
         display: block;
         margin-bottom: 16px;
@@ -303,8 +303,8 @@
         font-family: "DM Mono", monospace;
         font-size: 12px;
         letter-spacing: 0.12em;
-        color: #e05c20;
-        border: 1px solid #e05c20;
+        color: #FFFFFF;
+        border: 1px solid #FFFFFF;
         background: transparent;
         padding: 12px 24px;
         border-radius: 3px;

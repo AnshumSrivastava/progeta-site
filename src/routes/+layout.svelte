@@ -1,133 +1,161 @@
 <script lang="ts">
   import "../app.css";
-  import SiteNav from "$lib/components/site/SiteNav.svelte";
-  import SiteFooter from "$lib/components/site/SiteFooter.svelte";
-  import LoadingScreen from "$lib/components/site/LoadingScreen.svelte";
-  import CursorGlow from "$lib/components/site/CursorGlow.svelte";
-  import Universe from "$lib/components/animations/Universe.svelte";
-  import { afterNavigate, beforeNavigate } from "$app/navigation";
-  import { page } from "$app/stores";
+  import CorporateNav from "$lib/components/site/CorporateNav.svelte";
+  import CorporateFooter from "$lib/components/site/CorporateFooter.svelte";
+  import KeyboardNav from "$lib/components/site/KeyboardNav.svelte";
+  import PageProgressBar from "$lib/components/site/PageProgressBar.svelte";
+  import SEO from "$lib/components/seo/SEO.svelte";
+  import { page } from "$app/state";
+  import { afterNavigate, onNavigate } from "$app/navigation";
+  import { onMount, onDestroy } from "svelte";
+  import Lenis from "lenis";
+  import gsap from "gsap";
+  import ScrollTrigger from "gsap/ScrollTrigger";
+  import { site } from "$lib/content/index";
 
   let { children } = $props();
 
-  const siteTitle = "Progeta Technologies | Engineering & Security";
-  const siteDesc =
-    "Technical education, digital sovereignty operations, and immersive tactical engineering simulations.";
-  const siteUrl = "https://progeta.tech";
-  let canonicalUrl = $derived(`${siteUrl}${$page.url.pathname}`);
+  let pageContainer = $state<HTMLElement | undefined>(undefined);
+  let lenis: Lenis | undefined;
+  let tickerCallback: ((time: number) => void) | undefined;
 
-  let loading = $state(true);
-  let contentVisible = $state(false);
-  let transitioning = $state(false);
+  let isAppShell = $derived(page.url.pathname.startsWith("/selfos/app"));
+  let isAuthShell = $derived(page.url.pathname.startsWith("/auth"));
 
-  // Check if we're inside the SelfOS app (which has its own layout)
-  let isSelfOSApp = $derived($page.url.pathname.startsWith("/selfos/app"));
+  const ROUTE_INDEX_MAP: Record<string, number> = {
+    "/": 0.0,
+    "/launchpad": 1.0,
+    "/selfos": 1.2,
+    "/download": 1.25,
+    "/innercircle": 1.4,
+    "/workshops": 2.0,
+    "/events": 2.1,
+    "/intel": 3.0,
+    "/resources": 3.2,
+    "/modules": 3.3,
+    "/community": 4.0,
+    "/verify": 5.0,
+    "/about": 6.0,
+    "/pricing": 6.1,
+    "/legal": 6.2,
+    "/contact": 7.0
+  };
 
-  function handleLoadComplete() {
-    loading = false;
-    // Small delay before showing content — the breath after the loading screen
-    setTimeout(() => {
-      contentVisible = true;
-    }, 50);
+  function getRouteIndex(pathname: string): number {
+    if (pathname === "/" || pathname === "") return 0;
+    let bestMatch = "";
+    let bestVal = 0;
+    for (const [route, idx] of Object.entries(ROUTE_INDEX_MAP)) {
+      if (route !== "/" && pathname.startsWith(route) && route.length > bestMatch.length) {
+        bestMatch = route;
+        bestVal = idx;
+      }
+    }
+    return bestVal;
   }
 
-  // Page transitions: out-then-in
-  beforeNavigate(() => {
-    if (!loading) {
-      transitioning = true;
+  onNavigate((navigation) => {
+    if (typeof document === "undefined" || !document.startViewTransition) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    const fromPath = navigation.from?.url.pathname ?? "/";
+    const toPath = navigation.to?.url.pathname ?? "/";
+    if (fromPath === toPath) return;
+
+    const fromIdx = getRouteIndex(fromPath);
+    const toIdx = getRouteIndex(toPath);
+
+    let direction = "same";
+    if (toPath.startsWith(fromPath + "/") && fromPath !== "/") {
+      direction = "depth-in";
+    } else if (fromPath.startsWith(toPath + "/") && toPath !== "/") {
+      direction = "depth-out";
+    } else if (toIdx > fromIdx) {
+      direction = "forward";
+    } else if (toIdx < fromIdx) {
+      direction = "backward";
     }
+    document.documentElement.dataset.swipeDirection = direction;
+
+    return new Promise((resolve) => {
+      document.startViewTransition(async () => {
+        resolve();
+        await navigation.complete;
+        lenis?.scrollTo(0, { immediate: true });
+        ScrollTrigger.refresh();
+      });
+    });
+  });
+
+  onMount(() => {
+    gsap.registerPlugin(ScrollTrigger);
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduced) return;
+
+    lenis = new Lenis({
+      duration: 1.05,
+      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+      touchMultiplier: 1.6
+    });
+
+    lenis.on("scroll", ScrollTrigger.update);
+    tickerCallback = (time: number) => {
+      lenis?.raf(time * 1000);
+    };
+    gsap.ticker.add(tickerCallback);
+    gsap.ticker.lagSmoothing(0);
+  });
+
+  onDestroy(() => {
+    if (tickerCallback) gsap.ticker.remove(tickerCallback);
+    lenis?.destroy();
   });
 
   afterNavigate(() => {
-    window.scrollTo(0, 0);
-    // After nav-out animation (180ms) + gap (50ms), trigger nav-in
-    if (transitioning) {
-      setTimeout(() => {
-        transitioning = false;
-      }, 50); // Gap between out and in
-    }
+    if (lenis) lenis.scrollTo(0, { immediate: true });
+    else if (typeof window !== "undefined") window.scrollTo(0, 0);
   });
 </script>
 
-<svelte:head>
-  <title>{siteTitle}</title>
-  <meta name="description" content={siteDesc} />
+<SEO
+  title={site.seo.defaultTitle}
+  description={site.seo.defaultDescription}
+/>
 
-  <link rel="canonical" href={canonicalUrl} />
-
-  <meta property="og:title" content={siteTitle} />
-  <meta property="og:description" content={siteDesc} />
-  <meta property="og:url" content={canonicalUrl} />
-  <meta property="og:type" content="website" />
-  <meta property="og:site_name" content="Progeta Technologies" />
-  <meta property="og:image" content="{siteUrl}/og-image.jpg" />
-
-  <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content={siteTitle} />
-  <meta name="twitter:description" content={siteDesc} />
-
-  {@html `
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "Organization",
-      "name": "Progeta Technologies",
-      "url": "https://progeta.tech",
-      "logo": "https://progeta.tech/favicon.png",
-      "sameAs": [
-        "https://linkedin.com/company/progeta",
-        "https://instagram.com/progeta.tech",
-        "https://github.com/progeta"
-      ],
-      "description": "True technical education and digital sovereignty operations."
-    }
-    </script>
-  `}
-</svelte:head>
-
-{#if loading}
-  <LoadingScreen onComplete={handleLoadComplete} />
-{/if}
-
-<CursorGlow />
-<Universe />
-
-{#if !isSelfOSApp}
-  <SiteNav />
-{/if}
-
-<main
-  class="page-content"
-  class:page-content--visible={contentVisible && !transitioning}
-  class:page-content--exiting={transitioning}
->
+{#if isAppShell}
   {@render children?.()}
-</main>
+{:else if isAuthShell}
+  <PageProgressBar />
+  <main bind:this={pageContainer} class="page-viewport">
+    {@render children?.()}
+  </main>
+{:else}
+  <KeyboardNav />
+  <PageProgressBar />
+  <CorporateNav />
 
-{#if !isSelfOSApp}
-  <SiteFooter />
+  <main bind:this={pageContainer} class="page-viewport">
+    <div class="site-wrapper">
+      {@render children?.()}
+    </div>
+  </main>
+
+  <CorporateFooter />
 {/if}
 
 <style>
-  .page-content {
-    opacity: 0;
-    transform: translateY(10px);
-    transition:
-      opacity 280ms var(--ease-standard, cubic-bezier(0.16, 1, 0.3, 1)),
-      transform 280ms var(--ease-standard, cubic-bezier(0.16, 1, 0.3, 1));
-    min-height: 100vh;
+  .page-viewport {
+    position: relative;
+    z-index: 1;
+    min-height: 100dvh;
+    width: 100%;
+    background-color: var(--ground);
+    color: var(--ink-1);
+    overflow-x: clip;
   }
 
-  .page-content--visible {
-    opacity: 1;
-    transform: none;
-  }
-
-  .page-content--exiting {
-    opacity: 0;
-    transform: translateY(-10px);
-    transition:
-      opacity 180ms var(--ease-exit, cubic-bezier(0.4, 0, 1, 1)),
-      transform 180ms var(--ease-exit, cubic-bezier(0.4, 0, 1, 1));
+  .site-wrapper {
+    position: relative;
+    width: 100%;
   }
 </style>

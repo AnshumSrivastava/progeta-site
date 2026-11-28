@@ -238,20 +238,20 @@
         font-size: 9px;
         letter-spacing: 0.18em;
         text-transform: uppercase;
-        color: #424870;
+        color: #444444;
     }
     .qq-timer {
         font-family: "DM Mono", monospace;
         font-size: 16px;
         font-weight: 700;
-        color: #8890bb;
+        color: #888888;
         transition: color 0.3s;
     }
     .qq-timer.urgent {
-        color: #e05c20;
+        color: #FFFFFF;
     }
     .sq-question {
-        font-family: "Cormorant Garamond", Georgia, serif;
+        font-family: var(--font-display);
         font-weight: 700;
         font-size: clamp(22px, 3.5vw, 32px);
         color: #edf0ff;
@@ -265,10 +265,10 @@
     }
     .sq-option {
         padding: 14px 18px;
-        border: 1px solid #171b30;
+        border: 1px solid #171717;
         border-radius: 4px;
-        background: #07090f;
-        color: #8890bb;
+        background: #070707;
+        color: #888888;
         font-family: "DM Sans", sans-serif;
         font-weight: 300;
         font-size: 14px;
@@ -281,18 +281,18 @@
     }
     .sq-option:hover:not(:disabled) {
         border-color: var(--game-accent, #a78fff);
-        background: #0c0e18;
+        background: #0C0C0C;
         color: #edf0ff;
     }
     .sq-option.correct {
         border-color: #18c96a;
-        background: rgba(24, 201, 106, 0.06);
+        background: rgba(120, 120, 120, 0.06);
         color: #18c96a;
     }
     .sq-option.wrong {
-        border-color: #e05c20;
-        background: rgba(224, 92, 32, 0.06);
-        color: #e05c20;
+        border-color: #FFFFFF;
+        background: rgba(130, 130, 130, 0.06);
+        color: #FFFFFF;
     }
     .sq-option:disabled {
         cursor: default;
@@ -308,7 +308,7 @@
         font-weight: 300;
         font-size: 14px;
         line-height: 1.72;
-        color: #8890bb;
+        color: #888888;
         margin: 0;
     }
     .sq-reveal-text strong {
@@ -329,6 +329,6 @@
         cursor: pointer;
     }
     .sq-continue:hover {
-        background: rgba(167, 143, 255, 0.04);
+        background: rgba(160, 160, 160, 0.04);
     }
 </style>

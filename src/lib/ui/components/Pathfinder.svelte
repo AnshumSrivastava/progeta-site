@@ -276,7 +276,7 @@
         color: var(--accent-blue);
     }
     .mode-badge.offline svg {
-        color: #10b981;
+        color: #AAAAAA;
     }
 
     .tool-tags {
